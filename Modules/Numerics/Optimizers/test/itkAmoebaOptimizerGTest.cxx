@@ -17,7 +17,7 @@
  *=========================================================================*/
 
 #include "itkAmoebaOptimizer.h"
-#include "itkTestingMacros.h"
+#include "itkGTest.h"
 #include "vnl/vnl_vector.h"
 #include "vnl/vnl_matrix.h"
 #include "itkMath.h"
@@ -44,6 +44,8 @@
  *
  * \class amoebaTestF1
  */
+namespace
+{
 class amoebaTestF1 : public itk::SingleValuedCostFunction
 {
 public:
@@ -228,37 +230,12 @@ private:
   unsigned long m_IterationNumber{ 0 };
 };
 
+} // namespace
+
 /**
  * Test Amoeba with a 2D quadratic function - happy day scenario.
  */
-[[nodiscard]] int
-AmoebaTest1();
-
-/**
- * Test Amoeba and Amoeba with restarts on a function with two minima.
- */
-[[nodiscard]] int
-AmoebaTest2();
-
-int
-itkAmoebaOptimizerTest(int, char *[])
-{
-  const int result1 = AmoebaTest1();
-  const int result2 = AmoebaTest2();
-
-  std::cout << "All Tests Completed." << std::endl;
-
-  if (result1 == EXIT_FAILURE || result2 == EXIT_FAILURE)
-  {
-    std::cerr << "[FAILURE]\n";
-    return EXIT_FAILURE;
-  }
-  std::cout << "[SUCCESS]\n";
-  return EXIT_SUCCESS;
-}
-
-[[nodiscard]] int
-AmoebaTest1()
+TEST(AmoebaOptimizer, AmoebaTest1)
 {
 
   std::cout << "Amoeba Optimizer Test 1\n \n";
@@ -268,29 +245,29 @@ AmoebaTest1()
   // Declaration of an itkOptimizer
   auto itkOptimizer = OptimizerType::New();
 
-  ITK_EXERCISE_BASIC_OBJECT_METHODS(itkOptimizer, AmoebaOptimizer, SingleValuedNonLinearVnlOptimizer);
+  ITK_GTEST_EXERCISE_BASIC_OBJECT_METHODS(itkOptimizer, AmoebaOptimizer, SingleValuedNonLinearVnlOptimizer);
 
 
-  ITK_TEST_EXPECT_TRUE(itkOptimizer->CanUseScales());
+  EXPECT_TRUE(itkOptimizer->CanUseScales());
 
   // set optimizer parameters
   constexpr OptimizerType::NumberOfIterationsType numberOfIterations = 10;
   itkOptimizer->SetMaximumNumberOfIterations(numberOfIterations);
-  ITK_TEST_SET_GET_VALUE(numberOfIterations, itkOptimizer->GetMaximumNumberOfIterations());
+  EXPECT_EQ(numberOfIterations, itkOptimizer->GetMaximumNumberOfIterations());
 
   auto automaticInitialSimplex = true;
-  ITK_TEST_SET_GET_BOOLEAN(itkOptimizer, AutomaticInitialSimplex, automaticInitialSimplex);
+  ITK_GTEST_SET_GET_BOOLEAN(itkOptimizer, AutomaticInitialSimplex, automaticInitialSimplex);
 
   auto optimizeWithRestarts = false;
-  ITK_TEST_SET_GET_BOOLEAN(itkOptimizer, OptimizeWithRestarts, optimizeWithRestarts);
+  ITK_GTEST_SET_GET_BOOLEAN(itkOptimizer, OptimizeWithRestarts, optimizeWithRestarts);
 
   double xTolerance = -0.01;
   itkOptimizer->SetParametersConvergenceTolerance(xTolerance);
-  ITK_TEST_SET_GET_VALUE(xTolerance, itkOptimizer->GetParametersConvergenceTolerance());
+  EXPECT_EQ(xTolerance, itkOptimizer->GetParametersConvergenceTolerance());
 
   double fTolerance = -0.001;
   itkOptimizer->SetFunctionConvergenceTolerance(fTolerance);
-  ITK_TEST_SET_GET_VALUE(fTolerance, itkOptimizer->GetFunctionConvergenceTolerance());
+  EXPECT_EQ(fTolerance, itkOptimizer->GetFunctionConvergenceTolerance());
 
   auto costFunction = amoebaTestF1::New();
   itkOptimizer->SetCostFunction(costFunction);
@@ -308,21 +285,19 @@ AmoebaTest1()
   itkOptimizer->SetInitialPosition(currentValue);
 
   // Test exceptions
-  ITK_TRY_EXPECT_EXCEPTION(itkOptimizer->StartOptimization());
+  EXPECT_THROW(itkOptimizer->StartOptimization(), itk::ExceptionObject);
 
   xTolerance = 0.01;
   itkOptimizer->SetParametersConvergenceTolerance(xTolerance);
-  ITK_TEST_SET_GET_VALUE(xTolerance, itkOptimizer->GetParametersConvergenceTolerance());
+  EXPECT_EQ(xTolerance, itkOptimizer->GetParametersConvergenceTolerance());
 
-  ITK_TRY_EXPECT_EXCEPTION(itkOptimizer->StartOptimization());
+  EXPECT_THROW(itkOptimizer->StartOptimization(), itk::ExceptionObject);
 
   fTolerance = 0.001;
   itkOptimizer->SetFunctionConvergenceTolerance(fTolerance);
-  ITK_TEST_SET_GET_VALUE(fTolerance, itkOptimizer->GetFunctionConvergenceTolerance());
+  EXPECT_EQ(fTolerance, itkOptimizer->GetFunctionConvergenceTolerance());
 
-  try
-  {
-
+  ASSERT_NO_THROW({
     std::cout << "Run for " << itkOptimizer->GetMaximumNumberOfIterations();
     std::cout << " iterations or less." << std::endl;
 
@@ -334,16 +309,7 @@ AmoebaTest1()
     std::cout << " iterations or less." << std::endl;
     itkOptimizer->SetInitialPosition(itkOptimizer->GetCurrentPosition());
     itkOptimizer->StartOptimization();
-  }
-  catch (const itk::ExceptionObject & e)
-  {
-    std::cerr << "Exception thrown ! " << std::endl;
-    std::cerr << "An error occurred during Optimization" << std::endl;
-    std::cerr << "Location    = " << e.GetLocation() << std::endl;
-    std::cerr << "Description = " << e.GetDescription() << std::endl;
-    std::cerr << "[TEST 1 FAILURE]\n";
-    return EXIT_FAILURE;
-  }
+  });
 
 
   std::cout << "Optimizer: " << itkOptimizer;
@@ -355,36 +321,19 @@ AmoebaTest1()
   OptimizerType::ParametersType finalPosition = itkOptimizer->GetCurrentPosition();
 
   constexpr double trueParameters[2]{ 2, -2 };
-  bool             pass = true;
 
   std::cout << "Right answer   = " << trueParameters[0] << " , " << trueParameters[1] << std::endl;
   std::cout << "Final position = " << finalPosition << std::endl;
 
   for (unsigned int j = 0; j < 2; ++j)
   {
-    if (itk::Math::Absolute(finalPosition[j] - trueParameters[j]) > xTolerance)
-    {
-      pass = false;
-    }
-  }
-
-  if (!pass)
-  {
-    std::cerr << "[TEST 1 FAILURE]\n";
-    return EXIT_FAILURE;
+    EXPECT_NEAR(finalPosition[j], trueParameters[j], xTolerance);
   }
 
   // Get the final value of the optimizer
   std::cout << "Testing optimizers GetValue() : ";
   OptimizerType::MeasureType finalValue = itkOptimizer->GetValue();
-  if (itk::Math::Absolute(finalValue + 9.99998) > 0.01)
-  {
-    std::cerr << "failed\n";
-    std::cerr << "[TEST 1 FAILURE]\n";
-    return EXIT_FAILURE;
-  }
-
-  std::cout << "succeeded\n";
+  EXPECT_NEAR(finalValue, -9.99998, 0.01);
 
   // Set now the function to maximize
   //
@@ -399,8 +348,7 @@ AmoebaTest1()
     auto observer = CommandIterationUpdateAmoeba::New();
     itkOptimizer->AddObserver(itk::FunctionEvaluationIterationEvent(), observer);
 
-    try
-    {
+    ASSERT_NO_THROW({
       // These two following statement should compensate each other
       // and allow us to get to the same result as the test above.
       costFunction->SetNegate(true);
@@ -418,16 +366,7 @@ AmoebaTest1()
       std::cout << " iterations or less, starting from previous position.";
       std::cout << std::endl;
       itkOptimizer->StartOptimization();
-    }
-    catch (const itk::ExceptionObject & e)
-    {
-      std::cerr << "Exception thrown ! " << std::endl;
-      std::cerr << "An error occurred during Optimization" << std::endl;
-      std::cerr << "Location    = " << e.GetLocation() << std::endl;
-      std::cerr << "Description = " << e.GetDescription() << std::endl;
-      std::cerr << "[TEST 1 FAILURE]\n";
-      return EXIT_FAILURE;
-    }
+    });
 
     finalPosition = itkOptimizer->GetCurrentPosition();
     std::cout << "Right answer   = " << trueParameters[0] << " , " << trueParameters[1] << std::endl;
@@ -435,35 +374,20 @@ AmoebaTest1()
 
     for (unsigned int j = 0; j < 2; ++j)
     {
-      if (itk::Math::Absolute(finalPosition[j] - trueParameters[j]) > xTolerance)
-      {
-        pass = false;
-      }
-    }
-
-    if (!pass)
-    {
-      std::cerr << "[TEST 1 FAILURE]\n";
-      return EXIT_FAILURE;
+      EXPECT_NEAR(finalPosition[j], trueParameters[j], xTolerance);
     }
 
     // Get the final value of the optimizer
     std::cout << "Testing optimizer's GetValue() [invokes additional function evaluation]: ";
     finalValue = itkOptimizer->GetValue();
-    if (itk::Math::Absolute(finalValue + 9.99998) > 0.01)
-    {
-      std::cerr << "failed\n";
-      std::cerr << "[TEST 1 FAILURE]\n";
-      return EXIT_FAILURE;
-    }
-    std::cout << "succeeded\n";
+    EXPECT_NEAR(finalValue, -9.99998, 0.01);
   }
-  std::cout << "[TEST 1 SUCCESS]\n";
-  return EXIT_SUCCESS;
 }
 
-[[nodiscard]] int
-AmoebaTest2()
+/**
+ * Test Amoeba and Amoeba with restarts on a function with two minima.
+ */
+TEST(AmoebaOptimizer, AmoebaTest2)
 {
   std::cout << "Amoeba Optimizer Test 2\n \n";
 
@@ -487,7 +411,7 @@ AmoebaTest2()
   OptimizerType::ParametersType initialSimplexDelta(1);
   initialSimplexDelta[0] = 10;
   itkOptimizer->SetInitialSimplexDelta(initialSimplexDelta);
-  ITK_TEST_SET_GET_VALUE(initialSimplexDelta, itkOptimizer->GetInitialSimplexDelta());
+  EXPECT_EQ(initialSimplexDelta, itkOptimizer->GetInitialSimplexDelta());
 
   OptimizerType::ParametersType initialParameters(1);
   // starting position
@@ -503,19 +427,7 @@ AmoebaTest2()
   auto observer = CommandIterationUpdateAmoeba::New();
   itkOptimizer->AddObserver(itk::IterationEvent(), observer);
 
-  try
-  {
-    itkOptimizer->StartOptimization();
-  }
-  catch (const itk::ExceptionObject & e)
-  {
-    std::cerr << "Exception thrown ! " << std::endl;
-    std::cerr << "An error occurred during Optimization" << std::endl;
-    std::cerr << "Location    = " << e.GetLocation() << std::endl;
-    std::cerr << "Description = " << e.GetDescription() << std::endl;
-    std::cerr << "[TEST 2 FAILURE]\n";
-    return EXIT_FAILURE;
-  }
+  ASSERT_NO_THROW(itkOptimizer->StartOptimization());
 
 
   // we should have converged to the local minimum, -2
@@ -526,30 +438,14 @@ AmoebaTest2()
     std::cout << "Known parameters   = " << knownParameters << "   ";
     std::cout << "Estimated parameters = " << finalParameters << std::endl;
     std::cout << "Converged to local minimum." << std::endl;
-    if (itk::Math::Absolute(finalParameters[0] - knownParameters) > xTolerance)
-    {
-      std::cerr << "[TEST 2 FAILURE]\n";
-      return EXIT_FAILURE;
-    }
+    EXPECT_NEAR(finalParameters[0], knownParameters, xTolerance);
 
     // run again using multiple restarts
     observer->Reset();
     itkOptimizer->SetInitialPosition(initialParameters);
     itkOptimizer->OptimizeWithRestartsOn();
 
-    try
-    {
-      itkOptimizer->StartOptimization();
-    }
-    catch (const itk::ExceptionObject & e)
-    {
-      std::cerr << "Exception thrown ! " << std::endl;
-      std::cerr << "An error occurred during Optimization" << std::endl;
-      std::cerr << "Location    = " << e.GetLocation() << std::endl;
-      std::cerr << "Description = " << e.GetDescription() << std::endl;
-      std::cerr << "[TEST 2 FAILURE]\n";
-      return EXIT_FAILURE;
-    }
+    ASSERT_NO_THROW(itkOptimizer->StartOptimization());
   }
   {
     // we should have converged to the global minimum, 2
@@ -560,12 +456,6 @@ AmoebaTest2()
     std::cout << "Estimated parameters = " << finalParameters << std::endl;
     std::cout << "Converged to global minimum." << std::endl;
 
-    if (itk::Math::Absolute(finalParameters[0] - knownParameters) > xTolerance)
-    {
-      std::cerr << "[TEST 2 FAILURE]\n";
-      return EXIT_FAILURE;
-    }
+    EXPECT_NEAR(finalParameters[0], knownParameters, xTolerance);
   }
-  std::cout << "[TEST 1 SUCCESS]\n";
-  return EXIT_SUCCESS;
 }
