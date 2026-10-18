@@ -1,7 +1,6 @@
 itk_module_test()
 set(
   ITKAnisotropicSmoothingTests
-  itkCurvatureAnisotropicDiffusionImageFilterTest.cxx
   itkGradientAnisotropicDiffusionImageFilterTest.cxx
   itkGradientAnisotropicDiffusionImageFilterTest2.cxx
   itkMinMaxCurvatureFlowImageFilterTest.cxx
@@ -15,12 +14,6 @@ itk_add_test(
   COMMAND
     ITKAnisotropicSmoothingTestDriver
     itkGradientAnisotropicDiffusionImageFilterTest
-)
-itk_add_test(
-  NAME itkCurvatureAnisotropicDiffusionImageFilterTest
-  COMMAND
-    ITKAnisotropicSmoothingTestDriver
-    itkCurvatureAnisotropicDiffusionImageFilterTest
 )
 itk_add_test(
   NAME itkMinMaxCurvatureFlowImageFilterTest
@@ -50,6 +43,7 @@ itk_add_test(
 
 set(
   ITKAnisotropicSmoothingGTests
+  itkCurvatureAnisotropicDiffusionImageFilterGTest.cxx
   itkScalarAnisotropicDiffusionFunctionGTest.cxx
 )
 creategoogletestdriver(ITKAnisotropicSmoothing "${ITKAnisotropicSmoothing-Test_LIBRARIES}" "${ITKAnisotropicSmoothingGTests}")
