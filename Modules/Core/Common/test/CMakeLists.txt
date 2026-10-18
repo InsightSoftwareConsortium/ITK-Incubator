@@ -8,7 +8,6 @@ set(
   itkGaussianSpatialFunctionTest.cxx
   itkImageDuplicatorTest2.cxx
   itkImageRandomIteratorTest2.cxx
-  itkImageRegionExplicitTest.cxx
   itkImageRegionIteratorTest.cxx
   itkImageRegionTest.cxx
   itkImageReverseIteratorTest.cxx
@@ -118,7 +117,7 @@ createtestdriver(
 set_source_files_properties(
   itkConstShapedNeighborhoodIteratorTest2.cxx
   itkConstantBoundaryConditionGTest.cxx
-  itkImageRegionExplicitTest.cxx
+  itkImageRegionExplicitGTest.cxx
   itkImageRegionIteratorTest.cxx
   itkImageReverseIteratorTest.cxx
   itkImageScanlineIteratorTest1.cxx
@@ -269,12 +268,6 @@ itk_add_test(
   COMMAND
     ITKCommon1TestDriver
     itkObjectStoreTest
-)
-itk_add_test(
-  NAME itkImageRegionExplicitTest
-  COMMAND
-    ITKCommon1TestDriver
-    itkImageRegionExplicitTest
 )
 itk_add_test(
   NAME itkMetaProgrammingLibraryTest
@@ -1511,6 +1504,7 @@ set(
   itkImageRandomNonRepeatingIteratorWithIndexGTest.cxx
   itkImageRegionConstIteratorWithOnlyIndexGTest.cxx
   itkImageRegionExclusionIteratorWithIndexGTest.cxx
+  itkImageRegionExplicitGTest.cxx
   itkImageRegionGTest.cxx
   itkImageRegionRangeGTest.cxx
   itkImageTransformGTest.cxx
