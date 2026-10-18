@@ -19,6 +19,7 @@
 #include <iostream>
 
 #include "itkGaussianExponentialDiffeomorphicTransform.h"
+#include "itkGTest.h"
 #include "itkNumericTraits.h"
 #include "itkMath.h"
 
@@ -29,8 +30,7 @@
  * TODO: Create a more complete numerical test for the smoothing.
  */
 
-int
-itkGaussianExponentialDiffeomorphicTransformTest(int, char *[])
+TEST(GaussianExponentialDiffeomorphicTransform, ConvertedLegacyTest)
 {
   constexpr unsigned int dimensions{ 2 };
 
@@ -81,6 +81,7 @@ itkGaussianExponentialDiffeomorphicTransformTest(int, char *[])
   unsigned int linelength = dimLength * dimensions;
   for (unsigned int i = 0; i < displacementTransform->GetNumberOfParameters(); ++i)
   {
+    SCOPED_TRACE("parameter index " + std::to_string(i));
     bool ok = true;
     if (i < linelength && itk::Math::NotAlmostEquals(params[i], paramsZero))
     {
@@ -97,13 +98,7 @@ itkGaussianExponentialDiffeomorphicTransformTest(int, char *[])
       ok = false;
       std::cout << params[i] << " != 0 " << std::endl;
     }
-    if (!ok)
-    {
-      std::cout << "0-valued boundaries not found when expected "
-                << "after smoothing." << std::endl;
-      std::cout << "params: " << std::endl << params << std::endl;
-      return EXIT_FAILURE;
-    }
+    EXPECT_TRUE(ok);
   }
   /* Check that we have some smoothing around the outlier we set above. */
   std::cout << "Parameters *after* SmoothDisplacementFieldGauss, around "
@@ -132,6 +127,7 @@ itkGaussianExponentialDiffeomorphicTransformTest(int, char *[])
     linelength = dimLength * dimensions;
     for (unsigned int i = 0; i < displacementTransform->GetNumberOfParameters(); ++i)
     {
+      SCOPED_TRACE("parameter index " + std::to_string(i));
       bool ok = true;
       if (i < linelength && itk::Math::NotAlmostEquals(params[i], paramsZero))
       {
@@ -148,13 +144,7 @@ itkGaussianExponentialDiffeomorphicTransformTest(int, char *[])
         ok = false;
         std::cout << params[i] << " != 0 " << std::endl;
       }
-      if (!ok)
-      {
-        std::cout << "0-valued boundaries not found when expected "
-                  << "after UpdateTransformParameters:" << std::endl;
-        std::cout << "params: " << std::endl << params << std::endl;
-        return EXIT_FAILURE;
-      }
+      EXPECT_TRUE(ok);
     }
   }
 
@@ -177,12 +167,7 @@ itkGaussianExponentialDiffeomorphicTransformTest(int, char *[])
     {
       const unsigned int index = outlier + static_cast<unsigned int>(i * static_cast<int>(dimLength * dimensions) + j);
       std::cout << params(index) << ' ';
-      if (itk::Math::AlmostEquals(params(index), paramsFillValue))
-      {
-        std::cout << "Expected to read a smoothed value at this index."
-                  << " Instead, read " << params(index) << std::endl;
-        return EXIT_FAILURE;
-      }
+      EXPECT_FALSE(itk::Math::AlmostEquals(params(index), paramsFillValue));
     }
     std::cout << std::endl;
   }
@@ -190,6 +175,4 @@ itkGaussianExponentialDiffeomorphicTransformTest(int, char *[])
   /* Exercise Get/Set sigma */
   displacementTransform->SetGaussianSmoothingVarianceForTheUpdateField(2);
   std::cout << "sigma: " << displacementTransform->GetGaussianSmoothingVarianceForTheUpdateField() << std::endl;
-
-  return EXIT_SUCCESS;
 }
