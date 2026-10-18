@@ -26,5 +26,6 @@ set(
   itkGradientAnisotropicDiffusionImageFilterGTest.cxx
   itkMinMaxCurvatureFlowImageFilterGTest.cxx
   itkScalarAnisotropicDiffusionFunctionGTest.cxx
+  itkVectorAnisotropicDiffusionImageFilterGTest.cxx
 )
 creategoogletestdriver(ITKAnisotropicSmoothing "${ITKAnisotropicSmoothing-Test_LIBRARIES}" "${ITKAnisotropicSmoothingGTests}")
