@@ -97,7 +97,6 @@ set(
   itkVNLRoundProfileTest1.cxx
   itkMemoryProbesCollecterBaseTest.cxx
   itkImageAlgorithmCopyTest.cxx
-  itkConstantBoundaryConditionTest.cxx
   itkDataObjectAndProcessObjectTest.cxx
   itkOptimizerParametersTest.cxx
   itkImageRegionConstIteratorWithOnlyIndexTest.cxx
@@ -132,7 +131,7 @@ createtestdriver(
 # File-scope names in these sources collide in a unity translation unit.
 set_source_files_properties(
   itkConstShapedNeighborhoodIteratorTest2.cxx
-  itkConstantBoundaryConditionTest.cxx
+  itkConstantBoundaryConditionGTest.cxx
   itkImageRegionExplicitTest.cxx
   itkImageRegionIteratorTest.cxx
   itkImageReverseIteratorTest.cxx
@@ -1237,12 +1236,6 @@ itk_add_test(
     itkVectorGeometryTest
 )
 itk_add_test(
-  NAME itkConstantBoundaryConditionTest
-  COMMAND
-    ITKCommon2TestDriver
-    itkConstantBoundaryConditionTest
-)
-itk_add_test(
   NAME itkVNLRoundProfileTest1
   COMMAND
     ITKCommon2TestDriver
@@ -1565,6 +1558,7 @@ set(
   itkConceptCheckingGTest.cxx
   itkConicShellInteriorExteriorSpatialFunctionGTest.cxx
   itkConnectedImageNeighborhoodShapeGTest.cxx
+  itkConstantBoundaryConditionGTest.cxx
   itkConstantBoundaryImageNeighborhoodPixelAccessPolicyGTest.cxx
   itkConstNeighborhoodIteratorWithOnlyIndexGTest.cxx
   itkCopyGTest.cxx
