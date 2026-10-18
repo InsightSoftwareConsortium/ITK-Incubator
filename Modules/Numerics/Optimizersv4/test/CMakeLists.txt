@@ -4,7 +4,6 @@ set(
   itkAutoScaledGradientDescentRegistrationOnVectorTest.cxx
   itkAutoScaledGradientDescentRegistrationTest.cxx
   itkMultiGradientOptimizerv4Test.cxx
-  itkObjectToObjectOptimizerBaseTest.cxx
   itkOnePlusOneEvolutionaryOptimizerv4Test.cxx
   itkOptimizerParameterScalesEstimatorTest.cxx
   itkPowellOptimizerv4Test.cxx
@@ -41,16 +40,10 @@ set(
   itkMultiStartOptimizerv4GTest2.cxx
   itkObjectToObjectMetricBaseGTest.cxx
   itkObjectToObjectMetricGTest.cxx
+  itkObjectToObjectOptimizerBaseGTest.cxx
   itkWindowConvergenceMonitoringFunctionGTest.cxx
 )
 creategoogletestdriver(ITKOptimizersv4 "${ITKOptimizersv4-Test_LIBRARIES}" "${ITKOptimizersv4GTests}")
-
-itk_add_test(
-  NAME itkObjectToObjectOptimizerBaseTest
-  COMMAND
-    ITKOptimizersv4TestDriver
-    itkObjectToObjectOptimizerBaseTest
-)
 
 itk_add_test(
   NAME itkMultiGradientOptimizerv4Test
