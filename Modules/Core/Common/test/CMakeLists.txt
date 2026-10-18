@@ -9,7 +9,6 @@ set(
   itkImageDuplicatorTest2.cxx
   itkImageRandomIteratorTest2.cxx
   itkImageRegionTest.cxx
-  itkImageReverseIteratorTest.cxx
   itkImageScanlineIteratorTest1.cxx
   itkImageSliceIteratorTest.cxx
   itkImageTest.cxx
@@ -118,7 +117,7 @@ set_source_files_properties(
   itkConstantBoundaryConditionGTest.cxx
   itkImageRegionExplicitGTest.cxx
   itkImageRegionIteratorGTest.cxx
-  itkImageReverseIteratorTest.cxx
+  itkImageReverseIteratorGTest.cxx
   itkImageScanlineIteratorTest1.cxx
   itkLoggerThreadWrapperTest.cxx
   itkObjectFactoryOnlyNewTest.cxx
@@ -433,12 +432,6 @@ itk_add_test(
   COMMAND
     ITKCommon1TestDriver
     itkImageRegionTest
-)
-itk_add_test(
-  NAME itkImageReverseIteratorTest
-  COMMAND
-    ITKCommon1TestDriver
-    itkImageReverseIteratorTest
 )
 itk_add_test(
   NAME itkImageDuplicatorTest2
@@ -1501,6 +1494,7 @@ set(
   itkImageRegionGTest.cxx
   itkImageRegionIteratorGTest.cxx
   itkImageRegionRangeGTest.cxx
+  itkImageReverseIteratorGTest.cxx
   itkImageTransformGTest.cxx
   itkImageVectorOptimizerParametersHelperGTest.cxx
   itkImportContainerGTest.cxx
