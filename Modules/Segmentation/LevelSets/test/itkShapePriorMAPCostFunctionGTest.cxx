@@ -17,6 +17,7 @@
  *=========================================================================*/
 
 #include "itkShapePriorMAPCostFunction.h"
+#include "itkGTest.h"
 #include "itkSphereSignedDistanceFunction.h"
 #include "itkAmoebaOptimizer.h"
 
@@ -36,8 +37,7 @@
  * of the original parameters.
  *
  */
-int
-itkShapePriorMAPCostFunctionTest(int, char *[])
+TEST(ShapePriorMAPCostFunction, ConvertedLegacyTest)
 {
 
   using PixelType = float;
@@ -153,15 +153,7 @@ itkShapePriorMAPCostFunctionTest(int, char *[])
 
 
   // Initialize cost function before use
-  try
-  {
-    costFunction->Initialize();
-  }
-  catch (const itk::ExceptionObject & err)
-  {
-    std::cout << err << std::endl;
-    return EXIT_FAILURE;
-  }
+  ASSERT_NO_THROW(costFunction->Initialize());
 
   // exercise Print method
   costFunction->Print(std::cout);
@@ -195,26 +187,14 @@ itkShapePriorMAPCostFunctionTest(int, char *[])
   optimizer->SetFunctionConvergenceTolerance(0.01);
   optimizer->SetParametersConvergenceTolerance(0.05);
 
-  try
-  {
-    optimizer->StartOptimization();
-  }
-  catch (const itk::ExceptionObject & err)
-  {
-    std::cout << err << std::endl;
-    return EXIT_FAILURE;
-  }
+  ASSERT_NO_THROW(optimizer->StartOptimization());
 
   std::cout << "Target parameters: " << parameters << std::endl;
   std::cout << "Final parameters: " << optimizer->GetCurrentPosition() << std::endl;
 
   for (unsigned int j = 0; j < costFunction->GetNumberOfParameters(); ++j)
   {
-    if (itk::Math::Absolute(parameters[j] - optimizer->GetCurrentPosition()[j]) > 0.5)
-    {
-      std::cout << "Final parameters not within tolerance. " << std::endl;
-      return EXIT_FAILURE;
-    }
+    EXPECT_LE(itk::Math::Absolute(parameters[j] - optimizer->GetCurrentPosition()[j]), 0.5);
   }
 
   // exercise error testing
@@ -236,11 +216,7 @@ itkShapePriorMAPCostFunctionTest(int, char *[])
   }                                                                           \
   costFunction->Set##ComponentName(goodComponent);                            \
                                                                               \
-  if (!pass)                                                                  \
-  {                                                                           \
-    std::cout << "Test failed." << std::endl;                                 \
-    return EXIT_FAILURE;                                                      \
-  }                                                                           \
+  EXPECT_TRUE(pass);                                                          \
   ITK_MACROEND_NOOP_STATEMENT
 
   TEST_INITIALIZATION_ERROR(ShapeFunction, nullptr, shape);
@@ -253,5 +229,4 @@ itkShapePriorMAPCostFunctionTest(int, char *[])
   TEST_INITIALIZATION_ERROR(ShapeParameterStandardDeviations, badParameters, shapeStdDev);
 
   std::cout << "Test passed." << std::endl;
-  return EXIT_SUCCESS;
 }
