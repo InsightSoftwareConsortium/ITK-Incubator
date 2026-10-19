@@ -23,6 +23,7 @@
 
 #include "itkTextOutput.h"
 #include "itkCommandIterationUpdate.h"
+#include "itkGTest.h"
 
 namespace
 {
@@ -74,8 +75,7 @@ F(itk::Vector<double, 3> & v);
  * setting the image origin to center of mass of the image.
  *
  */
-int
-itkImageRegistrationMethodTest_15(int, char *[])
+TEST(ImageRegistrationMethod, ConvertedLegacyTest15)
 {
 
   itk::OutputWindow::SetInstance(itk::TextOutput::New().GetPointer());
@@ -253,21 +253,14 @@ itkImageRegistrationMethodTest_15(int, char *[])
   for (unsigned int j = 0; j < numberOfLoops; ++j)
   {
 
-    try
-    {
+    EXPECT_NO_THROW({
       optimizer->SetNumberOfIterations(iter[j]);
       optimizer->SetLearningRate(rates[j]);
       registration->SetInitialTransformParameters(initialParameters);
       registration->Update();
 
       initialParameters = registration->GetLastTransformParameters();
-    }
-    catch (const itk::ExceptionObject & e)
-    {
-      std::cout << "Registration failed" << std::endl;
-      std::cout << "Reason " << e.GetDescription() << std::endl;
-      return EXIT_FAILURE;
-    }
+    });
   }
 
 
@@ -304,15 +297,7 @@ itkImageRegistrationMethodTest_15(int, char *[])
     }
   }
 
-  if (!pass)
-  {
-    std::cout << "Test failed." << std::endl;
-    return EXIT_FAILURE;
-  }
-
-
-  std::cout << "Test passed." << std::endl;
-  return EXIT_SUCCESS;
+  EXPECT_TRUE(pass) << "Test failed.";
 }
 namespace
 {
