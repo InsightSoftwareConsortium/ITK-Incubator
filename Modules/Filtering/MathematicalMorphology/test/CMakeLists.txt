@@ -1,7 +1,6 @@
 itk_module_test()
 set(
   ITKMathematicalMorphologyTests
-  itkAnchorErodeDilateImageFilterTest.cxx
   itkAnchorOpenCloseImageFilterTest.cxx
   itkClosingByReconstructionImageFilterTest.cxx
   itkDoubleThresholdImageFilterTest.cxx
@@ -58,6 +57,7 @@ createtestdriver(ITKMathematicalMorphology "${ITKMathematicalMorphology-Test_LIB
 set(
   ITKMathematicalMorphologyGTests
   itkAnchorErodeDilateImageFilterGTest.cxx
+  itkAnchorErodeDilateImageFilterGTest2.cxx
   itkFlatMorphologyDegenerateRegionGTest.cxx
   itkMathematicalMorphologyEnumsGTest.cxx
   itkReconstructionImageFilterGTest.cxx
@@ -68,12 +68,6 @@ creategoogletestdriver(
   "${ITKMathematicalMorphologyGTests}"
 )
 
-itk_add_test(
-  NAME itkAnchorErodeDilateImageFilterTest
-  COMMAND
-    ITKMathematicalMorphologyTestDriver
-    itkAnchorErodeDilateImageFilterTest
-)
 itk_add_test(
   NAME itkAnchorOpenCloseImageFilterTest
   COMMAND
