@@ -21,7 +21,10 @@
 #include "itkImageRegionIterator.h"
 #include <cstdlib>
 #include <ctime>
+#include "itkGTest.h"
 
+namespace
+{
 template <typename TPixel, unsigned int TableSize>
 class IdentityMap
 {
@@ -33,9 +36,9 @@ public:
     return pixval < TableSize ? pixval : TableSize - 1;
   }
 };
+} // namespace
 
-int
-itkOctreeTest(int, char *[])
+TEST(Octree, ConvertedLegacyTest)
 {
   using ImageType = itk::Image<unsigned int, 3>;
   constexpr ImageType::SizeType imageSize{ 4, 4, 4 };
@@ -45,8 +48,7 @@ itkOctreeTest(int, char *[])
   img->Allocate();
   srand(static_cast<unsigned int>(time(nullptr)));
   itk::ImageRegionIterator<ImageType> ri(img, region);
-  try
-  {
+  ASSERT_NO_THROW({
     unsigned int counter = 0;
     while (!ri.IsAtEnd())
     {
@@ -63,12 +65,7 @@ itkOctreeTest(int, char *[])
       ri.Set(val);
       ++ri;
     }
-  }
-  catch (const itk::ExceptionObject & ex)
-  {
-    ex.Print(std::cerr);
-    return EXIT_FAILURE;
-  }
+  });
 
   using OctreeType = itk::Octree<unsigned int, 16384, IdentityMap<unsigned int, 16384>>;
   auto octree = OctreeType::New();
@@ -81,33 +78,20 @@ itkOctreeTest(int, char *[])
   itk::ImageRegionIterator<ImageType> ri2(output, region);
   ri.GoToBegin();
   IdentityMap<unsigned int, 16384> id;
-  try
-  {
+  ASSERT_NO_THROW({
     while (!ri.IsAtEnd() && !ri2.IsAtEnd())
     {
       const unsigned int x = ri.Get();
       const unsigned int y = ri2.Get();
       const unsigned int mapped = id.Evaluate(&x);
       std::cerr << "x = " << x << " mapped(x) " << mapped << " y = " << y << std::endl;
-      if (mapped != y)
-      {
-        std::cerr << "Error comparing Input and Output of Octree" << std::endl;
-        return EXIT_FAILURE;
-      }
+      EXPECT_EQ(mapped, y) << "Error comparing Input and Output of Octree";
       ++ri;
       ++ri2;
     }
-    if (!ri.IsAtEnd() || !ri2.IsAtEnd())
-    {
-      std::cerr << "Error, inconsistent image sizes in Octree" << std::endl;
-      return EXIT_FAILURE;
-    }
-  }
-  catch (const itk::ExceptionObject & ex)
-  {
-    ex.Print(std::cerr);
-    return EXIT_FAILURE;
-  }
+    EXPECT_TRUE(ri.IsAtEnd()) << "Error, inconsistent image sizes in Octree";
+    EXPECT_TRUE(ri2.IsAtEnd()) << "Error, inconsistent image sizes in Octree";
+  });
 
   // Test streaming enumeration for OctreeEnums::Octree elements
   const std::set<itk::OctreeEnums::Octree> allOctree{ itk::OctreeEnums::Octree::UNKNOWN_PLANE,
@@ -130,6 +114,4 @@ itkOctreeTest(int, char *[])
   {
     std::cout << "STREAMED ENUM VALUE Octree: " << ee << std::endl;
   }
-
-  return EXIT_SUCCESS;
 }
