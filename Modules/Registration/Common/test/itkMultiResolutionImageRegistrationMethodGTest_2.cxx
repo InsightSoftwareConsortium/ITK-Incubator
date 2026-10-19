@@ -23,6 +23,7 @@
 
 #include "itkTextOutput.h"
 #include "itkSimpleMultiResolutionImageRegistrationUI.h"
+#include "itkGTest.h"
 
 namespace
 {
@@ -62,8 +63,7 @@ F(itk::Vector<double, 3> & v);
  *
  */
 
-int
-itkMultiResolutionImageRegistrationMethodTest_2(int, char *[])
+TEST(MultiResolutionImageRegistrationMethod, ConvertedLegacyTest2)
 {
   itk::OutputWindow::SetInstance(itk::TextOutput::New().GetPointer());
 
@@ -250,18 +250,11 @@ itkMultiResolutionImageRegistrationMethodTest_2(int, char *[])
   simpleUI.SetNumberOfIterations(niter);
   simpleUI.SetLearningRates(rates);
 
-  try
-  {
+  EXPECT_NO_THROW({
     registration->SetNumberOfLevels(numberOfLevels);
     registration->SetInitialTransformParameters(initialParameters);
     registration->Update();
-  }
-  catch (const itk::ExceptionObject & e)
-  {
-    std::cout << "Registration failed" << std::endl;
-    std::cout << "Reason " << e.GetDescription() << std::endl;
-    return EXIT_FAILURE;
-  }
+  });
 
 
   /***********************************************************
@@ -296,11 +289,7 @@ itkMultiResolutionImageRegistrationMethodTest_2(int, char *[])
     }
   }
 
-  if (!pass)
-  {
-    std::cout << "Test failed." << std::endl;
-    return EXIT_FAILURE;
-  }
+  EXPECT_TRUE(pass) << "Test failed.";
 
 
   /*************************************************
@@ -309,24 +298,8 @@ itkMultiResolutionImageRegistrationMethodTest_2(int, char *[])
   const double oldValue = metric->GetMovingImageStandardDeviation();
   metric->SetMovingImageStandardDeviation(0.005);
 
-  try
-  {
-    pass = false;
-    registration->Update();
-  }
-  catch (const itk::ExceptionObject & err)
-  {
-    std::cout << "Caught expected ExceptionObject" << std::endl;
-    std::cout << err << std::endl;
-    pass = true;
-  }
-
-  if (!pass)
-  {
-    std::cout << "Should have caught an exception" << std::endl;
-    std::cout << "Test failed." << std::endl;
-    return EXIT_FAILURE;
-  }
+  EXPECT_THROW(registration->Update(), itk::ExceptionObject) << "Should have caught an exception" << std::endl
+                                                             << "Test failed.";
 
   metric->SetMovingImageStandardDeviation(oldValue);
 
@@ -337,28 +310,8 @@ itkMultiResolutionImageRegistrationMethodTest_2(int, char *[])
   solution[5] = 1000;
   registration->SetInitialTransformParameters(solution);
 
-  try
-  {
-    pass = false;
-    registration->Update();
-  }
-  catch (const itk::ExceptionObject & err)
-  {
-    std::cout << "Caught expected ExceptionObject" << std::endl;
-    std::cout << err << std::endl;
-    pass = true;
-  }
-
-  if (!pass)
-  {
-    std::cout << "Should have caught an exception" << std::endl;
-    std::cout << "Test failed." << std::endl;
-    return EXIT_FAILURE;
-  }
-
-
-  std::cout << "Test passed." << std::endl;
-  return EXIT_SUCCESS;
+  EXPECT_THROW(registration->Update(), itk::ExceptionObject) << "Should have caught an exception" << std::endl
+                                                             << "Test failed.";
 }
 
 namespace
