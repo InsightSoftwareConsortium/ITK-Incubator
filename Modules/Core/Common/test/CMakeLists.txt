@@ -35,7 +35,6 @@ set(
   ITKCommon2Tests
   itkThreadLoggerTest.cxx
   itkLoggerThreadWrapperTest.cxx
-  itkThreadDefsTest.cxx
   itkMultiThreaderBaseTest.cxx
   itkMultiThreaderTypeFromEnvironmentTest.cxx
   itkMultiThreadingEnvironmentTest.cxx
@@ -929,12 +928,6 @@ itk_add_test(
     ${TEMP}/test_threadLogger.txt
 )
 itk_add_test(
-  NAME itkThreadDefsTest
-  COMMAND
-    ITKCommon2TestDriver
-    itkThreadDefsTest
-)
-itk_add_test(
   NAME itkTimeProbesTest
   COMMAND
     ITKCommon2TestDriver
@@ -1426,6 +1419,7 @@ set(
   itkSymmetricEllipsoidInteriorExteriorSpatialFunctionGTest.cxx
   itkSymmetricSecondRankTensorGTest.cxx
   itkPoolMultiThreaderGTest.cxx
+  itkThreadDefsGTest.cxx
   itkTBBMultiThreaderGTest.cxx
   itkThreadPoolGTest.cxx
   itkThreadedImageRegionPartitionerGTest.cxx
