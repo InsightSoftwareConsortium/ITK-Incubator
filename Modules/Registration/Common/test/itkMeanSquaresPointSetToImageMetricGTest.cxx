@@ -24,6 +24,7 @@
 
 #include <iostream>
 #include "itkStdStreamStateSave.h"
+#include "itkGTest.h"
 
 /**
  *  This test uses two 2D-Gaussians (standard deviation RegionSize/2)
@@ -34,8 +35,7 @@
  *
  */
 
-int
-itkMeanSquaresPointSetToImageMetricTest(int, char *[])
+TEST(MeanSquaresPointSetToImageMetric, ConvertedLegacyTest)
 {
 
   // Save the format stream variables for std::cout
@@ -191,17 +191,7 @@ itkMeanSquaresPointSetToImageMetricTest(int, char *[])
   // This method do all the necessary connections between the
   // internal components: Interpolator, Transform and Images
   //------------------------------------------------------------
-  try
-  {
-    metric->Initialize();
-  }
-  catch (const itk::ExceptionObject & e)
-  {
-    std::cout << "Metric initialization failed" << std::endl;
-    std::cout << "Reason " << e.GetDescription() << std::endl;
-
-    return EXIT_FAILURE;
-  }
+  ASSERT_NO_THROW(metric->Initialize());
 
 
   //------------------------------------------------------------
@@ -252,38 +242,12 @@ itkMeanSquaresPointSetToImageMetricTest(int, char *[])
   //-------------------------------------------------------
   std::cout << "Check case when Target is nullptr" << std::endl;
   metric->SetFixedPointSet(nullptr);
-  try
-  {
-    std::cout << "Value = " << metric->GetValue(parameters);
-    std::cout << "If you are reading this message the Metric " << std::endl;
-    std::cout << "is NOT managing exceptions correctly    " << std::endl;
+  EXPECT_THROW(std::cout << "Value = " << metric->GetValue(parameters), itk::ExceptionObject)
+    << "If you are reading this message the Metric " << std::endl
+    << "is NOT managing exceptions correctly    ";
 
-    return EXIT_FAILURE;
-  }
-  catch (const itk::ExceptionObject & e)
-  {
-    std::cout << "Exception received (as expected) " << std::endl;
-    std::cout << "Description : " << e.GetDescription() << std::endl;
-    std::cout << "Location    : " << e.GetLocation() << std::endl;
-    std::cout << "Test for exception throwing... PASSED ! " << std::endl;
-  }
-
-  try
-  {
-    metric->GetValueAndDerivative(parameters, measure, derivative);
-    std::cout << "Value = " << measure << std::endl;
-    std::cout << "If you are reading this message the Metric " << std::endl;
-    std::cout << "is NOT managing exceptions correctly    " << std::endl;
-
-    return EXIT_FAILURE;
-  }
-  catch (const itk::ExceptionObject & e)
-  {
-    std::cout << "Exception received (as expected) " << std::endl;
-    std::cout << "Description : " << e.GetDescription() << std::endl;
-    std::cout << "Location    : " << e.GetLocation() << std::endl;
-    std::cout << "Test for exception throwing... PASSED ! " << std::endl;
-  }
-
-  return EXIT_SUCCESS;
+  EXPECT_THROW(metric->GetValueAndDerivative(parameters, measure, derivative), itk::ExceptionObject)
+    << "Value = " << measure << std::endl
+    << "If you are reading this message the Metric " << std::endl
+    << "is NOT managing exceptions correctly    ";
 }
