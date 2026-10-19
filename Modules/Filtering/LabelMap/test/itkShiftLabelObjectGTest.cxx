@@ -18,18 +18,10 @@
 
 #include <iostream>
 #include "itkLabelImageToLabelMapFilter.h"
-#include "itkTestingMacros.h"
+#include "itkGTest.h"
 
-int
-itkShiftLabelObjectTest(int argc, char * argv[])
+TEST(ShiftLabelObject, ConvertedLegacyTest)
 {
-
-  if (argc != 1)
-  {
-    std::cerr << "usage: " << itkNameOfTestExecutableMacro(argv) << "" << std::endl;
-    return EXIT_FAILURE;
-  }
-
   constexpr int dim{ 2 };
 
   using LabelObjectType = itk::LabelObject<unsigned long, dim>;
@@ -85,21 +77,20 @@ itkShiftLabelObjectTest(int argc, char * argv[])
       IndexType index;
       index[0] = ctrI;
       index[1] = ctrJ;
+      SCOPED_TRACE("index " + std::to_string(ctrI) + ", " + std::to_string(ctrJ));
       const unsigned long val = map->GetPixel(index);
       std::cout << "Pixel[" << ctrI << ',' << ctrJ << "]: " << val << std::endl;
       if ((ctrI == 5) || (ctrJ == 5))
       {
-        itkAssertOrThrowMacro((val == 1), "Error in Label Image (foreground).");
+        EXPECT_EQ(val, 1u) << "Error in Label Image (foreground).";
       }
       else
       {
-        itkAssertOrThrowMacro((val == 0), "Error in Label Image (background).");
+        EXPECT_EQ(val, 0u) << "Error in Label Image (background).";
       }
     }
   }
   std::cout << "End - Printing out map." << std::endl << std::endl;
 
   conversion->Print(std::cout);
-
-  return EXIT_SUCCESS;
 }
