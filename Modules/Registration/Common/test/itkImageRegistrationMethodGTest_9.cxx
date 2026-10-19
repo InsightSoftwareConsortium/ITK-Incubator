@@ -24,6 +24,7 @@
 #include "itkCommandVnlIterationUpdate.h"
 
 #include "itkImageRegistrationMethodImageSource.h"
+#include "itkGTest.h"
 
 /**
  *  This program tests one instantiation of the itk::ImageRegistrationMethod class
@@ -31,8 +32,7 @@
  *
  */
 
-int
-itkImageRegistrationMethodTest_9(int argc, char * argv[])
+TEST(ImageRegistrationMethod, ConvertedLegacyTest9)
 {
 
   bool pass = true;
@@ -111,11 +111,6 @@ itkImageRegistrationMethodTest_9(int argc, char * argv[])
 
   double translationScale = 1.0;
 
-  if (argc > 1)
-  {
-    translationScale = std::stod(argv[2]);
-    std::cout << "translationScale = " << translationScale << std::endl;
-  }
 
   for (unsigned int i = 0; i < dimension; ++i)
   {
@@ -132,15 +127,7 @@ itkImageRegistrationMethodTest_9(int argc, char * argv[])
 
   // Initialize the internal connections of the registration method.
   // This can potentially throw an exception
-  try
-  {
-    registration->Initialize();
-  }
-  catch (const itk::ExceptionObject & e)
-  {
-    std::cerr << e << std::endl;
-    return EXIT_FAILURE;
-  }
+  ASSERT_NO_THROW(registration->Initialize());
 
   // Set the parameters of the vnl optimizer
   // this can only be done after the registration has been initialized
@@ -163,15 +150,7 @@ itkImageRegistrationMethodTest_9(int argc, char * argv[])
 
 
   // Start the actual registration process
-  try
-  {
-    registration->Update();
-  }
-  catch (const itk::ExceptionObject & e)
-  {
-    std::cerr << e << std::endl;
-    return EXIT_FAILURE;
-  }
+  EXPECT_NO_THROW(registration->Update());
 
   ParametersType actualParameters = imageSource->GetActualParameters();
   ParametersType finalParameters = registration->GetLastTransformParameters();
@@ -194,12 +173,5 @@ itkImageRegistrationMethodTest_9(int argc, char * argv[])
   }
 
 
-  if (!pass)
-  {
-    std::cout << "Test FAILED." << std::endl;
-    return EXIT_FAILURE;
-  }
-
-  std::cout << "Test PASSED." << std::endl;
-  return EXIT_SUCCESS;
+  EXPECT_TRUE(pass) << "Test FAILED.";
 }
