@@ -23,6 +23,7 @@ itk_module(
     ITKImageSources
   TEST_DEPENDS
     ITKTestKernel
+    ITKGoogleTest
     ${VTKGlueModule}
   EXCLUDE_FROM_DEFAULT
   ENABLE_SHARED
