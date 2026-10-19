@@ -9,7 +9,6 @@ set(
   itkKappaStatisticImageToImageMetricTest.cxx
   itkMatchCardinalityImageToImageMetricTest.cxx
   itkMattesMutualInformationImageToImageMetricTest.cxx
-  itkMultiResolutionImageRegistrationMethodTest.cxx
   itkMultiResolutionImageRegistrationMethodTest_1.cxx
   itkMultiResolutionImageRegistrationMethodTest_2.cxx
   itkMultiResolutionPyramidImageFilterTest.cxx
@@ -76,12 +75,6 @@ itk_add_test(
   COMMAND
     ITKRegistrationCommonTestDriver
     itkMutualInformationHistogramImageToImageMetricTest
-)
-itk_add_test(
-  NAME itkMultiResolutionImageRegistrationMethodTest
-  COMMAND
-    ITKRegistrationCommonTestDriver
-    itkMultiResolutionImageRegistrationMethodTest
 )
 itk_add_test(
   NAME itkNormalizedCorrelationPointSetToImageMetricTest
@@ -296,6 +289,7 @@ set(
   itkMeanSquaresImageMetricGTest.cxx
   itkMeanSquaresPointSetToImageMetricGTest.cxx
   itkMetricParameterCountGTest.cxx
+  itkMultiResolutionImageRegistrationMethodGTest.cxx
   itkMutualInformationMetricGTest.cxx
   itkTransformInitializersGTest.cxx
 )
