@@ -54,6 +54,10 @@ wheel.exclude = [
 
 [tool.scikit-build.cmake.define]
 ITK_WRAP_PYTHON = "ON"
+ITK_WRAP_unsigned_short = "ON"
+ITK_WRAP_double = "ON"
+ITK_WRAP_complex_double = "ON"
+ITK_WRAP_IMAGE_DIMS = "2;3;4"
 BUILD_SHARED_LIBS = "ON"
 BUILD_TESTING = "OFF"
 BUILD_EXAMPLES = "OFF"

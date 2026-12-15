@@ -152,9 +152,9 @@ Scripts are available in ITKPythonPackage to generate build archives on each pla
 ## Single Wheel from the ITK Source Tree
 
 The `pyproject.toml` at the root of the ITK source tree builds one `itk` wheel
-with [scikit-build-core](https://scikit-build-core.readthedocs.io/). It uses
-the default ITK wrapping options, so the wheel is too large for PyPI;
-ITKPythonPackage remains the release path.
+with [scikit-build-core](https://scikit-build-core.readthedocs.io/). It wraps
+the same pixel types and dimensions as ITKPythonPackage, so the wheel is too
+large for PyPI; ITKPythonPackage remains the release path.
 
 ```bash
 uv build --wheel --out-dir dist-wheel
