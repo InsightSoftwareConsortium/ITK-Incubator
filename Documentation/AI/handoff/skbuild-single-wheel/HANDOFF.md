@@ -57,10 +57,11 @@ uv venv --python 3.13 /tmp/v && uv pip install --python /tmp/v/bin/python /tmp/i
   RUNPATH. 78 libraries then kept a build-tree RUNPATH, so an import test
   can pass by loading them from the build directory.
 - **`CMAKE_BUILD_TYPE=MinSizeRel`** plus dead stripping (Linux below).
-- **Wrapping options are ITK defaults** (dimensions `2;3`; `float`,
-  `unsigned_char`, `complex_float`, float vectors, `rgb`/`rgba` unsigned char).
-  ITKPythonPackage also enables `double`, `unsigned_short`, `complex_double`
-  and dimension 4, so this wheel is not equivalent to the PyPI one.
+- **Wrapping options match ITKPythonPackage's pixel types and dimensions**:
+  ITK defaults plus `unsigned_short`, `double`, `complex_double` and
+  dimensions `2;3;4`. ITKPythonPackage also sets `ITK_WRAP_DOC`,
+  `ITK_LEGACY_SILENT`, `ITK_DEFAULT_THREADER=Pool` and TBB, which this wheel
+  does not.
 - **SWIG and CastXML are downloaded prebuilt binaries**, not built
   (`ITK_USE_SYSTEM_SWIG=OFF`, `ITK_USE_SYSTEM_CASTXML=OFF`; CastXML 0.8.0 from
   the CastXMLSuperbuild releases, SWIG 4.4.1 via `FetchContent`). Configure
@@ -71,13 +72,19 @@ uv venv --python 3.13 /tmp/v && uv pip install --python /tmp/v/bin/python /tmp/i
 | Configuration | Wheel size |
 |---|---|
 | Release, no dead strip, TestKernel included, shared libraries | 124 MB |
-| MinSizeRel, dead strip, TestKernel excluded, shared libraries (**current**) | **97 MB** |
+| MinSizeRel, dead strip, TestKernel excluded, shared libraries | 97 MB |
 | Same, static libraries (`-Ccmake.define.BUILD_SHARED_LIBS=OFF`) | 104 MB |
+| MinSizeRel, dead strip, shared, ITKPythonPackage types and dimensions (**current**) | **168 MB** |
 
-The gain from the first row to the second combines three changes; I did not
-measure them separately. Both final wheels pass all 18 functional tests with no
+The first three rows use ITK-default wrapping (dimensions `2;3`). The gain from
+the first row to the second combines three changes; I did not measure them
+separately. The shared and static wheels pass all 18 functional tests with no
 library loaded from the build tree (`LD_DEBUG=libs`). Static is about 7% larger,
 so shared stays the default.
+
+The current wheel passes all 19 tests; the added one covers `double`, `uint16`,
+4D and `complex double`. The extra types double the wrapper modules (446 MB to
+909 MB uncompressed), and the wheel is well over PyPI's limit.
 
 ITKPythonPackage builds static libraries only because ITK's default is
 `BUILD_SHARED_LIBS=OFF`: ITK stopped forcing shared libraries for wrapping in

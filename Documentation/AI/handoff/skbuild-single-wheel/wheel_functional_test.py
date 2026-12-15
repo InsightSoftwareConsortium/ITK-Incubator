@@ -52,6 +52,25 @@ def _():
             assert np.array_equal(v, a)
 
 
+@check("types wrapped by ITKPythonPackage: double, unsigned short, 4D, complex double")
+def _():
+    for dt in (np.float64, np.uint16):
+        a = (rng.random((5, 6, 7)) * 100).astype(dt)
+        im = itk.image_from_array(a)
+        assert np.array_equal(itk.array_from_image(im), a)
+        itk.median_image_filter(im, radius=1)
+    a4 = rng.random((3, 4, 5, 6)).astype(np.float32)
+    im4 = itk.image_from_array(a4)
+    assert itk.Image[itk.F, 4] == type(im4)
+    assert np.array_equal(itk.array_from_image(im4), a4)
+    # PyBuffer does not wrap complex pixels, so exercise complex double via an FFT.
+    d = rng.random((8, 8))
+    f = itk.forward_fft_image_filter(itk.image_from_array(d))
+    assert "stdcomplexD" in str(type(f)) or "CD2" in type(f).__name__, type(f)
+    back = itk.inverse_fft_image_filter(f)
+    assert np.allclose(itk.array_from_image(back), d)
+
+
 @check("filters: median, gaussian, threshold, cc, label stats, morphology")
 def _():
     a = (rng.random((32, 32, 32)) * 255).astype(np.float32)
