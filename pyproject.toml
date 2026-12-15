@@ -41,6 +41,11 @@ wheel.exclude = [
   "itk/cmake/**",
   "itk/pkgconfig/**",
   "itk/lib*-6.0.so",
+  "itk/lib*-6.0.dylib",
+  "itk/libitkhdf5.dylib",
+  "itk/libitkhdf5_*[!1].dylib",
+  "itk/libitkzlib-*.zlib-ng.dylib",
+  "itk/libitktestlib*",
   # Test infrastructure that other modules require at build time.
   "itk/*TestKernel*",
   "itk/itkTestDriver",
@@ -65,6 +70,7 @@ CMAKE_INSTALL_RPATH_USE_LINK_PATH = "OFF"
 if.platform-system = "darwin"
 inherit.cmake.define = "append"
 cmake.define.CMAKE_INSTALL_RPATH = "@loader_path"
+cmake.define.CMAKE_OSX_DEPLOYMENT_TARGET = "11.0"
 cmake.define.CMAKE_MODULE_LINKER_FLAGS = "-Wl,-dead_strip -Wl,-exported_symbol,_PyInit_*"
 
 # Dead stripping: each function gets its own section and the Python modules
