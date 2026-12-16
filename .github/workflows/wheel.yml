@@ -29,7 +29,9 @@ jobs:
                 os: [ubuntu-latest, macos-latest, windows-latest]
         env:
             # The wheel is abi3, so one CPython 3.11 build covers 3.11 and later.
-            CIBW_BUILD: cp311-*
+            # One wheel per OS: the vendored SWIG binary does not run on musllinux.
+            CIBW_BUILD: cp311-manylinux_x86_64 cp311-macosx_arm64 cp311-win_amd64
+            CIBW_ARCHS: auto64
             CIBW_ARCHS_WINDOWS: AMD64
             CIBW_BUILD_VERBOSITY: 1
             CIBW_CONFIG_SETTINGS: ${{ inputs.config_settings }}

@@ -82,7 +82,10 @@ def _():
         im, lower_threshold=100, upper_threshold=255, inside_value=1, outside_value=0,
         ttype=(type(im), UC),
     )
-    cc = itk.connected_component_image_filter(bt)
+    # Image[UL] is not wrapped for RelabelComponentImageFilter where long is 32-bit.
+    cc = itk.connected_component_image_filter(
+        bt, ttype=(UC, itk.Image[itk.US, 3])
+    )
     itk.relabel_component_image_filter(cc)
     itk.grayscale_dilate_image_filter(im, kernel=itk.FlatStructuringElement[3].Ball(1))
     sf = itk.StatisticsImageFilter[type(im)].New(Input=im)
