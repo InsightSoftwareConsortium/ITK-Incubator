@@ -50,9 +50,16 @@ cd ITK-Incubator
 git switch -c my-prototype
 ```
 
-When you open a pull request, check both the base repository and the base
-branch. GitHub may preselect upstream ITK or `welcome`; choose ITK-Incubator
-and `main`, or the incubator branch you are building on.
+The `main` branch mirrors ITK's `main`, so do not merge prototypes into it.
+Keep each prototype on its own branch and push that branch here:
+
+```bash
+git push -u origin my-prototype
+```
+
+To contribute to an existing prototype, open a pull request against that
+prototype's branch. Check both the base repository and the base branch before
+you submit, because GitHub may preselect upstream ITK or `welcome`.
 
 ## Moving work to ITK
 
