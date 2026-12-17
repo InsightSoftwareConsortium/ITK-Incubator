@@ -18,6 +18,8 @@
 
 // First include the header file to be tested:
 #include "itkPoolMultiThreader.h"
+#include "itkBSplineDecompositionImageFilter.h"
+#include "itkCastImageFilter.h"
 #include "itkCommand.h"
 #include "itkImage.h"
 #include "itkImageSource.h"
@@ -27,6 +29,11 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <condition_variable>
+#include <cstdlib>
+#include <future>
+#include <iostream>
+#include <mutex>
 #include <stdexcept>
 #include <thread>
 #include <vector>
@@ -180,6 +187,77 @@ ThrowOnSecondEventWhileWorkUnitsAreRunning(itk::Object *, const itk::EventObject
     throw std::runtime_error("Expected exception from a progress observer");
   }
 }
+
+
+// Calls nestedCall from every pool thread and from the calling thread, once all of them are busy with an outer work
+// unit. Aborts on a deadlock, because the blocked pool threads could not be joined at exit.
+template <typename TNestedCall>
+void
+CallFromAllThreadsAtOnce(const TNestedCall & nestedCall)
+{
+  const ScopedGlobalDefaultThreader scopedThreader(itk::MultiThreaderBase::ThreaderEnum::Pool);
+
+  const auto              threader = itk::PoolMultiThreader::New();
+  const itk::ThreadIdType numberOfOuterWorkUnits = threader->GetMaximumNumberOfThreads() + 1;
+  threader->SetNumberOfWorkUnits(numberOfOuterWorkUnits);
+
+  std::mutex              mutex;
+  std::condition_variable allStarted;
+  itk::ThreadIdType       numberOfStartedWorkUnits{ 0 };
+
+  auto finished = std::async(std::launch::async, [&] {
+    threader->ParallelizeArray(
+      0,
+      numberOfOuterWorkUnits,
+      [&](itk::SizeValueType) {
+        {
+          std::unique_lock<std::mutex> lock(mutex);
+          if (++numberOfStartedWorkUnits == numberOfOuterWorkUnits)
+          {
+            allStarted.notify_all();
+          }
+          allStarted.wait(lock, [&] { return numberOfStartedWorkUnits == numberOfOuterWorkUnits; });
+        }
+        nestedCall();
+      },
+      nullptr);
+  });
+
+  if (finished.wait_for(std::chrono::seconds(60)) != std::future_status::ready)
+  {
+    std::cerr << "Deadlock: nested parallel calls did not finish within 60 s" << std::endl;
+    std::abort();
+  }
+  finished.get();
+}
+
+
+template <typename TFilter>
+void
+ExpectFilterUpdatesFromAllThreadsAtOnce()
+{
+  std::atomic<itk::ThreadIdType> numberOfUpdates{ 0 };
+
+  const auto updateFilter = [&numberOfUpdates] {
+    const auto image = TFilter::InputImageType::New();
+    image->SetRegions(itk::Size<2>{ { 16, 16 } });
+    image->AllocateInitialized();
+
+    const auto filter = TFilter::New();
+    filter->SetInput(image);
+    filter->SetNumberOfWorkUnits(numberOfWorkUnits);
+    filter->Update();
+    ++numberOfUpdates;
+  };
+
+  // The first update creates the global DataObject::ReleaseDataFlag, which is not thread-safe.
+  updateFilter();
+  numberOfUpdates = 0;
+
+  CallFromAllThreadsAtOnce(updateFilter);
+
+  EXPECT_EQ(numberOfUpdates, itk::PoolMultiThreader::New()->GetMaximumNumberOfThreads() + 1);
+}
 } // namespace
 
 
@@ -236,4 +314,68 @@ TEST(PoolMultiThreader, ParallelizeImageRegionHandlesPixelCountsThatOverflow32Bi
   threader->ParallelizeImageRegion(2, index, size, funcP, nullptr);
 
   EXPECT_EQ(callCount, static_cast<int>(expectedUnits));
+}
+
+
+TEST(PoolMultiThreader, CastImageFilterUpdatesInsideWorkUnits)
+{
+  ExpectFilterUpdatesFromAllThreadsAtOnce<itk::CastImageFilter<itk::Image<float, 2>, itk::Image<double, 2>>>();
+}
+
+
+TEST(PoolMultiThreader, BSplineDecompositionImageFilterUpdatesInsideWorkUnits)
+{
+  ExpectFilterUpdatesFromAllThreadsAtOnce<
+    itk::BSplineDecompositionImageFilter<itk::Image<float, 2>, itk::Image<double, 2>>>();
+}
+
+
+TEST(PoolMultiThreader, ParallelizeArrayInsideWorkUnitsProcessesEveryElement)
+{
+  std::atomic<itk::SizeValueType> sum{ 0 };
+
+  CallFromAllThreadsAtOnce([&sum] {
+    const auto threader = itk::PoolMultiThreader::New();
+    threader->SetNumberOfWorkUnits(numberOfWorkUnits);
+    threader->ParallelizeArray(0, 100, [&sum](const itk::SizeValueType i) { sum += i; }, nullptr);
+  });
+
+  EXPECT_EQ(sum, 4950 * (itk::PoolMultiThreader::New()->GetMaximumNumberOfThreads() + 1));
+}
+
+
+TEST(PoolMultiThreader, SingleMethodExecuteInsideWorkUnitsRunsEveryWorkUnit)
+{
+  std::atomic<itk::ThreadIdType> numberOfCalls{ 0 };
+
+  CallFromAllThreadsAtOnce([&numberOfCalls] {
+    const auto threader = itk::PoolMultiThreader::New();
+    threader->SetNumberOfWorkUnits(numberOfWorkUnits);
+    threader->SetSingleMethodAndExecute(
+      [](void * workUnitInfo) -> itk::ITK_THREAD_RETURN_TYPE {
+        const auto * const info = static_cast<itk::MultiThreaderBase::WorkUnitInfo *>(workUnitInfo);
+        ++*static_cast<std::atomic<itk::ThreadIdType> *>(info->UserData);
+        return itk::ITK_THREAD_RETURN_DEFAULT_VALUE;
+      },
+      &numberOfCalls);
+  });
+
+  EXPECT_EQ(numberOfCalls, numberOfWorkUnits * (itk::PoolMultiThreader::New()->GetMaximumNumberOfThreads() + 1));
+}
+
+
+TEST(PoolMultiThreader, ParallelizeArrayInsideThreadsStartedByWorkUnitsProcessesEveryElement)
+{
+  std::atomic<itk::SizeValueType> sum{ 0 };
+
+  CallFromAllThreadsAtOnce([&sum] {
+    std::thread thread([&sum] {
+      const auto threader = itk::PoolMultiThreader::New();
+      threader->SetNumberOfWorkUnits(numberOfWorkUnits);
+      threader->ParallelizeArray(0, 100, [&sum](const itk::SizeValueType i) { sum += i; }, nullptr);
+    });
+    thread.join();
+  });
+
+  EXPECT_EQ(sum, 4950 * (itk::PoolMultiThreader::New()->GetMaximumNumberOfThreads() + 1));
 }
