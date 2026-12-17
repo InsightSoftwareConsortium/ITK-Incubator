@@ -214,6 +214,12 @@ private:
   /** The continuously running thread function */
   static void
   ThreadExecute();
+
+  /** Whether the calling thread is one of the threads of the pool. */
+  static bool
+  IsPoolThread();
+
+  friend class PoolMultiThreader;
 };
 
 } // namespace itk
