@@ -925,6 +925,10 @@ set(
   ITK_CONFIG_MODULE_API_FILE
   "\${ITK_INSTALL_PREFIX}/${ITK_INSTALL_PACKAGE_DIR}/ITKModuleAPI.cmake"
 )
+# An installed limited-API ITK accepts any compatible interpreter; the build-time path may not exist.
+if(ITK_USE_PYTHON_LIMITED_API)
+  set(ITK_CONFIG_PYTHON3_EXECUTABLE "")
+endif()
 configure_file(CMake/ITKConfig.cmake.in CMakeFiles/ITKConfig.cmake @ONLY)
 
 #-----------------------------------------------------------------------------
