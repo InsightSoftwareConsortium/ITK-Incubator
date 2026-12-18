@@ -1,8 +1,10 @@
 # Design: external-module plug-in wheels for the shared-library `itk` wheel
 
-Status: proposal. Nothing here is implemented. It builds on the single
-`itk` wheel described in [HANDOFF.md](./HANDOFF.md), which ships shared ITK
-libraries in `site-packages/itk/` and excludes every development file.
+Status: prototype. The `itk-sdk` wheel and a test plug-in build and pass on
+macOS arm64 (see [Prototype results](#prototype-results)); the CI workflow
+builds them on Linux, macOS and Windows but has not run yet. It builds on the
+single `itk` wheel described in [HANDOFF.md](./HANDOFF.md), which ships shared
+ITK libraries in `site-packages/itk/` and excludes every development file.
 
 ## Decisions
 
@@ -37,7 +39,7 @@ wrapping CMake infrastructure, the SWIG typedef indices (`*.i`, `*.idx`,
 `${ITK_INSTALL_PACKAGE_DIR}/Wrapping`. `ITKModuleExternal.cmake` finds them
 there, so an external module can be wrapped against an **install tree**
 instead of a build tree. This is the basis of the SDK, subject to the
-prerequisite changes listed under "Prerequisite ITK changes" below.
+changes listed under "ITK changes for install-tree plug-ins" below.
 
 ## `itk-sdk` wheel
 
@@ -53,47 +55,46 @@ installed once, split into two wheels.
 | Wrapping infrastructure and indices | `${ITK_INSTALL_PACKAGE_DIR}/Wrapping` | not installed (option OFF) |
 | Static archives (`libvcl.a`) and Windows import libraries (`*.lib`) | `ITK_INSTALL_ARCHIVE_DIR` | excluded (`itk/*.a`, `lib/**`) |
 | `libITKTestKernel*`, `libitktestlib*`, `itkTestDriver` | `ITK_INSTALL_LIBRARY_DIR` / `RUNTIME_DIR` | excluded |
+| The real zlib-ng library file (macOS `libitkzlib-6.0.1.3.1.zlib-ng.dylib`) | `ITK_INSTALL_LIBRARY_DIR` | excluded; `itk` ships it under its SONAME |
 
 The prefix layout was verified on macOS by running `cmake --install` on the wheel build tree:
 
 - `ITKTargets.cmake` computes `_IMPORT_PREFIX` relative to its own path. `IMPORTED_LOCATION` values name the versioned shared library that the `itk` wheel ships, for example `${_IMPORT_PREFIX}/itk/libITKCommon-6.0.1.dylib`.
 - If the SDK installs into the same `site-packages` as `itk`, `_IMPORT_PREFIX` resolves to `site-packages` and the imported targets bind to the runtime libraries of the installed `itk` wheel.
-- `ITKTargets.cmake` fails at `find_package(ITK)` time if any imported file is missing. The excluded `libITKTestKernel` (2.9 MB) and `libitktestlib` (84 KB) are exported targets, as is `libvcl.a`.
-  - So the SDK must ship them, or the `itk` wheel must keep them.
-  - Shipping them in the SDK keeps the runtime wheel free of test code.
+- `ITKTargets.cmake` fails at `find_package(ITK)` time if any imported file is missing. The excluded `libITKTestKernel` (2.9 MB), `libitktestlib` (84 KB), `itkTestDriver`, `libvcl.a` and the real zlib-ng file are imported targets or locations.
+  - So the SDK ships them, which keeps the runtime wheel free of test code.
+  - To recheck after a change, compare every `IMPORTED_LOCATION` in the SDK's `ITKTargets-*.cmake` with the union of both wheels' file lists.
 - `ITKConfig.cmake` records the `ITK_WRAP_*` type options and `ITK_WRAP_IMAGE_DIMS`. A plug-in's wrapping therefore instantiates only the types that the `itk` wheel wraps.
 
-### Required install-directory changes
+### Install directories
 
 With the defaults, the SDK would create top-level `include/`, `lib/` and
-`share/` directories in `site-packages`. Instead, put the development
-directories in an `itk_sdk/` package. These settings affect only files that
-the `itk` wheel excludes:
+`share/` directories in `site-packages`. `CMake/ITKPythonWheel.cmake` puts the
+development directories in an `itk_sdk/` package instead. These settings
+affect only files that the `itk` wheel excludes:
 
-```toml
-ITK_INSTALL_INCLUDE_DIR = "itk_sdk/include/ITK-6.0"
-ITK_INSTALL_PACKAGE_DIR = "itk_sdk/lib/cmake/ITK-6.0"
-ITK_INSTALL_ARCHIVE_DIR = "itk_sdk/lib"
-ITK_INSTALL_DATA_DIR    = "itk_sdk/share/ITK-6.0"
-ITK_INSTALL_WRAPPING_DEVELOPMENT_FILES = "ON"
+```cmake
+set(ITK_INSTALL_ARCHIVE_DIR itk_sdk/lib CACHE STRING "")
+set(ITK_INSTALL_INCLUDE_DIR itk_sdk/include/ITK-6.0 CACHE STRING "")
+set(ITK_INSTALL_PACKAGE_DIR itk_sdk/lib/cmake/ITK-6.0 CACHE STRING "")
+set(ITK_INSTALL_WRAPPING_DEVELOPMENT_FILES ON CACHE BOOL "")
 ```
 
+`ITK_INSTALL_DATA_DIR` (`share/`, GDCM XML dictionaries) stays excluded from both wheels.
+
 - **Relative paths:** `CMakeLists.txt` derives the install prefix from the depth of `ITK_INSTALL_PACKAGE_DIR`. Generated module files and `ITKTargets.cmake` are prefix-relative, so they still reach the runtime libraries in `site-packages/itk/`. This holds when CMake generates the install with these values; moving already-installed files afterwards does not work.
-- **Shared library directory:** the test libraries stay in `ITK_INSTALL_LIBRARY_DIR` (`itk/`). They are the only SDK files written into `itk/`.
-- **Exclusions:** the `itk` wheel's `wheel.exclude` becomes `itk_sdk/**` plus the test libraries.
+- **Shared library directory:** the test libraries, `itkTestDriver`, `libvcl.a` and the zlib-ng file stay in `itk/`. They are the only SDK files written into `itk/`.
+- **Exclusions:** the `itk` wheel's `wheel.exclude` adds `itk_sdk/**` and keeps excluding those files.
 
 ### Producing two wheels from one build
 
-There are two options:
+`Utilities/PythonSDK/pyproject.toml` is a second project:
 
-1. **Install components.**
-   - The `itk` wheel uses scikit-build-core `install.components` for runtime and Python components only.
-   - The SDK `pyproject.toml` (for example `Utilities/PythonSDK/pyproject.toml`) points `cmake.source-dir` at the ITK root, reuses `build-dir`, and installs the development and `*WrappingDevelopment` components.
-   - This needs a component audit, because some install rules use the default component.
-2. **Exclude and include patterns.** Both wheels install everything; `itk` keeps `wheel.exclude`, and `itk-sdk` excludes the runtime files.
-   - This is simpler, but the second wheel rebuilds unless both share a persistent `build-dir`.
-
-Option 1 is preferred for the published pair. Option 2 is sufficient for a prototype.
+- **Shared tree.** It sets `cmake.source-dir = "../.."` and `build-dir = "../../build-wheel"`. Build the `itk` wheel first; the SDK build then only installs.
+- **One configuration.** Both pyprojects load `CMake/ITKPythonWheel.cmake` with `cmake.args = ["-C..."]`, so they cannot drift apart. The darwin override for `CMAKE_OSX_DEPLOYMENT_TARGET` stays in both pyprojects, because scikit-build-core reads the wheel's macOS tag only from `cmake.define`.
+- **Install everything, then filter.** Install components were audited and rejected. Runtime files come from about eight differently named components, `Unspecified` mixes runtime files with Eigen's CMake targets, and on macOS `Libraries` and `libraries` collide. The SDK keeps files with a gitignore-style allow-list (`"*"`, then `"!itk_sdk/**"` and the imported files in `itk/`).
+- **`itk_sdk/__init__.py` is force-included.** scikit-build-core matches `wheel.packages` files against `wheel.exclude` relative to the package directory, so `"*"` removed it.
+- **Same interpreter, no isolation.** Both builds must use one interpreter: `--no-build-isolation` locally, and `CIBW_BUILD_FRONTEND="build; args: --no-isolation"` in CI. A different `Python3_EXECUTABLE` changes the wrapping command lines and regenerates every wrapper.
 
 ### CMake discovery
 
@@ -109,44 +110,53 @@ itk = "itk_sdk"
 - **Result:** `find_package(ITK)` locates `itk_sdk/lib/cmake/ITK-6.0` without `ITK_DIR`.
 - **Do not target `itk`:** pointing the entry point at `itk` would import the whole runtime package during the build.
 
-### Prerequisite ITK changes
+### ITK changes for install-tree plug-ins
 
-Install-tree wrapping currently assumes the consumer owns the ITK tree, and
-the SDK breaks that assumption in two ways. Both must change before an SDK
-wheel is usable:
+Install-tree wrapping assumed the consumer owns the ITK tree. Three changes
+make an installed SDK usable:
 
 1. **Recorded interpreter.**
-   - `ITKModuleExternalSettings.cmake` requires the consumer's `Python3_EXECUTABLE` to resolve to the interpreter recorded in `ITKConfig.cmake` (`ITK_WRAP_PYTHON_EXECUTABLE`). For a wheel build that is a deleted temporary build environment.
-   - For install-tree consumers, check Python version and limited-API compatibility instead of the path. `ITK_USE_PYTHON_LIMITED_API` is already compared separately.
+   - `ITKModuleExternalSettings.cmake` required the consumer's `Python3_EXECUTABLE` to resolve to the interpreter recorded in `ITKConfig.cmake`. For a wheel build that is a deleted temporary environment.
+   - `CMakeLists.txt` now records no interpreter in the install-tree `ITKConfig.cmake` when `ITK_USE_PYTHON_LIMITED_API` is on. The build-tree config keeps it, and the limited-API setting is still compared.
 2. **Outputs written into `ITK_DIR`.**
-   - `ITKModuleExternal.cmake` defaults `ITK_BINARY_DIR` to `ITK_DIR`.
-   - `WrappingConfigCommon.cmake` and `Wrapping/CMakeLists.txt` derive the generated Python package, Configuration, index, stub and pickle directories from it.
-   - Against an SDK in `site-packages`, this writes build products into an installed distribution, or fails if that is read-only.
-   - Install-tree consumers need outputs under their own binary directory, and the SDK must be read only as input.
+   - For an installed ITK (no `CMakeCache.txt` in `ITK_DIR`), `ITKModuleExternal.cmake` sets `ITK_BINARY_DIR` to `${CMAKE_BINARY_DIR}/ITK`.
+   - The wrapping code derives its output roots from `ITK_BINARY_DIR` instead of `ITK_DIR`; the two are equal for ITK itself and for build-tree consumers.
+   - The plug-in writes its own indices next to ITK's, so configure copies the SDK's `Wrapping/Typedefs` (78 MB) into that private directory.
+   - Building against an installed SDK without isolation then adds no files to it, apart from Python bytecode caches.
+3. **Module shared libraries in the wheel.** The `SKBUILD` install hook installed only `PythonWheelRuntimeLibraries`. A plug-in's own shared library installs as `RuntimeLibraries` and was missing from the wheel. The hook now installs both components.
 
-## Plug-in wheel (example: ITKElastix)
+## Plug-in wheel
+
+`Utilities/PythonSDK/test/SDKPluginTest` is a minimal plug-in: a filter
+derived from a class the `itk` wheel wraps, plus a small shared library.
+Its `pyproject.toml`:
 
 ```toml
 [build-system]
-requires = ["scikit-build-core", "itk-sdk==6.0.1"]
+requires = ["scikit-build-core>=0.12", "itk-sdk==6.0.0"]
 build-backend = "scikit_build_core.build"
 
 [project]
-dependencies = ["itk==6.0.1"]
+dependencies = ["itk==6.0.0"]
 
 [tool.scikit-build]
-wheel.py-api = "cp311"
 wheel.packages = []
+wheel.py-api = "cp311"
+wheel.exclude = ["itk/lib*-6.0.so", "itk/lib*-6.0.dylib"]
 
 [tool.scikit-build.cmake.define]
-BUILD_SHARED_LIBS = "ON"
 BUILD_TESTING = "OFF"
-PY_SITE_PACKAGES_PATH = "."
 WRAP_ITK_INSTALL_COMPONENT_IDENTIFIER = "PythonWheel"
+ITK_INSTALL_LIBRARY_DIR = "itk"
+ITK_INSTALL_RUNTIME_DIR = "itk"
 CMAKE_INSTALL_RPATH = "$ORIGIN"          # @loader_path on macOS
+CMAKE_BUILD_WITH_INSTALL_RPATH = "ON"
 CMAKE_INSTALL_RPATH_USE_LINK_PATH = "OFF"
 ```
 
+- **Seeded settings.** `BUILD_SHARED_LIBS` is seeded from the SDK, and `PY_SITE_PACKAGES_PATH` is set by the `SKBUILD` branch of `ITKModuleExternal.cmake`.
+- **Module libraries.** A module with a `src/` library must set `<Module>_LIBRARIES` before `include(ITKModuleExternal)`. Otherwise the wrapper does not link the library, and on macOS the missing symbol only fails at import.
+- **In-tree discovery.** ITK's configure treats every `itk-module.cmake` in its source tree as a module, so the test module is `EXCLUDE_FROM_DEFAULT`.
 - **ITK linkage:** with `BUILD_SHARED_LIBS=ON` the extension links against the `itk` wheel's libraries. The plug-in's own third-party code may stay static; elastix does not support shared builds and already sets this locally in its `CMakeLists.txt`.
 - **Location:** the extension lands in `itk/` next to `libITK*`, so `$ORIGIN` (Linux), `@loader_path` (macOS) and the colocated-DLL search (Windows, CPython 3.8+) resolve ITK without a loader shim.
 - **castxml and SWIG** are downloaded by the wrapping configure step, as for an in-tree build. To use the PyPI `castxml` and `swig` packages from build requirements instead, also set `ITK_USE_SYSTEM_CASTXML=ON` and `ITK_USE_SYSTEM_SWIG=ON`, and record the tool versions tested with the SDK.
@@ -175,10 +185,28 @@ CMAKE_INSTALL_RPATH_USE_LINK_PATH = "OFF"
 ## CI and migration
 
 - **cibuildwheel recipe.** A plug-in's workflow becomes cibuildwheel. The SDK arrives through build isolation, so no ITKPythonBuilds download is needed. The repair command installs `itk==X.Y.Z` first, as described above.
+- **This repository's workflow.**
+  - `.github/workflows/wheel.yml` builds `itk-sdk` inside the `itk` cibuildwheel run: the repair command writes it to the output directory. On Linux the build tree exists only inside the container.
+  - A second cibuildwheel step builds and tests the plug-in against that wheelhouse, with repair disabled.
 - **Release order.** ITK releases `itk` and `itk-sdk` together for each platform. Plug-ins rebuild for each ITK patch release, a consequence of the exact pin.
 - **Downstream repositories.**
   - ITKRemoteModuleBuildTestPackageAction gains an SDK-based job.
   - ITKPythonPackage's module path (`--module-itk-dir install`) is the closest existing analogue.
+
+## Prototype results
+
+macOS arm64, CPython 3.11, MinSizeRel, ITKPythonPackage pixel types and dimensions:
+
+| Wheel | Size | Contents |
+|---|---|---|
+| `itk-6.0.0-cp311-abi3-macosx_11_0_arm64` | 113 MB | runtime only; no headers, CMake files or test libraries |
+| `itk_sdk-6.0.0-cp311-abi3-macosx_11_0_arm64` | 16 MB (114 MB unpacked) | 4170 headers, CMake config, wrapping indices, test libraries, `libvcl.a` |
+| `itk_sdkplugintest-0.1.0-cp311-abi3-macosx_11_0_arm64` | 148 KB | wrapper, its shared library, Configuration files |
+
+- **Isolated build.** The plug-in builds in an isolated environment that resolves `itk-sdk` and `itk` from a local wheel directory, and `find_package(ITK)` succeeds through the `cmake.prefix` entry point.
+- **Runtime.** With `itk` and the plug-in installed, `test_sdk_plugin.py` passes. The plug-in's filter output feeds a filter from the `itk` wheel. `wheel_functional_test.py` passes 19/19.
+- **Load paths.** `DYLD_PRINT_LIBRARIES` shows every ITK and plug-in library loading from the venv's `site-packages/itk`.
+- **Rebuild cost.** Every scikit-build-core build uses a new temporary `CMAKE_INSTALL_PREFIX`. GDCM writes that prefix into `gdcmConfigure.h`, so each wheel build recompiles GDCM and its dependents: about 540 steps, roughly 2 minutes here. This is not specific to the SDK.
 
 ## Open questions
 
