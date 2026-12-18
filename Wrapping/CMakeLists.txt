@@ -52,7 +52,7 @@ set(WRAP_ITK_CONFIG_DIR "${WrapITK_SOURCE_DIR}/")
 set(WRAP_ITK_CMAKE_DIR "${WrapITK_SOURCE_DIR}")
 set(
   WRAPPER_MASTER_INDEX_OUTPUT_DIR
-  "${ITK_DIR}/Wrapping/Typedefs"
+  "${ITK_BINARY_DIR}/Wrapping/Typedefs"
   CACHE INTERNAL
   "typedefs dir"
 )
@@ -95,7 +95,7 @@ set(ITK_STUB_BASENAME "itk")
 # ITK_STUB_DIR: all stub files are stored in this directory
 set(
   ITK_STUB_DIR
-  "${ITK_DIR}/Wrapping/Generators/Python/${ITK_STUB_BASENAME}"
+  "${ITK_BINARY_DIR}/Wrapping/Generators/Python/${ITK_STUB_BASENAME}"
   CACHE INTERNAL
   "where python interface files are stored."
 )
@@ -104,12 +104,12 @@ file(MAKE_DIRECTORY ${ITK_STUB_DIR})
 # ITK_PKL_DIR: all temporary pickled object AST representations stored here
 set(
   ITK_PKL_DIR
-  "${ITK_DIR}/Wrapping/Generators/Python/itk-pkl"
+  "${ITK_BINARY_DIR}/Wrapping/Generators/Python/itk-pkl"
   CACHE INTERNAL
   "where temp pkl files are stored"
 )
 file(MAKE_DIRECTORY ${ITK_PKL_DIR})
-set(WRAP_ITK_TYPEDEFS_DIRECTORY "${ITK_DIR}/Wrapping/Typedefs")
+set(WRAP_ITK_TYPEDEFS_DIRECTORY "${ITK_BINARY_DIR}/Wrapping/Typedefs")
 set(WRAP_ITK_LIB_DIRECTORY "${CMAKE_LIBRARY_OUTPUT_DIRECTORY}")
 
 ###############################################################################
