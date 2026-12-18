@@ -162,3 +162,19 @@ uv build --wheel --out-dir dist-wheel
 
 Pass CMake options with `-Ccmake.define.<NAME>=<VALUE>`. The build directory
 `build-wheel/` persists, so repeated builds are incremental.
+
+`Utilities/PythonSDK` builds the matching `itk-sdk` wheel: headers, CMake
+configuration and wrapping files for building external modules as plug-in
+wheels against the `itk` wheel. It installs from the same `build-wheel/`, so
+build the `itk` wheel first, from one environment that has scikit-build-core
+installed:
+
+```bash
+uv build --wheel --no-build-isolation --out-dir dist-wheel
+uv build --wheel --no-build-isolation --out-dir dist-wheel Utilities/PythonSDK
+```
+
+A plug-in lists `itk-sdk==<version>` in `build-system.requires` and
+`itk==<version>` in its dependencies; `find_package(ITK)` finds the SDK
+through its `cmake.prefix` entry point. `Utilities/PythonSDK/test/SDKPluginTest`
+is a minimal example.

@@ -29,15 +29,18 @@ cmake.build-type = "MinSizeRel"
 build-dir = "build-wheel"
 wheel.packages = []
 wheel.py-api = "cp311"
+# CMake/ITKPythonWheel.cmake holds the configuration shared with the itk-sdk
+# wheel in Utilities/PythonSDK, which installs from the same build-dir.
+cmake.args = ["-CCMake/ITKPythonWheel.cmake"]
 # Third-party libraries install under inconsistent component names, so install
 # everything and drop the development files.
 # Unversioned lib*.so are symlinks that wheels store as duplicate copies.
 wheel.exclude = [
+  "itk_sdk/**",
   "include/**",
   "lib/**",
   "share/**",
   "bin/**",
-  "itk/*.a",
   "itk/cmake/**",
   "itk/pkgconfig/**",
   "itk/lib*-6.0.so",
@@ -45,48 +48,18 @@ wheel.exclude = [
   "itk/libitkhdf5.dylib",
   "itk/libitkhdf5_*[!1].dylib",
   "itk/libitkzlib-*.zlib-ng.dylib",
+  # Test libraries and static archives ship in itk-sdk; ITKTargets.cmake imports them.
+  "itk/*.a",
   "itk/libitktestlib*",
-  # Test infrastructure that other modules require at build time.
   "itk/*TestKernel*",
   "itk/itkTestDriver",
   "itk/Configuration/*TestKernel*",
 ]
 
-[tool.scikit-build.cmake.define]
-ITK_WRAP_PYTHON = "ON"
-ITK_WRAP_unsigned_short = "ON"
-ITK_WRAP_double = "ON"
-ITK_WRAP_complex_double = "ON"
-ITK_WRAP_IMAGE_DIMS = "2;3;4"
-BUILD_SHARED_LIBS = "ON"
-BUILD_TESTING = "OFF"
-BUILD_EXAMPLES = "OFF"
-PY_SITE_PACKAGES_PATH = "."
-ITK_INSTALL_LIBRARY_DIR = "itk"
-ITK_INSTALL_RUNTIME_DIR = "itk"
-CMAKE_INSTALL_RPATH = "$ORIGIN"
-# Installing a library's unversioned symlink re-copies the real file from the
-# build tree, which discards the RPATH rewrite. Linking with $ORIGIN avoids it.
-CMAKE_BUILD_WITH_INSTALL_RPATH = "ON"
-CMAKE_INSTALL_RPATH_USE_LINK_PATH = "OFF"
-
+# scikit-build-core derives the macOS wheel tag only from a cmake.define.
 [[tool.scikit-build.overrides]]
 if.platform-system = "darwin"
-inherit.cmake.define = "append"
-cmake.define.CMAKE_INSTALL_RPATH = "@loader_path"
 cmake.define.CMAKE_OSX_DEPLOYMENT_TARGET = "11.0"
-cmake.define.CMAKE_MODULE_LINKER_FLAGS = "-Wl,-dead_strip -Wl,-exported_symbol,_PyInit_*"
-
-# Dead stripping: each function gets its own section and the Python modules
-# export only PyInit_*, so the linker can drop unreferenced code. The version
-# script path is relative to the link directory, which is build-dir.
-[[tool.scikit-build.overrides]]
-if.platform-system = "linux"
-inherit.cmake.define = "append"
-cmake.define.CMAKE_C_FLAGS = "-ffunction-sections -fdata-sections"
-cmake.define.CMAKE_CXX_FLAGS = "-ffunction-sections -fdata-sections"
-cmake.define.CMAKE_SHARED_LINKER_FLAGS = "-Wl,--gc-sections"
-cmake.define.CMAKE_MODULE_LINKER_FLAGS = "-Wl,--gc-sections -Wl,--version-script=../Wrapping/Generators/Python/python_module_exports.map"
 
 [tool.black]
 line-length = 88

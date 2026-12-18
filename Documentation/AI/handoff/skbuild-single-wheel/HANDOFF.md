@@ -16,6 +16,9 @@ under PyPI's 100 MB file limit.
 | File | Change |
 |---|---|
 | `pyproject.toml` | Adds `[build-system]`, `[project]`, `[tool.scikit-build]`. The existing `[tool.pixi.*]` tables are untouched. |
+| `CMake/ITKPythonWheel.cmake` | Initial cache (`cmake.args = ["-C..."]`) with the CMake settings shared by the `itk` and `itk-sdk` wheels. |
+| `Utilities/PythonSDK/` | The `itk-sdk` wheel project and a test plug-in; see [PLUGIN-DESIGN.md](./PLUGIN-DESIGN.md). |
+| `CMakeLists.txt`, `CMake/ITKModuleExternal.cmake`, `Wrapping/` | Let an external module build and package against an installed ITK (PLUGIN-DESIGN.md, "ITK changes for install-tree plug-ins"). |
 | `Wrapping/Generators/Python/python_module_exports.map` | Linux version script: Python modules export only `PyInit_*`. |
 | `Documentation/docs/contributing/python_packaging.md` | Short "Single Wheel from the ITK Source Tree" section. |
 | this directory | Handoff notes and `wheel_functional_test.py`. |
@@ -31,6 +34,13 @@ uv venv --python 3.13 /tmp/v && uv pip install --python /tmp/v/bin/python /tmp/i
 - `build-dir = "build-wheel"` persists, so later builds are incremental. Run a
   second variant with `-Cbuild-dir=build-wheel-other` to keep both.
 - Pass CMake options with `-Ccmake.define.NAME=VALUE`.
+- `CMake/ITKPythonWheel.cmake` is an initial cache, which never overrides an
+  existing cache entry. After editing it, delete `build-wheel/`.
+- Build with `--no-build-isolation` from one environment that has
+  scikit-build-core installed. A new interpreter path changes the wrapping
+  command lines and regenerates every wrapper.
+- Build the SDK after the `itk` wheel, from the same environment:
+  `uv build --wheel --no-build-isolation --out-dir /tmp/itk-wheel Utilities/PythonSDK`.
 - Run the test with `-I` from a directory that is not the repo, so `import itk`
   cannot pick up the source tree.
 
@@ -46,11 +56,12 @@ uv venv --python 3.13 /tmp/v && uv pip install --python /tmp/v/bin/python /tmp/i
   work: HDF5, GDCM, MINC, double-conversion and zlib install their shared
   libraries under components other than `RuntimeLibraries`, and zlib's shares
   `Unspecified` with its headers.
-- **`wheel.exclude` drops** `include/`, `lib/`, `share/`, `bin/`, `itk/*.a`,
-  `itk/cmake`, `itk/pkgconfig`, the unversioned `itk/lib*-6.0.so` symlinks
-  (a wheel stores each symlink as a full copy, about 57 MB), and
+- **`wheel.exclude` drops** `itk_sdk/`, `include/`, `lib/`, `share/`, `bin/`,
+  `itk/*.a`, `itk/cmake`, `itk/pkgconfig`, the unversioned `itk/lib*-6.0.so`
+  symlinks (a wheel stores each symlink as a full copy, about 57 MB), and
   `ITKTestKernel` plus `itkTestDriver`. `Module_ITKTestKernel=OFF` did not
-  stop TestKernel from being built, so it is excluded from the wheel instead.
+  stop TestKernel from being built; `ITKTargets.cmake` imports it, so it ships
+  in `itk-sdk`.
 - **`CMAKE_BUILD_WITH_INSTALL_RPATH=ON`.** Without it, the install rewrites a
   library's RUNPATH to `$ORIGIN`, then installing that library's unversioned
   symlink re-copies the real file from the build tree and restores the build
@@ -109,11 +120,9 @@ inference, not documented in a commit.
 3. **RPATH.** The darwin override sets `CMAKE_INSTALL_RPATH=@loader_path`. Check
    with `otool -l` / `otool -L` that every dylib and module uses `@rpath` or
    `@loader_path` names and none point into the build tree.
-4. **Version script path.** The Linux override passes
-   `--version-script=../Wrapping/Generators/Python/python_module_exports.map`,
-   relative to `build-dir`. It breaks if `build-dir` moves; an ITK CMake option
-   using an absolute path would fix it.
-5. **Deployment target and architecture** are not set. ITKPythonPackage sets
+4. **Version script path.** `CMake/ITKPythonWheel.cmake` passes the version
+   script by absolute path.
+5. **Deployment target** is `11.0`; the **architecture** is not set. ITKPythonPackage sets
    `CMAKE_OSX_DEPLOYMENT_TARGET` and `CMAKE_OSX_ARCHITECTURES`, and passes
    `ar`/`ranlib` paths for LTO because the conda toolchain lacks `llvm-ar`.
    Wrapper modules are built with IPO when `ITK_WRAP_IPO_SUPPORTED` is true, so
