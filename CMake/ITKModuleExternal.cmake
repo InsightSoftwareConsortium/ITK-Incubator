@@ -72,14 +72,16 @@ if(SKBUILD)
     CACHE PATH
     "The install prefix for python package contents"
   )
+  # A shared module library installs as RuntimeLibraries next to its wrapper.
   install(
     CODE
       "
     unset(CMAKE_INSTALL_COMPONENT)
-    set(COMPONENT \"PythonWheelRuntimeLibraries\")
     set(CMAKE_INSTALL_DO_STRIP 1)
-    include\(\"${PROJECT_BINARY_DIR}/cmake_install.cmake\")
-    unset(CMAKE_INSTALL_COMPONENT)
+    foreach(COMPONENT PythonWheelRuntimeLibraries RuntimeLibraries)
+      include\(\"${PROJECT_BINARY_DIR}/cmake_install.cmake\")
+      unset(CMAKE_INSTALL_COMPONENT)
+    endforeach()
     return()
 "
   )
