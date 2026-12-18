@@ -37,8 +37,22 @@ jobs:
             CIBW_BUILD_VERBOSITY: 1
             CIBW_CONFIG_SETTINGS: ${{ inputs.config_settings }}
             CIBW_ENVIRONMENT_MACOS: MACOSX_DEPLOYMENT_TARGET=11.0
-            # The wheel already carries its libraries with relative RPATHs.
-            CIBW_REPAIR_WHEEL_COMMAND: ''
+            # itk-sdk installs from the itk build tree, so both builds must use
+            # the interpreter recorded in its cache.
+            CIBW_BUILD_FRONTEND: 'build; args: --no-isolation'
+            CIBW_BEFORE_BUILD: python -m pip install scikit-build-core build cmake ninja
+            # The itk wheel already carries its libraries with relative RPATHs and
+            # is kept as built; the repair step also builds itk-sdk into the output dir,
+            # which the Linux container copies back as /output.
+            CIBW_REPAIR_WHEEL_COMMAND_LINUX: >-
+                cp {wheel} {dest_dir} &&
+                python -m build --no-isolation --wheel --outdir /output {project}/Utilities/PythonSDK
+            CIBW_REPAIR_WHEEL_COMMAND_MACOS: >-
+                cp {wheel} {dest_dir} &&
+                python -m build --no-isolation --wheel --outdir {project}/wheelhouse {project}/Utilities/PythonSDK
+            CIBW_REPAIR_WHEEL_COMMAND_WINDOWS: >-
+                copy {wheel} {dest_dir} &&
+                python -m build --no-isolation --wheel --outdir {project}/wheelhouse {project}/Utilities/PythonSDK
             CIBW_TEST_REQUIRES: numpy
             CIBW_TEST_COMMAND: python {project}/Documentation/AI/handoff/skbuild-single-wheel/wheel_functional_test.py
             PYTHONUTF8: 1
@@ -70,10 +84,35 @@ jobs:
               with:
                   output-dir: wheelhouse
 
-            - name: Upload wheel
+            - name: Upload wheels
               uses: actions/upload-artifact@v7
               with:
                   name: itk-wheel-${{ matrix.os }}
                   path: wheelhouse/*.whl
+                  if-no-files-found: error
+                  compression-level: 0
+
+            # A plug-in built against itk-sdk in an isolated build environment.
+            - name: Build and test plug-in wheel
+              uses: pypa/cibuildwheel@v4.4.0
+              with:
+                  package-dir: Utilities/PythonSDK/test/SDKPluginTest
+                  output-dir: plugin-wheelhouse
+              env:
+                  CIBW_BUILD_FRONTEND: build
+                  CIBW_BEFORE_BUILD: ''
+                  # Repair tools would need the itk libraries, which the plug-in must not vendor.
+                  CIBW_REPAIR_WHEEL_COMMAND_LINUX: ''
+                  CIBW_REPAIR_WHEEL_COMMAND_MACOS: ''
+                  CIBW_REPAIR_WHEEL_COMMAND_WINDOWS: ''
+                  CIBW_TEST_COMMAND: python {project}/Utilities/PythonSDK/test/test_sdk_plugin.py
+                  PIP_FIND_LINKS: ${{ github.workspace }}/wheelhouse
+                  CIBW_ENVIRONMENT_LINUX: PIP_FIND_LINKS=/project/wheelhouse
+
+            - name: Upload plug-in wheel
+              uses: actions/upload-artifact@v7
+              with:
+                  name: itk-plugin-wheel-${{ matrix.os }}
+                  path: plugin-wheelhouse/*.whl
                   if-no-files-found: error
                   compression-level: 0
