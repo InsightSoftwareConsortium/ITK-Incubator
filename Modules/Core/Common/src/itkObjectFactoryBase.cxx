@@ -38,7 +38,6 @@
 #include <cstring>
 #include <algorithm>
 #include <atomic>
-#include <mutex>
 #include <string_view>
 
 namespace
@@ -168,7 +167,6 @@ public:
   FactoryListType        m_InternalFactories{};
   std::atomic<bool>      m_Initialized{ false };
   std::atomic<bool>      m_InitializationCompleted{ false };
-  std::recursive_mutex   m_InitializationMutex{};
   bool                   m_StrictVersionChecking{ false };
   std::list<std::string> m_AutoloadPaths{ GetAutoloadPathsFromEnvironment() };
 };
@@ -178,20 +176,17 @@ ObjectFactoryBase::GetPimplGlobalsPointer() -> ObjectFactoryBasePrivate *
 {
   const auto deleteLambda = []() { m_PimplGlobals->UnRegister(); };
   auto *     globalInstance = Singleton<ObjectFactoryBasePrivate>("ObjectFactoryBase", deleteLambda);
+  // Not a static mutex: the index may call this function at exit, after the destruction of static variables.
+  // Recursive: synchronizing registers factories, which calls this function again.
+  const auto lock = SingletonIndex::GetInstance()->LockCreation("ObjectFactoryBase");
+  if (m_PimplGlobals == nullptr)
   {
-    // Not a static mutex: the index may call this function at exit, after the destruction of static variables.
-    const auto lock = SingletonIndex::GetInstance()->LockCreation("ObjectFactoryBase");
-    if (m_PimplGlobals == nullptr)
-    {
-      m_PimplGlobals = globalInstance;
-    }
-    if (globalInstance == m_PimplGlobals)
-    {
-      return m_PimplGlobals;
-    }
+    m_PimplGlobals = globalInstance;
   }
-  // Not locked: it registers factories, which calls this function again.
-  SynchronizeObjectFactoryBase(globalInstance);
+  if (globalInstance != m_PimplGlobals)
+  {
+    SynchronizeObjectFactoryBase(globalInstance);
+  }
   return m_PimplGlobals;
 }
 
@@ -302,7 +297,7 @@ ObjectFactoryBase::Initialize()
     return;
   }
   // Recursive: loading dynamic factories calls this function again.
-  const std::lock_guard<std::recursive_mutex> lockGuard(m_PimplGlobals->m_InitializationMutex);
+  const auto lock = SingletonIndex::GetInstance()->LockCreation("ObjectFactoryBase");
 
   // Atomically set m_Initialized to true. If it was false before, enter the if.
   if (!m_PimplGlobals->m_Initialized.exchange(true))
