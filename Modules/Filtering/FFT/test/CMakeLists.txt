@@ -43,6 +43,19 @@ if(ITK_USE_FFTWF OR ITK_USE_FFTWD)
 endif()
 
 createtestdriver(ITKFFT "${ITKFFT-Test_LIBRARIES}" "${ITKFFTTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkFFTWD_RealFFTTest.cxx
+  itkFFTWF_RealFFTTest.cxx
+  itkInverse1DFFTImageFilterTest.cxx
+  itkPocketFFTComplexToComplexFFTImageFilterTest.cxx
+  itkPocketFFTFFTWD_RealFFTTest.cxx
+  itkPocketFFTFFTWF_RealFFTTest.cxx
+  itkPocketFFTRealFFTTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
 
@@ -673,4 +686,11 @@ if(ITK_USE_FFTWF OR ITK_USE_FFTWD)
     itkFFTWFactoryRegistrationGTest.cxx
   )
   creategoogletestdriver(ITKFFT "${ITKFFT-Test_LIBRARIES}" "${ITKFFTGTests}")
+  # File-scope names in these sources collide in a unity translation unit.
+  set_source_files_properties(
+    itkFFTWFactoryRegistrationGTest.cxx
+    PROPERTIES
+      SKIP_UNITY_BUILD_INCLUSION
+        ON
+  )
 endif()

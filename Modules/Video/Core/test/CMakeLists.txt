@@ -12,6 +12,13 @@ set(
 )
 
 createtestdriver(ITKVideoCore "${ITKVideoCore-Test_LIBRARIES}" "${ITKVideoCoreTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkVideoStreamTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 # VideoSourceTest
 itk_add_test(

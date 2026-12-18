@@ -28,6 +28,24 @@ set(TEMP ${ITK_TEST_OUTPUT_DIR})
 createtestdriver(ITKRegistrationMethodsv4 "${ITKRegistrationMethodsv4-Test_LIBRARIES}"
                  "${ITKRegistrationMethodsv4Tests}"
 )
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkBSplineExponentialImageRegistrationTest.cxx
+  itkBSplineImageRegistrationTest.cxx
+  itkBSplineSyNImageRegistrationTest.cxx
+  itkExponentialImageRegistrationTest.cxx
+  itkSimpleImageRegistrationTest.cxx
+  itkSimpleImageRegistrationTest2.cxx
+  itkSimpleImageRegistrationTest3.cxx
+  itkSimpleImageRegistrationTestWithMaskAndSampling.cxx
+  itkSimplePointSetRegistrationTest.cxx
+  itkSyNImageRegistrationTest.cxx
+  itkTimeVaryingBSplineVelocityFieldImageRegistrationTest.cxx
+  itkTimeVaryingVelocityFieldImageRegistrationTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkImageRegistrationSamplingTest
@@ -548,3 +566,11 @@ set(
   itkSyNImageRegistrationMethodReleaseDataGTest.cxx
 )
 creategoogletestdriver(ITKRegistrationMethodsv4 "${ITKRegistrationMethodsv4-Test_LIBRARIES}" "${ITKRegistrationMethodsv4GTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkImageRegistrationMethodv4VirtualDomainGTest.cxx
+  itkSyNImageRegistrationMethodReleaseDataGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

@@ -33,6 +33,16 @@ set(
 )
 
 createtestdriver(ITKImageFunction "${ITKImageFunction-Test_LIBRARIES}" "${ITKImageFunctionTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkBSplineInterpolateImageFunctionTest.cxx
+  itkInterpolateTest.cxx
+  itkVectorInterpolateImageFunctionTest.cxx
+  itkVectorLinearInterpolateNearestNeighborExtrapolateImageFunctionTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkGaussianBlurImageFunctionTest

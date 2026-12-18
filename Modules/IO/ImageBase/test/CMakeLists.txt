@@ -34,6 +34,18 @@ set(
 )
 
 createtestdriver(ITKIOImageBase "${ITKIOImageBase-Test_LIBRARIES}" "${ITKIOImageBaseTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itk64bitTest.cxx
+  itkImageFileReaderStreamingTest2.cxx
+  itkImageFileWriterPastingTest2.cxx
+  itkImageFileWriterPastingTest3.cxx
+  itkImageFileWriterStreamingPastingCompressingTest1.cxx
+  itkImageFileWriterStreamingTest2.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 if("${ITK_COMPUTER_MEMORY_SIZE}" GREATER 16)
   itk_add_test(
@@ -1053,3 +1065,12 @@ set(
   itkWriteImageFunctionGTest.cxx
 )
 creategoogletestdriver(ITKIOImageBase "${ITKIOImageBase-Test_LIBRARIES}" "${ITKIOImageBaseGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkImageFileReaderGTest1.cxx
+  itkImageIOExtensionFactoryGTest.cxx
+  itkWriteImageFunctionGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

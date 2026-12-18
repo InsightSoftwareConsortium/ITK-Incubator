@@ -60,6 +60,22 @@ if(NOT ITK_FUTURE_LEGACY_REMOVE)
 endif()
 
 createtestdriver(ITKImageGrid "${ITKImageGrid-Test_LIBRARIES}" "${ITKImageGridTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkExpandImageFilterTest.cxx
+  itkExpandImageFilterTest2.cxx
+  itkInterpolateImagePointsFilterTest.cxx
+  itkOrientImageFilterTest.cxx
+  itkOrientImageFilterTest2.cxx
+  itkPermuteAxesImageFilterTest.cxx
+  itkResampleImageTest2Streaming.cxx
+  itkResamplePhasedArray3DSpecialCoordinatesImageTest.cxx
+  itkWarpImageFilterTest.cxx
+  itkWarpVectorImageFilterTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkOrientImageFilterTest
@@ -751,3 +767,11 @@ set(
 )
 
 creategoogletestdriver(ITKImageGrid "${ITKImageGrid-Test_LIBRARIES}" "${ITKImageGridGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkPasteImageFilterGTest.cxx
+  itkTileImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

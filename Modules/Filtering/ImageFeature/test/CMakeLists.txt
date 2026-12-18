@@ -30,6 +30,13 @@ set(
 )
 
 createtestdriver(ITKImageFeature "${ITKImageFeature-Test_LIBRARIES}" "${ITKImageFeatureTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkHoughTransform2DCirclesImageTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
 

@@ -43,6 +43,15 @@ set(
 
 set(ITKMesh-Test_LIBRARIES ${ITKMesh-Test_LIBRARIES})
 createtestdriver(ITKMesh "${ITKMesh-Test_LIBRARIES}" "${ITKMeshTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkBinaryMask3DMeshSourceTest.cxx
+  itkCellInterfaceTest.cxx
+  itkDynamicMeshTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkMeshTest

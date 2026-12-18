@@ -55,3 +55,10 @@ set(
 )
 
 creategoogletestdriver(ITKTestKernel "${ITKTestKernel-Test_LIBRARIES}" "${ITKTestKernelGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkGoogleTestFixture.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

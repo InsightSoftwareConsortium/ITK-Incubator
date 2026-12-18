@@ -22,6 +22,15 @@ set(
 )
 
 createtestdriver(ITKOptimizers "${ITKOptimizers-Test_LIBRARIES}" "${ITKOptimizersTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkInitializationBiasedParticleSwarmOptimizerTest.cxx
+  itkParticleSwarmOptimizerTest.cxx
+  itkRegularStepGradientDescentOptimizerTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkOptimizersHierarchyTest

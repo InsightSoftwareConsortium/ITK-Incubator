@@ -25,6 +25,16 @@ set(
 )
 
 createtestdriver(ITKFastMarching "${ITKFastMarching-Test_LIBRARIES}" "${ITKFastMarchingTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkFastMarchingImageFilterRealTest1.cxx
+  itkFastMarchingImageFilterRealTest2.cxx
+  itkFastMarchingTest.cxx
+  itkFastMarchingTest2.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkFastMarchingExtensionImageFilterTest
@@ -420,3 +430,10 @@ set(
   itkFastMarchingUpwindGradientImageFilterGTest.cxx
 )
 creategoogletestdriver(ITKFastMarching "${ITKFastMarching-Test_LIBRARIES}" "${ITKFastMarchingGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkFastMarchingImageFilterBaseGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

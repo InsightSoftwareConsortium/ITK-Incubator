@@ -36,3 +36,10 @@ itk_add_test(
 set(${itk-module}GTests itkFrequencyIteratorsGTest.cxx)
 
 creategoogletestdriver(${itk-module} "${${itk-module}-Test_LIBRARIES}" "${${itk-module}GTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkFrequencyIteratorsGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

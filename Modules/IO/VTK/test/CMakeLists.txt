@@ -13,6 +13,13 @@ set(
 )
 
 createtestdriver(ITKIOVTK "${ITKIOVTK-Test_LIBRARIES}" "${ITKIOVTKTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkVTIImageIOTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(
   ITKIOVTKGTests
@@ -23,6 +30,13 @@ set(
   itkVTKImageIOGTest.cxx
 )
 creategoogletestdriver(ITKIOVTK "${ITKIOVTK-Test_LIBRARIES}" "${ITKIOVTKGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkVTIImageIOGeneratedFixturesGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 # The GTest driver reads its fixtures from a single VTI_TEST_INPUT_DIR
 # directory.  Now that the fixtures are .cid-backed (fetched via

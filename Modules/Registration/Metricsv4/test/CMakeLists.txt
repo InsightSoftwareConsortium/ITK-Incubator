@@ -41,6 +41,13 @@ set(BASELINE_ROOT ${ITK_DATA_ROOT}/Baseline)
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
 
 createtestdriver(ITKMetricsv4 "${ITKMetricsv4-Test_LIBRARIES}" "${ITKMetricsv4Tests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkImageToImageMetricv4Test.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkEuclideanDistancePointSetMetricTest
@@ -431,3 +438,10 @@ set(
   itkMattesMutualInformationImageToImageMetricv4GTest.cxx
 )
 creategoogletestdriver(ITKMetricsv4 "${ITKMetricsv4-Test_LIBRARIES}" "${ITKMetricsv4GTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkMattesMutualInformationImageToImageMetricv4GTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

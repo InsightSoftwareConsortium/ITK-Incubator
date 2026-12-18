@@ -1802,3 +1802,12 @@ set(
 )
 
 creategoogletestdriver(ITKLabelMap "${ITKLabelMap-Test_LIBRARIES}" "${ITKLabelMapGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkShapeLabelMapFilterGTest.cxx
+  itkStatisticsLabelMapFilterGTest.cxx
+  itkUniqueLabelMapFiltersGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

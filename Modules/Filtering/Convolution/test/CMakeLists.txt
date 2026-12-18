@@ -23,6 +23,14 @@ set(
 )
 
 creategoogletestdriver(ITKConvolution "${ITKConvolution-Test_LIBRARIES}" "${ITKConvolutionGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkMaskedFFTNormalizedCorrelationImageFilterGTest.cxx
+  itkNormalizedCorrelationImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkConvolutionImageFilterTestSobelX

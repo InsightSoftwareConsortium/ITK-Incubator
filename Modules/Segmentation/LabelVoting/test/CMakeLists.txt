@@ -87,3 +87,10 @@ set(
 )
 
 creategoogletestdriver(ITKLabelVoting "${ITKLabelVoting-Test_LIBRARIES}" "${ITKLabelVotingGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkMultiLabelSTAPLEImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

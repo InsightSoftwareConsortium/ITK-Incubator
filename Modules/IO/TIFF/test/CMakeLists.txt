@@ -814,6 +814,13 @@ set(
   itkTIFFImageIOGTest.cxx
 )
 creategoogletestdriver(ITKIOTIFF "${ITKIOTIFF-Test_LIBRARIES}" "${ITKIOTIFFGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkImageSeriesReaderReverse.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 target_compile_definitions(
   ITKIOTIFFGTestDriver

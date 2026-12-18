@@ -12,6 +12,15 @@ set(
 )
 
 createtestdriver(Cuberille "${Cuberille-Test_LIBRARIES}" "${CuberilleTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  CuberilleTest02.cxx
+  CuberilleTest03.cxx
+  CuberilleTest_Issue66.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 # Configure the Tests
 itk_add_test(

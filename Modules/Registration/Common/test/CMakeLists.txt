@@ -58,6 +58,20 @@ set(
 )
 
 createtestdriver(ITKRegistrationCommon "${ITKRegistrationCommon-Test_LIBRARIES}" "${ITKRegistrationCommonTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkCenteredTransformInitializerTest.cxx
+  itkImageRegistrationMethodTest_14.cxx
+  itkImageRegistrationMethodTest_15.cxx
+  itkImageRegistrationMethodTest_17.cxx
+  itkMultiResolutionImageRegistrationMethodTest.cxx
+  itkMultiResolutionImageRegistrationMethodTest_1.cxx
+  itkMultiResolutionImageRegistrationMethodTest_2.cxx
+  itkRecursiveMultiResolutionPyramidImageFilterTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
 

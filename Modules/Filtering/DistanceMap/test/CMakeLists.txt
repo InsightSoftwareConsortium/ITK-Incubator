@@ -241,3 +241,10 @@ set(
 )
 
 creategoogletestdriver(ITKDistanceMap "${ITKDistanceMap-Test_LIBRARIES}" "${ITKDistanceMapGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkIsoContourDistanceImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

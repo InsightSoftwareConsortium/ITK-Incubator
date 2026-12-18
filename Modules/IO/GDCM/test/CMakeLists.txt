@@ -522,6 +522,14 @@ set(
   itkGDCMSeriesFileNamesContractGTest.cxx
 )
 creategoogletestdriver(ITKGDCMImageIO "${ITKIOGDCM-Test_LIBRARIES}" "${ITKGDCMImageIOGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkGDCMImageIOGTest.cxx
+  itkGDCMSeriesDirectionGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 ExternalData_Expand_Arguments(
   ITKData

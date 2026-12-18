@@ -11,6 +11,13 @@ set(
 )
 
 createtestdriver(SubdivisionQuadEdgeMeshFilter  "${SubdivisionQuadEdgeMeshFilter-Test_LIBRARIES}" "${SubdivisionQuadEdgeMeshFilterTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkSubdivisionQuadEdgeMeshFilterRegressionTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(INPUTDATA ${CMAKE_CURRENT_SOURCE_DIR}/data)
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
