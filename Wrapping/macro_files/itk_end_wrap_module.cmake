@@ -140,7 +140,7 @@ macro(itk_end_wrap_module)
   unset(deps_imports)
   unset(module_interface_file)
 
-  set(WRAPPING_CONFIG_WORKING_DIR "${ITK_DIR}/Wrapping/WorkingDirectory")
+  set(WRAPPING_CONFIG_WORKING_DIR "${ITK_BINARY_DIR}/Wrapping/WorkingDirectory")
   list(LENGTH i_files number_interface_files)
   # igenerator.py lists in this file the other modules providing the types used
   # by the wrapping of this module. They replace WRAPPER_LIBRARY_DEPENDS in the

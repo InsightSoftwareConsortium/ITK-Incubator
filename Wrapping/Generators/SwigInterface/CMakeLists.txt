@@ -380,7 +380,7 @@ set(
 
 set(
   WRAPPER_MASTER_INDEX_OUTPUT_DIR
-  "${ITK_DIR}/Wrapping/Typedefs"
+  "${ITK_BINARY_DIR}/Wrapping/Typedefs"
   CACHE INTERNAL
   "typedefs dir"
 )

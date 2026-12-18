@@ -1,0 +1,67 @@
+[build-system]
+requires = ["scikit-build-core>=0.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "itk-sdk"
+dynamic = ["version", "dependencies"]
+description = "Headers, CMake configuration and wrapping files for building ITK Python extension modules against the itk wheel"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+
+[project.entry-points."cmake.prefix"]
+itk = "itk_sdk"
+
+[[tool.dynamic-metadata]]
+provider = "scikit_build_core.metadata.regex"
+field = "version"
+input = "../../CMake/itkVersion.cmake"
+regex = '''(?sx)
+  set\(ITK_VERSION_MAJOR \s+ "(?P<major>\d+)"\) .*?
+  set\(ITK_VERSION_MINOR \s+ "(?P<minor>\d+)"\) .*?
+  set\(ITK_VERSION_PATCH \s+ "(?P<patch>\d+)"\)'''
+result = "{major}.{minor}.{patch}"
+
+# Plug-ins link against the shared libraries of this exact itk build.
+[[tool.dynamic-metadata]]
+provider = "scikit_build_core.metadata.template"
+field = "dependencies"
+result = ["itk=={project[version]}"]
+
+# Same source, build-dir and settings as the itk wheel in the repository root;
+# build that wheel first so this one only installs.
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+cmake.version = ">=3.26.6"
+cmake.build-type = "MinSizeRel"
+cmake.source-dir = "../.."
+build-dir = "../../build-wheel"
+cmake.args = ["-C../../CMake/ITKPythonWheel.cmake"]
+wheel.py-api = "cp311"
+wheel.packages = []
+# Keep only development files. The test libraries, static archives and
+# itkTestDriver are imported by ITKTargets.cmake but excluded from the itk wheel.
+wheel.exclude = [
+  "*",
+  "!itk_sdk/**",
+  "!itk/*.a",
+  "!itk/libITKTestKernel-*.*.*.dylib",
+  "!itk/libitktestlib-*.*.*.dylib",
+  "!itk/libITKTestKernel-*.so.*",
+  "!itk/libitktestlib-*.so.*",
+  "!itk/ITKTestKernel-*.dll",
+  "!itk/itktestlib-*.dll",
+  "!itk/itkTestDriver",
+  "!itk/itkTestDriver.exe",
+  # The itk wheel ships the zlib-ng library under its SONAME only.
+  "!itk/libitkzlib-*.zlib-ng.dylib",
+]
+
+# A force-included file is exempt from wheel.exclude.
+[tool.scikit-build.wheel.force-include]
+"itk_sdk/__init__.py" = "itk_sdk/__init__.py"
+
+# scikit-build-core derives the macOS wheel tag only from a cmake.define.
+[[tool.scikit-build.overrides]]
+if.platform-system = "darwin"
+cmake.define.CMAKE_OSX_DEPLOYMENT_TARGET = "11.0"

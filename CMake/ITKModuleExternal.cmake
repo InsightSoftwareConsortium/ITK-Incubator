@@ -72,14 +72,16 @@ if(SKBUILD)
     CACHE PATH
     "The install prefix for python package contents"
   )
+  # A shared module library installs as RuntimeLibraries next to its wrapper.
   install(
     CODE
       "
     unset(CMAKE_INSTALL_COMPONENT)
-    set(COMPONENT \"PythonWheelRuntimeLibraries\")
     set(CMAKE_INSTALL_DO_STRIP 1)
-    include\(\"${PROJECT_BINARY_DIR}/cmake_install.cmake\")
-    unset(CMAKE_INSTALL_COMPONENT)
+    foreach(COMPONENT PythonWheelRuntimeLibraries RuntimeLibraries)
+      include\(\"${PROJECT_BINARY_DIR}/cmake_install.cmake\")
+      unset(CMAKE_INSTALL_COMPONENT)
+    endforeach()
     return()
 "
   )
@@ -92,9 +94,14 @@ endif()
 
 # Setup build locations for shared libraries ----START
 #     ITK/CMakeLists.txt -- use ITK_BINARY_DIR as root
-#     ITK/CMake/ITKModuleExternal.cmake -- use ITK_DIR as root
+#     ITK/CMake/ITKModuleExternal.cmake -- use ITK_DIR as root for an ITK build
+#     tree; an installed ITK is only an input, so use this project's build tree
 if(NOT ITK_BINARY_DIR)
-  set(ITK_BINARY_DIR ${ITK_DIR})
+  if(EXISTS "${ITK_DIR}/CMakeCache.txt")
+    set(ITK_BINARY_DIR ${ITK_DIR})
+  else()
+    set(ITK_BINARY_DIR ${CMAKE_BINARY_DIR}/ITK)
+  endif()
 endif()
 
 # Set default value for project that are not using the
@@ -218,7 +225,7 @@ if(ITK_MODULES_DIR)
     ${ITK_MODULES_DIR}
   )
 endif()
-set(ITK_MODULES_DIR "${ITK_DIR}/${ITK_INSTALL_PACKAGE_DIR}/Modules")
+set(ITK_MODULES_DIR "${ITK_BINARY_DIR}/${ITK_INSTALL_PACKAGE_DIR}/Modules")
 
 include(CTest)
 include(ITKExternalData)
@@ -235,7 +242,7 @@ set(
 set(${itk-module}_TARGETS_FILE_INSTALL "${${itk-module}-targets-install}")
 set(
   ${itk-module}-targets-build-directory
-  "${ITK_DIR}/${ITK_INSTALL_PACKAGE_DIR}/Modules/Targets"
+  "${ITK_BINARY_DIR}/${ITK_INSTALL_PACKAGE_DIR}/Modules/Targets"
 )
 file(MAKE_DIRECTORY ${${itk-module}-targets-build-directory})
 set(
@@ -308,6 +315,12 @@ if(ITK_WRAPPING)
       set(WRAP_ITK_CMAKE_DIR "${ITK_CMAKE_DIR}/../Wrapping")
     elseif(EXISTS "${ITK_CMAKE_DIR}/Wrapping/CMakeLists.txt")
       set(WRAP_ITK_CMAKE_DIR "${ITK_CMAKE_DIR}/Wrapping")
+      # The module writes its own indices next to those of ITK's modules.
+      file(
+        COPY
+          "${WRAP_ITK_CMAKE_DIR}/Typedefs"
+        DESTINATION "${ITK_BINARY_DIR}/Wrapping"
+      )
     else()
       message(
         FATAL_ERROR

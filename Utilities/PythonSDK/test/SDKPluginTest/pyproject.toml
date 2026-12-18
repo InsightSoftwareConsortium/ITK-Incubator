@@ -1,0 +1,33 @@
+[build-system]
+requires = ["scikit-build-core>=0.12", "itk-sdk==6.0.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "itk-sdkplugintest"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["itk==6.0.0"]
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+cmake.version = ">=3.26.6"
+cmake.build-type = "MinSizeRel"
+wheel.packages = []
+wheel.py-api = "cp311"
+# Unversioned library symlinks would be stored as duplicate copies.
+wheel.exclude = ["itk/lib*-6.0.so", "itk/lib*-6.0.dylib"]
+
+[tool.scikit-build.cmake.define]
+BUILD_TESTING = "OFF"
+WRAP_ITK_INSTALL_COMPONENT_IDENTIFIER = "PythonWheel"
+ITK_INSTALL_LIBRARY_DIR = "itk"
+ITK_INSTALL_RUNTIME_DIR = "itk"
+CMAKE_INSTALL_RPATH = "$ORIGIN"
+CMAKE_BUILD_WITH_INSTALL_RPATH = "ON"
+CMAKE_INSTALL_RPATH_USE_LINK_PATH = "OFF"
+
+[[tool.scikit-build.overrides]]
+if.platform-system = "darwin"
+inherit.cmake.define = "append"
+cmake.define.CMAKE_INSTALL_RPATH = "@loader_path"
+cmake.define.CMAKE_OSX_DEPLOYMENT_TARGET = "11.0"

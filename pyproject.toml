@@ -1,3 +1,66 @@
+[build-system]
+requires = ["scikit-build-core>=0.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "itk"
+dynamic = ["version"]
+description = "ITK is an open-source toolkit for multidimensional image analysis"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["numpy"]
+
+[[tool.dynamic-metadata]]
+provider = "scikit_build_core.metadata.regex"
+field = "version"
+input = "CMake/itkVersion.cmake"
+regex = '''(?sx)
+  set\(ITK_VERSION_MAJOR \s+ "(?P<major>\d+)"\) .*?
+  set\(ITK_VERSION_MINOR \s+ "(?P<minor>\d+)"\) .*?
+  set\(ITK_VERSION_PATCH \s+ "(?P<patch>\d+)"\)'''
+result = "{major}.{minor}.{patch}"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+# Set explicitly: ITK's cmake_minimum_required uses variables that cannot be auto-detected.
+cmake.version = ">=3.26.6"
+cmake.build-type = "MinSizeRel"
+build-dir = "build-wheel"
+wheel.packages = []
+wheel.py-api = "cp311"
+# CMake/ITKPythonWheel.cmake holds the configuration shared with the itk-sdk
+# wheel in Utilities/PythonSDK, which installs from the same build-dir.
+cmake.args = ["-CCMake/ITKPythonWheel.cmake"]
+# Third-party libraries install under inconsistent component names, so install
+# everything and drop the development files.
+# Unversioned lib*.so are symlinks that wheels store as duplicate copies.
+wheel.exclude = [
+  "itk_sdk/**",
+  "include/**",
+  "lib/**",
+  "share/**",
+  "bin/**",
+  "itk/cmake/**",
+  "itk/pkgconfig/**",
+  "itk/lib*-6.0.so",
+  "itk/lib*-6.0.dylib",
+  "itk/libitkhdf5.dylib",
+  "itk/libitkhdf5_*[!1].dylib",
+  "itk/libitkzlib-*.zlib-ng.dylib",
+  # Test libraries and static archives ship in itk-sdk; ITKTargets.cmake imports them.
+  "itk/*.a",
+  "itk/libitktestlib*",
+  "itk/*TestKernel*",
+  "itk/itkTestDriver",
+  "itk/Configuration/*TestKernel*",
+]
+
+# scikit-build-core derives the macOS wheel tag only from a cmake.define.
+[[tool.scikit-build.overrides]]
+if.platform-system = "darwin"
+cmake.define.CMAKE_OSX_DEPLOYMENT_TARGET = "11.0"
+
 [tool.black]
 line-length = 88
 
