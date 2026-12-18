@@ -20,8 +20,11 @@
 #include "itkSingletonMacro.h"
 
 #include "itkCastImageFilter.h"
+#include "itkCreateObjectFunction.h"
 #include "itkDataObject.h"
 #include "itkImage.h"
+#include "itkObjectFactoryBase.h"
+#include "itkVersion.h"
 
 #include <gtest/gtest.h>
 
@@ -96,6 +99,46 @@ private:
 };
 
 itkGetGlobalValueMacro(ClassWithGlobalValue, SlowGlobal, TestValue, 42);
+
+
+constexpr char nameOfClassOfInternalFactory[]{ "itkSingletonGTestClass" };
+
+class InternalTestFactory : public itk::ObjectFactoryBase
+{
+public:
+  ITK_DISALLOW_COPY_AND_MOVE(InternalTestFactory);
+
+  using Self = InternalTestFactory;
+  using Superclass = itk::ObjectFactoryBase;
+  using Pointer = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
+
+  itkFactorylessNewMacro(Self);
+  itkOverrideGetNameOfClassMacro(InternalTestFactory);
+
+  const char *
+  GetITKSourceVersion() const override
+  {
+    return ITK_SOURCE_VERSION;
+  }
+
+  const char *
+  GetDescription() const override
+  {
+    return "Factory of itkSingletonGTest";
+  }
+
+  void
+  OverrideTestClass()
+  {
+    this->RegisterOverride(
+      nameOfClassOfInternalFactory, "itkObject", "", true, itk::CreateObjectFunction<itk::Object>::New());
+  }
+
+protected:
+  InternalTestFactory() = default;
+  ~InternalTestFactory() override = default;
+};
 } // namespace
 
 
@@ -165,4 +208,38 @@ TEST(Singleton, FirstFilterUpdatesFromSeveralThreads)
     filter->SetInput(image);
     EXPECT_NO_THROW(filter->Update());
   });
+}
+
+
+// Internal factories are registered before `main`, as the IO factories are.
+TEST(Singleton, FirstObjectFactoryCallsFromSeveralThreadsFindInternalFactories)
+{
+  // Many factories, with the one that is looked for last, give all threads time to find an incomplete list.
+  constexpr unsigned int numberOfFactories{ 1000 };
+  for (unsigned int i = 0; i < numberOfFactories; ++i)
+  {
+    const auto factory = InternalTestFactory::New();
+    if (i == numberOfFactories - 1)
+    {
+      factory->OverrideTestClass();
+    }
+    itk::ObjectFactoryBase::RegisterFactoryInternal(factory);
+  }
+
+  constexpr unsigned int numberOfFirstCalls{ 20 };
+  for (unsigned int i = 0; i < numberOfFirstCalls; ++i)
+  {
+    // Makes the next call the first one again.
+    itk::ObjectFactoryBase::UnRegisterAllFactories();
+    std::atomic<unsigned int> numberOfThreadsWithoutInstance{ 0 };
+
+    CallFromThreadsAtOnce([&numberOfThreadsWithoutInstance](unsigned int) {
+      if (itk::ObjectFactoryBase::CreateInstance(nameOfClassOfInternalFactory) == nullptr)
+      {
+        ++numberOfThreadsWithoutInstance;
+      }
+    });
+
+    EXPECT_EQ(numberOfThreadsWithoutInstance, 0u);
+  }
 }

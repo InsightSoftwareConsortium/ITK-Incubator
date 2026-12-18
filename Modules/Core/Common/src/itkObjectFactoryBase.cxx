@@ -38,6 +38,7 @@
 #include <cstring>
 #include <algorithm>
 #include <atomic>
+#include <mutex>
 #include <string_view>
 
 namespace
@@ -166,6 +167,8 @@ public:
   FactoryListType        m_RegisteredFactories{};
   FactoryListType        m_InternalFactories{};
   std::atomic<bool>      m_Initialized{ false };
+  std::atomic<bool>      m_InitializationCompleted{ false };
+  std::recursive_mutex   m_InitializationMutex{};
   bool                   m_StrictVersionChecking{ false };
   std::list<std::string> m_AutoloadPaths{ GetAutoloadPathsFromEnvironment() };
 };
@@ -294,6 +297,13 @@ ObjectFactoryBase::Initialize()
 {
   itkInitGlobalsMacro(PimplGlobals);
 
+  if (m_PimplGlobals->m_InitializationCompleted)
+  {
+    return;
+  }
+  // Recursive: loading dynamic factories calls this function again.
+  const std::lock_guard<std::recursive_mutex> lockGuard(m_PimplGlobals->m_InitializationMutex);
+
   // Atomically set m_Initialized to true. If it was false before, enter the if.
   if (!m_PimplGlobals->m_Initialized.exchange(true))
   {
@@ -306,6 +316,7 @@ ObjectFactoryBase::Initialize()
 #ifdef ITK_USE_AUTOLOAD_PATH
     ObjectFactoryBase::LoadDynamicFactories();
 #endif
+    m_PimplGlobals->m_InitializationCompleted = true;
   }
 }
 
@@ -692,6 +703,7 @@ ObjectFactoryBase::UnRegisterAllFactories()
   }
 #endif
   m_PimplGlobals->m_RegisteredFactories.clear();
+  m_PimplGlobals->m_InitializationCompleted = false;
   m_PimplGlobals->m_Initialized = false;
 }
 
