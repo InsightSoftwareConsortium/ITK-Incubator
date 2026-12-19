@@ -27,6 +27,7 @@ itk_module(
     ITKMathematicalMorphology
   TEST_DEPENDS
     ITKTestKernel
+    ITKGoogleTest
     ITKImageFusion
     ITKAnisotropicSmoothing
   DESCRIPTION "${DOCUMENTATION}"
