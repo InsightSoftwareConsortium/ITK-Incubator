@@ -109,9 +109,8 @@ public:
   SetNumberOfWorkUnitsFromThreadRatio(ThreadIdType ratio) override;
 
 #ifndef ITK_FUTURE_LEGACY_REMOVE
-  struct ITK_FUTURE_DEPRECATED(
-    "PoolMultiThreader now uses a slightly different private `InternalWorkUnitInfo` struct instead!")
-    ThreadPoolInfoStruct : WorkUnitInfo
+  struct ITK_FUTURE_DEPRECATED("PoolMultiThreader does not use this struct anymore!") ThreadPoolInfoStruct
+    : WorkUnitInfo
   {
     std::future<ITK_THREAD_RETURN_TYPE> Future;
   };
@@ -124,19 +123,14 @@ protected:
   PrintSelf(std::ostream & os, Indent indent) const override;
 
 private:
-  struct InternalWorkUnitInfo : WorkUnitInfo
-  {
-    std::future<void> Future;
-  };
-
   void
   EnsureWorkUnitInfoArraySize(std::size_t size);
 
   // Thread pool instance and factory
   ThreadPool::Pointer m_ThreadPool{};
 
-  /** Work-unit information and task futures, grown as execution needs them. */
-  std::vector<InternalWorkUnitInfo> m_WorkUnitInfoArray;
+  /** Work-unit information, grown as execution needs it. */
+  std::vector<WorkUnitInfo> m_WorkUnitInfoArray;
 
   /** Friends of Multithreader.
    * ProcessObject is a friend so that it can call PrintSelf() on its

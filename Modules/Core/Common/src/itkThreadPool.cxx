@@ -61,6 +61,11 @@ struct ThreadPoolGlobals
 
 itkGetGlobalSimpleMacro(ThreadPool, ThreadPoolGlobals, PimplGlobals);
 
+namespace
+{
+thread_local bool isPoolThread{ false };
+}
+
 ThreadPool::Pointer
 ThreadPool::New()
 {
@@ -233,9 +238,17 @@ ThreadPool::EnqueueBatch(std::vector<std::packaged_task<void()>> & tasks)
   }
 }
 
+bool
+ThreadPool::IsPoolThread()
+{
+  return isPoolThread;
+}
+
 void
 ThreadPool::ThreadExecute()
 {
+  isPoolThread = true;
+
   // plain pointer does not increase reference count
   ThreadPool * threadPool = m_PimplGlobals->m_ThreadPoolInstance.GetPointer();
 
