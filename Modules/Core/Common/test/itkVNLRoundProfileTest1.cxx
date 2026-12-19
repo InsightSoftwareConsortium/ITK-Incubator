@@ -19,7 +19,7 @@
 #include "itkMath.h"
 #include "itkTimeProbesCollectorBase.h"
 
-double
+static double
 itkVNLRoundTestHelperFunction(double x)
 {
   if (x >= 0.0)

@@ -54,7 +54,7 @@ using OutputType = InterpolatorType::OutputType;
  * Test a geometric point. Returns true if test has passed,
  * returns false otherwise
  */
-bool
+static bool
 TestGeometricPoint(const InterpolatorType * interp, const PointType & point, bool isInside, OutputType trueValue)
 {
 
@@ -89,7 +89,7 @@ TestGeometricPoint(const InterpolatorType * interp, const PointType & point, boo
  * Test a continuous index. Returns true if test has passed,
  * returns false otherwise
  */
-bool
+static bool
 TestContinuousIndex(const InterpolatorType *    interp,
                     const ContinuousIndexType & index,
                     bool                        isInside,

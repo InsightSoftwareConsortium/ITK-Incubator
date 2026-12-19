@@ -21,7 +21,7 @@
 #include "itkTestingMacros.h"
 
 template <class TSEType>
-void
+static void
 SEToFile(const TSEType & e, const std::string & fname)
 {
 

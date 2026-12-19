@@ -27,7 +27,7 @@
 
 
 template <typename TKernelImageFilter>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkTopHatImageFilterTestHelper(TKernelImageFilter *                              filter,
                                typename TKernelImageFilter::KernelType           ball,
                                const bool                                        safeBorder,

@@ -38,7 +38,7 @@
  */
 
 template <unsigned int Dimension, typename TImage, typename TMetric>
-[[nodiscard]] int
+[[nodiscard]] static int
 ImageToImageMetricv4RegistrationTestRun(typename TMetric::Pointer  metric,
                                         int                        numberOfIterations,
                                         typename TImage::PixelType maximumStepSize,
@@ -206,7 +206,7 @@ ImageToImageMetricv4RegistrationTestRun(typename TMetric::Pointer  metric,
 
 //////////////////////////////////////////////////////////////
 template <unsigned int Dimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkImageToImageMetricv4RegistrationTestRunAll(int argc, char * argv[])
 {
   using ImageType = itk::Image<double, Dimension>;

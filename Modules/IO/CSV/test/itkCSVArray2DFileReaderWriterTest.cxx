@@ -25,7 +25,7 @@ constexpr double epsilon{ 1e-20 };
 
 // function for comparing matrices
 template <typename T>
-bool
+static bool
 testArray(const itk::Array2D<T> & m1, const itk::Array2D<T> & m2)
 {
   bool pass = true;
@@ -63,7 +63,7 @@ testArray(const itk::Array2D<T> & m1, const itk::Array2D<T> & m2)
   return pass;
 }
 
-[[nodiscard]] int
+[[nodiscard]] static int
 itkCSVFileReaderWriterTest_Func(int argc, char * argv[], bool headers)
 {
   constexpr double nan{ std::numeric_limits<double>::quiet_NaN() };

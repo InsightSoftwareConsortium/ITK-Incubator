@@ -22,7 +22,7 @@
 
 using Test4ImageType = itk::Image<unsigned char, 3>;
 
-void
+static void
 PrintDir(Test4ImageType::DirectionType & dir)
 {
   for (unsigned int i = 0; i < 3; ++i)

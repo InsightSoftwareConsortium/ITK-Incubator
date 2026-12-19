@@ -71,7 +71,7 @@ cube(unsigned int x, unsigned int y, unsigned int z)
 }
 
 // Evaluates a function at each pixel in the itk volume
-void
+static void
 evaluate_function(itk::Image<float, 3> * im, float (*f)(unsigned int, unsigned int, unsigned int))
 {
   itk::Image<float, 3>::IndexType idx;

@@ -22,7 +22,7 @@
 #include <iostream>
 
 template <typename TPixelType, unsigned int VDimension>
-void
+static void
 FillRegionSequential(itk::SmartPointer<itk::Image<TPixelType, VDimension>> I)
 {
   itk::Size<VDimension> Index = (I->GetRequestedRegion()).GetSize();
@@ -75,7 +75,7 @@ FillRegionSequential(itk::SmartPointer<itk::Image<TPixelType, VDimension>> I)
 }
 
 template <typename TPixelType, unsigned int VDimension>
-void
+static void
 PrintRegion(itk::SmartPointer<itk::Image<TPixelType, VDimension>> I)
 {
   long rsz[VDimension];
@@ -126,7 +126,7 @@ PrintRegion(itk::SmartPointer<itk::Image<TPixelType, VDimension>> I)
 }
 
 template <typename TContainer>
-void
+static void
 PrintSlice(TContainer s_container)
 {
   std::cout << '[';

@@ -55,7 +55,7 @@ using InterpolatorType1D = itk::BSplineInterpolateImageFunction<ImageType1D, Coo
 using PointType1D = InterpolatorType1D::PointType;
 using ContinuousIndexType1D = InterpolatorType1D::ContinuousIndexType;
 
-void set1DInterpData(ImageType1D::Pointer);
+static void set1DInterpData(ImageType1D::Pointer);
 
 // Set up for 2D Images
 enum
@@ -71,7 +71,7 @@ using InterpolatorType2D = itk::BSplineInterpolateImageFunction<ImageType2D, Coo
 using PointType2D = InterpolatorType2D::PointType;
 using ContinuousIndexType2D = InterpolatorType2D::ContinuousIndexType;
 
-void set2DInterpData(ImageType2D::Pointer);
+static void set2DInterpData(ImageType2D::Pointer);
 
 // Set up for 3D Images
 enum
@@ -93,10 +93,10 @@ using IndexIntegerType3D = InterpolatorIntegerType3D::IndexType;
 using PointIntegerType3D = InterpolatorIntegerType3D::PointType;
 using ContinuousIntegerIndexType3D = InterpolatorIntegerType3D::ContinuousIndexType;
 
-void set3DDerivativeData(ImageType3D::Pointer);
+static void set3DDerivativeData(ImageType3D::Pointer);
 
 template <typename TImage>
-void
+static void
 set3DInterpData(typename TImage::Pointer imgPtr)
 {
   SizeType3D size = { { 80, 40, 30 } };
@@ -133,7 +133,7 @@ set3DInterpData(typename TImage::Pointer imgPtr)
  * returns false otherwise
  */
 template <typename TInterpolator, typename PointType>
-bool
+static bool
 TestGeometricPoint(const TInterpolator * interp, const PointType & point, bool isInside, double trueValue)
 {
 
@@ -169,7 +169,7 @@ TestGeometricPoint(const TInterpolator * interp, const PointType & point, bool i
  * returns false otherwise
  */
 template <typename TInterpolator, typename ContinuousIndexType>
-bool
+static bool
 TestContinuousIndex(const TInterpolator * interp, const ContinuousIndexType & index, bool isInside, double trueValue)
 {
 
@@ -204,7 +204,7 @@ TestContinuousIndex(const TInterpolator * interp, const ContinuousIndexType & in
  * returns false otherwise
  */
 template <typename TInterpolator, typename ContinuousIndexType>
-bool
+static bool
 TestContinuousIndexDerivative(const TInterpolator *       interp,
                               const ContinuousIndexType & index,
                               bool                        isInside,
@@ -249,7 +249,7 @@ TestContinuousIndexDerivative(const TInterpolator *       interp,
 
 // Run a series of tests to validate the 1D
 // cubic spline implementation.
-int
+static int
 test1DCubicSpline()
 {
   int flag = 0;
@@ -321,7 +321,7 @@ test1DCubicSpline()
   return flag;
 }
 
-int
+static int
 test2DSpline()
 {
   int flag = 0;
@@ -399,7 +399,7 @@ test2DSpline()
   return flag;
 }
 
-int
+static int
 test3DSpline()
 {
   int flag = 0;
@@ -474,7 +474,7 @@ test3DSpline()
   return flag;
 }
 
-int
+static int
 test3DSplineDerivative()
 {
   int flag = 0;
@@ -541,7 +541,7 @@ test3DSplineDerivative()
   return flag;
 }
 
-int
+static int
 testInteger3DSpline()
 {
   int flag = 0;
@@ -615,7 +615,7 @@ testInteger3DSpline()
 
 // Test to verify that EvaluateDerivativeAtContinuousIndex and EvaluateValueAndDerivativeAtContinuousIndex
 // produce identical results.
-[[nodiscard]] int
+[[nodiscard]] static int
 testEvaluateValueAndDerivative()
 {
   constexpr unsigned int ImageDimension{ 2 };

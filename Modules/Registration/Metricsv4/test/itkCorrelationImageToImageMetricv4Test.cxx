@@ -28,7 +28,7 @@
  * TODO Numerical verification.
  */
 template <typename TIndexType, typename TPointType>
-double
+static double
 itkCorrelationImageToImageMetricv4Test_GetToyImagePixelValue(TIndexType         index,
                                                              TPointType         offset,
                                                              const unsigned int Dim,
@@ -47,7 +47,7 @@ itkCorrelationImageToImageMetricv4Test_GetToyImagePixelValue(TIndexType         
 }
 
 template <typename TMetricPointer, typename TValue, typename TDerivativeType>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkCorrelationImageToImageMetricv4Test_WithSpecifiedThreads(TMetricPointer &  metric,
                                                             TValue &          value,
                                                             TDerivativeType & derivative)

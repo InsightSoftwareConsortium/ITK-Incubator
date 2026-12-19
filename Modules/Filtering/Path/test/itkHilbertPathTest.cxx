@@ -22,7 +22,7 @@
 
 
 template <typename PathType>
-[[nodiscard]] int
+[[nodiscard]] static int
 HilbertPathTestHelper(unsigned int maxHilbertPathOder)
 {
   int testStatus = EXIT_SUCCESS;

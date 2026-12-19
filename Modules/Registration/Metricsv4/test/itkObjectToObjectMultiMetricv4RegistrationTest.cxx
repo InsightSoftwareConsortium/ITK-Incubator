@@ -74,7 +74,7 @@ public:
 };
 
 template <typename TImage>
-void
+static void
 ObjectToObjectMultiMetricv4RegistrationTestCreateImages(typename TImage::Pointer &    fixedImage,
                                                         typename TImage::Pointer &    movingImage,
                                                         typename TImage::OffsetType & imageShift)
@@ -135,7 +135,7 @@ ObjectToObjectMultiMetricv4RegistrationTestCreateImages(typename TImage::Pointer
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 template <typename TMetric>
-[[nodiscard]] int
+[[nodiscard]] static int
 ObjectToObjectMultiMetricv4RegistrationTestRun(typename TMetric::Pointer &                    metric,
                                                int                                            numberOfIterations,
                                                typename TMetric::MeasureType &                valueResult,

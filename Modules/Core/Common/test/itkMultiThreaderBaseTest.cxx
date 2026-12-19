@@ -41,7 +41,7 @@ struct SingleMethodExecutionData
   std::atomic<bool>     CalledOnCallingThread{ false };
 };
 
-ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
+static ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
 SingleMethodExecution(void * data)
 {
   const auto * workUnitInfo = static_cast<itk::MultiThreaderBase::WorkUnitInfo *>(data);
@@ -54,7 +54,7 @@ SingleMethodExecution(void * data)
   return ITK_THREAD_RETURN_DEFAULT_VALUE;
 }
 
-bool
+static bool
 VerifyRange(itk::ThreadIdType value, itk::ThreadIdType min, itk::ThreadIdType max, const char * msg)
 {
   if (value < min)
@@ -72,7 +72,7 @@ VerifyRange(itk::ThreadIdType value, itk::ThreadIdType min, itk::ThreadIdType ma
 }
 
 
-bool
+static bool
 SetAndVerifyGlobalMaximumNumberOfThreads(int value)
 {
   itk::MultiThreaderBase::SetGlobalMaximumNumberOfThreads(value);
@@ -82,7 +82,7 @@ SetAndVerifyGlobalMaximumNumberOfThreads(int value)
                      "Range error in MaximumNumberOfThreads");
 }
 
-bool
+static bool
 SetAndVerifyGlobalDefaultNumberOfThreads(int value)
 {
   itk::MultiThreaderBase::SetGlobalDefaultNumberOfThreads(value);
@@ -92,7 +92,7 @@ SetAndVerifyGlobalDefaultNumberOfThreads(int value)
                      "Range error in DefaultNumberOfThreads");
 }
 
-bool
+static bool
 SetAndVerifyMaximumNumberOfThreads(int value, itk::MultiThreaderBase * threader)
 {
   threader->SetMaximumNumberOfThreads(value);
@@ -102,7 +102,7 @@ SetAndVerifyMaximumNumberOfThreads(int value, itk::MultiThreaderBase * threader)
                      "Range error in MaximumNumberOfThreads");
 }
 
-bool
+static bool
 SetAndVerify(int number)
 {
   bool result = true;
@@ -117,7 +117,7 @@ SetAndVerify(int number)
   return result;
 }
 
-int
+static int
 TestWorkUnitThreadRatio(itk::MultiThreaderBase * threader, bool usesRatio)
 {
   const auto threadCount = threader->GetMaximumNumberOfThreads();

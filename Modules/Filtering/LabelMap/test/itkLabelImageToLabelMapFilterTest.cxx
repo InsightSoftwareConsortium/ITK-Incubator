@@ -20,7 +20,7 @@
 #include "itkLabelImageToLabelMapFilter.h"
 #include "itkTestingMacros.h"
 
-void
+static void
 zeroSizeCase()
 {
   // test filter with zero sized image

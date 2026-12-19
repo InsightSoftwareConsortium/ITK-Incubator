@@ -38,7 +38,7 @@ struct TimeStampTestHelper
   std::vector<unsigned long>  counters;
 };
 
-ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
+static ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
 modified_function(void * ptr)
 {
   using WorkUnitInfoType = itk::MultiThreaderBase::WorkUnitInfo;

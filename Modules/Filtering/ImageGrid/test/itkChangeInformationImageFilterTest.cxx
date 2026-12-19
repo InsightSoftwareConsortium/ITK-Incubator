@@ -24,7 +24,7 @@ constexpr unsigned int ImageDimension{ 3 };
 using ImageType = itk::Image<float, ImageDimension>;
 using ImagePointer = ImageType::Pointer;
 
-void
+static void
 PrintInformation(ImagePointer image1, ImagePointer image2)
 {
   std::cout << "Input  "
@@ -59,7 +59,7 @@ PrintInformation(ImagePointer image1, ImagePointer image2)
   }
 }
 
-void
+static void
 PrintInformation3(ImagePointer image1, ImagePointer image2, ImagePointer image3)
 {
   std::cout << "Input  "

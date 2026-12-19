@@ -26,22 +26,22 @@ This program tests operations of itk::FancyString.
 #include "itkMath.h"
 #include "itkTestingMacros.h"
 
-void
+static void
 testFancyStringWithBasicType();
 
-void
+static void
 testFancyStringWithStdVector();
 
-void
+static void
 testFancyStringWithItkArray();
 
-void
+static void
 testFancyStringForStringOperations();
 
-[[nodiscard]] int
+[[nodiscard]] static int
 testFancyStringUnequalOperator();
 
-[[nodiscard]] int
+[[nodiscard]] static int
 testFancyStringEqualOperator();
 
 

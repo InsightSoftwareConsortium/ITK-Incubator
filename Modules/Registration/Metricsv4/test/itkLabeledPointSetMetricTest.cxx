@@ -25,7 +25,7 @@
 #include "itkMath.h"
 
 template <unsigned int Dimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkLabeledPointSetMetricTestRun()
 {
   using LabelType = unsigned int;

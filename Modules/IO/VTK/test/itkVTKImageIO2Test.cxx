@@ -301,7 +301,7 @@ public:
 };
 
 template <typename TScalar>
-[[nodiscard]] int
+[[nodiscard]] static int
 Test1AsciiBinary(std::string         filePrefix,
                  std::string         outputPath,
                  const std::string & typeName,
@@ -342,7 +342,7 @@ Test1AsciiBinary(std::string         filePrefix,
 
 
 template <typename TScalar>
-int
+static int
 Test1Type(std::string filePrefix, std::string outputPath, std::string typeName, bool read = true)
 {
   int status = 0;

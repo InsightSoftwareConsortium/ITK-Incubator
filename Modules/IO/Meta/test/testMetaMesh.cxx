@@ -24,7 +24,7 @@
 #include "itkMath.h"
 
 
-bool
+static bool
 TestingMetaMesh(MetaMesh * _mesh)
 {
 

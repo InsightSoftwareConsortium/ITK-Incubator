@@ -74,7 +74,7 @@ Convert(std::string optionString)
 }
 
 template <typename TValue>
-std::vector<TValue>
+static std::vector<TValue>
 ConvertVector(const std::string & optionString)
 {
   std::vector<TValue>    values;

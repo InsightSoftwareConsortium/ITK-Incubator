@@ -167,7 +167,7 @@ protected:
 }; // Metric ///////////////////////////////////////////////////
 
 template <typename TVector>
-bool
+static bool
 ImageToImageMetricv4TestTestArray(const TVector & v1, const TVector & v2)
 {
   bool pass = true;
@@ -193,7 +193,7 @@ using ImageToImageMetricv4TestMetricPointer = ImageToImageMetricv4TestMetricType
 //
 // Compute truth values for the identity-transform tests
 //
-void
+static void
 ImageToImageMetricv4TestComputeIdentityTruthValues(const ImageToImageMetricv4TestMetricPointer &        metric,
                                                    const ImageToImageMetricv4TestImageType::Pointer &   fixedImage,
                                                    const ImageToImageMetricv4TestImageType::Pointer &   movingImage,
@@ -306,7 +306,7 @@ ImageToImageMetricv4TestComputeIdentityTruthValues(const ImageToImageMetricv4Tes
 // Useful for establishing a relative truth for multiple runs.
 // Otherwise, this will compare the results of calling the metric
 // with truthValue and truthDerivative.
-[[nodiscard]] int
+[[nodiscard]] static int
 ImageToImageMetricv4TestRunSingleTest(const ImageToImageMetricv4TestMetricPointer &        metric,
                                       ImageToImageMetricv4TestMetricType::MeasureType &    truthValue,
                                       ImageToImageMetricv4TestMetricType::DerivativeType & truthDerivative,

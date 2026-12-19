@@ -76,7 +76,7 @@ GetPattern<VectorImage3D>(const VectorImage3D::IndexType &, const VectorImage3D:
 /// Pretty prints the values of the small 1D test image.  Each "channel" is printed on a separate line in order
 ///
 template <typename TVectorImage>
-std::string
+static std::string
 PrintTestImage1D(const TVectorImage * img)
 {
   std::string                     ans = "";
@@ -104,7 +104,7 @@ PrintTestImage1D<VectorImage1D>(const VectorImage1D *);
 /// Pretty prints the values of the small 3D test image.  Prints in dimension 0 and 1 as a grid, a space separates
 /// dimension 2 slices, and a double space separates "channels".
 template <typename TVectorImage>
-std::string
+static std::string
 PrintTestImage3D(const TVectorImage * img)
 {
   std::string                     ans = "";
@@ -145,7 +145,7 @@ PrintTestImage3D<VectorImage3D>(const VectorImage3D *);
 /// images/channels - 1;
 ///
 template <typename TVectorImage>
-typename TVectorImage::Pointer
+static typename TVectorImage::Pointer
 GetVectorTestImage(const typename TVectorImage::SizeType &         size,
                    const typename TVectorImage::VectorLengthType & nImages)
 {
@@ -174,7 +174,7 @@ GetVectorTestImage<VectorImage1D>(const VectorImage1D::SizeType &, const VectorI
 template VectorImage3D::Pointer
 GetVectorTestImage<VectorImage3D>(const VectorImage3D::SizeType &, const VectorImage3D::VectorLengthType &);
 
-std::string
+static std::string
 DoubleToStringArray(double * a, unsigned int size)
 {
   std::string ans = "";

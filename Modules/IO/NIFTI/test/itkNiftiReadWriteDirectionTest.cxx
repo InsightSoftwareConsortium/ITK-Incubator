@@ -30,7 +30,7 @@
  * read an image from disk
  */
 template <typename TImage>
-typename TImage::Pointer
+static typename TImage::Pointer
 NiftiTestReadImageOverride(const std::string & fileName, bool SFORM_Permissive)
 {
   using ReaderType = itk::ImageFileReader<TImage>;
@@ -63,7 +63,7 @@ NiftiTestReadImageOverride(const std::string & fileName, bool SFORM_Permissive)
 
 
 template <typename TImage>
-bool
+static bool
 CheckRotation(typename TImage::Pointer img)
 {
   const vnl_matrix_fixed<itk::SpacePrecisionType, 3, 3> rotation =

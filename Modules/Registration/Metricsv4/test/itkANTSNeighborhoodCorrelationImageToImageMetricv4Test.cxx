@@ -30,7 +30,7 @@
  */
 
 template <typename ImagePointerType, typename DerivativeType>
-void
+static void
 ANTSNeighborhoodCorrelationImageToImageMetricv4Test_PrintDerivativeAsVectorImage(ImagePointerType   image,
                                                                                  DerivativeType &   derivative,
                                                                                  itk::SizeValueType vecdim)
@@ -66,7 +66,7 @@ ANTSNeighborhoodCorrelationImageToImageMetricv4Test_PrintDerivativeAsVectorImage
 
 
 template <typename ImageType>
-void
+static void
 ANTSNeighborhoodCorrelationImageToImageMetricv4Test_PrintImage(ImageType * imageP)
 {
 
@@ -95,7 +95,7 @@ ANTSNeighborhoodCorrelationImageToImageMetricv4Test_PrintImage(ImageType * image
 }
 
 template <typename ImagePointerType>
-void
+static void
 ANTSNeighborhoodCorrelationImageToImageMetricv4Test_PrintImage(const ImagePointerType & image)
 {
 

@@ -25,7 +25,7 @@
 
 
 template <int VDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkDiscreteHessianGaussianImageFunctionTestND(int argc, char * argv[])
 {
   using PixelType = float;

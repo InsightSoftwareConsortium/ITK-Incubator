@@ -97,7 +97,7 @@ public:
 };
 
 template <unsigned int VImageDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 PerformBSplineImageRegistration(int argc, char * argv[])
 {
   if (argc < 6)

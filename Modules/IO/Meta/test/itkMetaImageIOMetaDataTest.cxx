@@ -126,7 +126,7 @@ Equal<float>(float & a, float & b)
 }
 
 template <typename TValue>
-bool
+static bool
 TestMatch(itk::MetaDataDictionary & dict, const char * const key, TValue expectedValue)
 {
   std::istringstream is;

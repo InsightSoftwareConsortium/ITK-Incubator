@@ -87,7 +87,7 @@ namespace numeric_traits_test
 // Change from anonymous namespace to named namespace to bypass clang with
 // XCode 7.3, 8 internal compiler errors
 template <typename T>
-void
+static void
 CheckVariableLengthArrayTraits(const T & t)
 {
   std::string name;

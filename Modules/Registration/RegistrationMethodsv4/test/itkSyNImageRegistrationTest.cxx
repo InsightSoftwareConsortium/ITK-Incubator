@@ -108,7 +108,7 @@ public:
 };
 
 template <unsigned int TDimension>
-int
+static int
 PerformDisplacementFieldImageRegistration(int argc, char * argv[])
 {
   ITK_TEST_EXPECT_TRUE(argc == 7);

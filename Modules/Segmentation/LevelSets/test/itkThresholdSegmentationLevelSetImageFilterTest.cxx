@@ -39,7 +39,7 @@ sphere(float x, float y, float z)
   return 1.0f - dis;
 }
 
-void
+static void
 evaluate_function(itk::Image<signed char, 3> * im, float (*f)(float, float, float))
 {
   itk::Image<signed char, 3>::IndexType idx;

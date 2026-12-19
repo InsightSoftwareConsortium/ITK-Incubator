@@ -21,7 +21,7 @@
 
 
 template <typename TImage>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkRandomImageSourceAttributesTestHelper(const typename TImage::SizeType      size,
                                          const typename TImage::SpacingType   spacing,
                                          const typename TImage::PointType     origin,

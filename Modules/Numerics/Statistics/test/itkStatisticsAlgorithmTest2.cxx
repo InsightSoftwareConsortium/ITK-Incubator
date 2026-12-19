@@ -31,7 +31,7 @@ using SubsampleType = itk::Statistics::Subsample<SampleType>;
 
 constexpr unsigned int testDimension{ 1 };
 
-void
+static void
 resetData(itk::Image<PixelType, 3>::Pointer image, std::vector<int> & refVector)
 {
   ImageType::IndexType index;
@@ -74,7 +74,7 @@ resetData(itk::Image<PixelType, 3>::Pointer image, std::vector<int> & refVector)
   std::sort(refVector.begin(), refVector.end());
 }
 
-bool
+static bool
 isSortedOrderCorrect(std::vector<int> & ref, itk::Statistics::Subsample<SampleType>::Pointer subsample)
 {
   bool                    ret = true;

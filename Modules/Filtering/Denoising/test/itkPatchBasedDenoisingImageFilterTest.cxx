@@ -31,7 +31,7 @@
 
 
 template <typename TFilter>
-typename TFilter::RealArrayType
+static typename TFilter::RealArrayType
 ParseKernelBandwidthSigma(char * kernelBandwidthSigmaIn, unsigned int numIndependentComponents)
 {
   typename TFilter::RealArrayType kernelBandwidthSigmaOut;
@@ -64,7 +64,7 @@ ParseKernelBandwidthSigma(char * kernelBandwidthSigmaIn, unsigned int numIndepen
 }
 
 template <typename ImageT>
-[[nodiscard]] int
+[[nodiscard]] static int
 doDenoising(const std::string & inputFileName,
             const std::string & outputFileName,
             const unsigned int  numIterations,

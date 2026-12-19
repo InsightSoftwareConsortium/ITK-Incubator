@@ -26,7 +26,7 @@
 
 using KernelImageType = itk::Image<float, 2>;
 
-KernelImageType::Pointer
+static KernelImageType::Pointer
 GenerateGaussianKernelForSubregionTest()
 {
   using SourceType = itk::GaussianImageSource<KernelImageType>;
@@ -44,7 +44,7 @@ GenerateGaussianKernelForSubregionTest()
 }
 
 template <typename ConvolutionFilterType>
-[[nodiscard]] int
+[[nodiscard]] static int
 doConvolutionImageFilterSubregionTest(int argc, char * argv[])
 {
   constexpr int ImageDimension{ 2 };

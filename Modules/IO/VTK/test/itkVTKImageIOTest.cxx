@@ -28,7 +28,7 @@
 // Specific ImageIO test
 
 template <typename TScalar, unsigned int TDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 ReadWrite(TScalar low, TScalar hi, char * file1, char * file2, bool ascii)
 {
   using ImageType = itk::Image<TScalar, TDimension>;
@@ -105,7 +105,7 @@ ReadWrite(TScalar low, TScalar hi, char * file1, char * file2, bool ascii)
 }
 
 template <typename TScalar>
-int
+static int
 Test1Type(char * file1, char * file2)
 {
   int status = 0;

@@ -43,7 +43,7 @@
 //
 
 template <typename TPixel, unsigned int VDimension, typename TAdaptor, unsigned int VVectorLength>
-bool
+static bool
 testVectorImageAdaptor(typename TAdaptor::Pointer &                                      vectorImageAdaptor,
                        const typename itk::VectorImage<TPixel, VDimension>::Pointer &    vectorImage,
                        const typename itk::VectorImage<TPixel, VDimension>::RegionType & region,
@@ -148,7 +148,7 @@ testVectorImageAdaptor(typename TAdaptor::Pointer &                             
 }
 
 template <typename TPixel, unsigned int VDimension>
-bool
+static bool
 testVectorImageBasicMethods()
 {
   const unsigned int VectorLength = 3 * VDimension;

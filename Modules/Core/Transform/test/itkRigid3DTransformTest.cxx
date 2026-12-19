@@ -53,7 +53,7 @@ private:
 
 } // namespace itk
 
-bool
+static bool
 TestSettingTranslation()
 {
 

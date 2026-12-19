@@ -21,7 +21,7 @@
 #include "itkTestingMacros.h"
 
 template <unsigned int vecLength>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkCentralDifferenceImageFunctionOnVectorSpeedTestRun(char * argv[])
 {
   const int  imageSize = std::stoi(argv[1]);

@@ -30,7 +30,7 @@
 
 // Generate a sequence of 2D or 3D displacement field images
 template <class ImageType>
-void
+static void
 GenerateImageSequence(int numberOfTimePoints, std::vector<typename ImageType::Pointer> & imageList)
 {
   // Region
@@ -91,7 +91,7 @@ GenerateImageSequence(int numberOfTimePoints, std::vector<typename ImageType::Po
 
 //----------------------------------------------------------------------------
 template <class PixelType, int SpaceDimension>
-void
+static void
 WriteImageSequenceFile(std::string                                                            filename,
                        std::vector<typename itk::Image<PixelType, SpaceDimension>::Pointer> & imageList,
                        bool                                                                   listAxisFastest = false)
@@ -179,7 +179,7 @@ WriteImageSequenceFile(std::string                                              
 }
 
 //----------------------------------------------------------------------------
-void
+static void
 CheckImageSequenceFileHeader(std::string  filename,
                              unsigned int SpaceDimension,
                              unsigned int expectedDimensionInFile,
@@ -287,7 +287,7 @@ CheckImageSequenceFileHeader(std::string  filename,
 
 //----------------------------------------------------------------------------
 template <class PixelType, int SpaceDimension>
-void
+static void
 ReadImageSequenceFile(std::string                                                            filename,
                       std::vector<typename itk::Image<PixelType, SpaceDimension>::Pointer> & imageList)
 {
@@ -339,7 +339,7 @@ ReadImageSequenceFile(std::string                                               
 
 //----------------------------------------------------------------------------
 template <class PixelType, int SpaceDimension>
-void
+static void
 ReadImageFile(std::string filename, typename itk::VectorImage<PixelType, SpaceDimension>::Pointer & image)
 {
   using ImageType = itk::VectorImage<PixelType, SpaceDimension>;

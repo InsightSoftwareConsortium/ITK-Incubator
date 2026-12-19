@@ -25,7 +25,7 @@
 
 /* Allows testing up to TDimension=4 */
 template <unsigned int TDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 RunLinearInterpolateTest()
 {
   using PixelType = float;

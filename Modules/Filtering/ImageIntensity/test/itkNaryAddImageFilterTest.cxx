@@ -27,7 +27,7 @@
 
 // Function for image initialization
 template <typename ImageType>
-void
+static void
 InitializeImage(ImageType * image, const typename ImageType::PixelType & value)
 {
   const typename ImageType::Pointer inputImage(image);

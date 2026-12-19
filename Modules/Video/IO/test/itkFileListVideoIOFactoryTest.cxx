@@ -28,7 +28,7 @@
 // Usage: [Video Input] [Non-Video Input] [Video Output] [Width] [Height]
 //            [Num Frames] [FpS]
 
-[[nodiscard]] int
+[[nodiscard]] static int
 test_FileListVideoIOFactory(const char * input, char * output, itk::SizeValueType itkNotUsed(cameraNumber))
 {
 

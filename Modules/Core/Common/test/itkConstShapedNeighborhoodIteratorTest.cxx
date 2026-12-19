@@ -20,7 +20,7 @@
 #include "itkConstShapedNeighborhoodIterator.h"
 #include <array>
 
-void
+static void
 PrintShapedNeighborhood(const itk::ConstShapedNeighborhoodIterator<TestImageType> & n)
 {
   std::cout << n.GetIndex() << "->[";

@@ -73,7 +73,7 @@ public:
 };
 
 template <unsigned int TDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 PerformTimeVaryingVelocityFieldImageRegistration(int argc, char * argv[])
 {
 

@@ -34,7 +34,7 @@ using RegionType = ImageType::RegionType;
 using PixelType = ImageType::PixelType;
 using ImagePointerType = ImageType::Pointer;
 
-void
+static void
 CreateCubeConfig(ImagePointerType    image,
                  const unsigned int  StartX,
                  const unsigned int  StartY,
@@ -48,7 +48,7 @@ CreateCubeConfig(ImagePointerType    image,
                  const unsigned char value7,
                  const unsigned char value8);
 
-void
+static void
 Create16CubeConfig(ImagePointerType    image,
                    const unsigned int  StartX,
                    const unsigned int  StartY,

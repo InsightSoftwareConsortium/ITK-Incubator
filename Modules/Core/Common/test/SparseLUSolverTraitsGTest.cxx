@@ -24,7 +24,7 @@
 #include <cstdlib>
 
 template <class TVector>
-bool
+static bool
 VectorsEquals(const TVector & v1, const TVector & v2, const typename TVector::Scalar & tolerance)
 {
   if (v1.size() != v2.size())

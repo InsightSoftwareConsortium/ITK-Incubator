@@ -121,7 +121,7 @@ private:
 };
 
 using myPointer = itk::Image<short, 2>::Pointer;
-bool
+static bool
 TestNewImage(myPointer v, const char * expectedClassName)
 {
   std::cout << "v->GetNameOfClass(): " << v->GetNameOfClass();

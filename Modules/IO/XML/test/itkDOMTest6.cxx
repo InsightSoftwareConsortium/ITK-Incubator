@@ -26,16 +26,16 @@ This program tests operations of itk::StringTools.
 #include "itkMacro.h"
 #include "itkMath.h"
 
-void
+static void
 testStringToolsWithBasicType();
 
-void
+static void
 testStringToolsWithStdVector();
 
-void
+static void
 testStringToolsWithItkArray();
 
-void
+static void
 testStringToolsForStringOperations();
 
 int

@@ -33,7 +33,7 @@
 
 
 template <typename TFilter>
-typename TFilter::SplinePolesVectorType
+static typename TFilter::SplinePolesVectorType
 ParseSplinePoles(char * splinePolesIn)
 {
   typename TFilter::SplinePolesVectorType splinePolesOut;

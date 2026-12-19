@@ -29,7 +29,7 @@
  *
  */
 
-[[nodiscard]] int
+[[nodiscard]] static int
 itkImageRegistrationMethodTest_5_Func(int argc, char * argv[], bool subtractMean)
 {
 

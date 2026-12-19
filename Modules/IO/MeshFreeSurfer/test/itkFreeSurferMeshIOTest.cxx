@@ -23,7 +23,7 @@
 
 
 template <typename TMeshIO>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkFreeSurferMeshIOTestHelper(typename TMeshIO::Pointer       fsMeshIO,
                               typename TMeshIO::Pointer       readWritefsMeshIO,
                               char *                          inputFileName,

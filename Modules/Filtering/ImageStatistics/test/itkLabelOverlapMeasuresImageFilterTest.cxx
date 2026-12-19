@@ -23,7 +23,7 @@
 #include <iomanip>
 
 template <unsigned int VImageDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 LabelOverlapMeasures(int, char * argv[])
 {
   using PixelType = unsigned int;

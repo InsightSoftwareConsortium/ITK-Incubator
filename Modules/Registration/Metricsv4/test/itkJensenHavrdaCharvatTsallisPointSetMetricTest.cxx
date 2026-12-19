@@ -24,7 +24,7 @@
 #include "itkBridgeMathReductions.h"
 
 template <unsigned int Dimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkJensenHavrdaCharvatTsallisPointSetMetricTestRun()
 {
   using PointSetType = itk::PointSet<unsigned char, Dimension>;

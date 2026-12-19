@@ -23,7 +23,7 @@
 #include <iostream>
 
 template <unsigned int Dimension>
-typename itk::Image<unsigned char, Dimension>::Pointer
+static typename itk::Image<unsigned char, Dimension>::Pointer
 CreateTestImage()
 {
   using FixedImageType = itk::Image<unsigned char, Dimension>;
@@ -41,7 +41,7 @@ CreateTestImage()
 // translated by the 'translation'. Offset can be used to move the fixed
 // landmarks around.
 template <typename TTransformInitializer>
-void
+static void
 Init3DPoints(typename TTransformInitializer::LandmarkPointContainer & fixedLandmarks,
              typename TTransformInitializer::LandmarkPointContainer & movingLandmarks,
              int                                                      scaleFactor)
@@ -133,7 +133,7 @@ Init3DPoints(typename TTransformInitializer::LandmarkPointContainer & fixedLandm
 }
 
 template <typename TransformInitializerType>
-bool
+static bool
 ExecuteAndExamine(typename TransformInitializerType::Pointer                initializer,
                   typename TransformInitializerType::LandmarkPointContainer fixedLandmarks,
                   typename TransformInitializerType::LandmarkPointContainer movingLandmarks,
@@ -193,7 +193,7 @@ ExecuteAndExamine(typename TransformInitializerType::Pointer                init
 // Test LandmarkBasedTransformInitializer for given transform type
 // Returns false if test failed, true if it succeeded
 template <typename TransformType>
-bool
+static bool
 test1(int scaleFactor)
 {
   auto transform = TransformType::New();

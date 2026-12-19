@@ -19,7 +19,7 @@
 #include "itkPowellOptimizer.h"
 #include "itkTestingMacros.h"
 
-int POWELL_CALLS_TO_GET_VALUE = 0;
+static int POWELL_CALLS_TO_GET_VALUE = 0;
 
 /**
  *  The objectif function is the quadratic form:

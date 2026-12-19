@@ -20,7 +20,7 @@
 #include "itkConstNeighborhoodIteratorWithOnlyIndex.h"
 
 template <typename TImage>
-typename TImage::Pointer
+static typename TImage::Pointer
 itkConstNeighborhoodIteratorWithOnlyIndexTestGetTestImage(int d1, int d2, int d3, int d4)
 {
   itk::Size<4> sizeND;
@@ -38,7 +38,7 @@ itkConstNeighborhoodIteratorWithOnlyIndexTestGetTestImage(int d1, int d2, int d3
 }
 
 template <typename TImage>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkConstNeighborhoodIteratorWithOnlyIndexTestRun()
 {
   const typename TImage::Pointer img = itkConstNeighborhoodIteratorWithOnlyIndexTestGetTestImage<TImage>(10, 10, 5, 3);

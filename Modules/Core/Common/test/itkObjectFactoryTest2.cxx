@@ -23,7 +23,7 @@
 #include "itksys/SystemTools.hxx"
 
 using myPointer = itk::ImportImageContainer<unsigned long, short>::Pointer;
-bool
+static bool
 TestNew2(myPointer v, const char * expectedClassName)
 {
 
@@ -39,7 +39,7 @@ TestNew2(myPointer v, const char * expectedClassName)
 
 
 template <typename T>
-void
+static void
 MakeImage(const int count, T pixel)
 {
   using ImageType = itk::Image<T, 3>;
@@ -62,7 +62,7 @@ MakeImage(const int count, T pixel)
   testImage->FillBuffer(pixel);
 }
 
-void
+static void
 ReallocateImage()
 {
   using ImageType = itk::Image<double, 2>;

@@ -24,7 +24,7 @@
 #include <fstream>
 
 template <typename T>
-void
+static void
 TestTransformIndexToPhysicalPoint(T * image)
 {
   typename T::IndexType index3D;
@@ -49,7 +49,7 @@ TestTransformIndexToPhysicalPoint(T * image)
   }
 }
 template <typename T>
-void
+static void
 TestTransformPhysicalPointToIndex(T * image)
 {
   typename T::IndexType index3D;

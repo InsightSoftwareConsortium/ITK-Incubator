@@ -28,7 +28,7 @@ using PixelType = unsigned char;
 using ImageType = itk::Image<PixelType, 3>;
 using ImagePointer = ImageType::Pointer;
 
-bool
+static bool
 SameImage(ImagePointer testImage, ImagePointer baselineImage)
 {
   constexpr PixelType     intensityTolerance{ 0 };

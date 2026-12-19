@@ -60,7 +60,7 @@ struct ThreadData
 };
 
 template <typename TTransform>
-ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
+static ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
 TestGetInverseThreadFunction(void * perThreadData)
 {
   auto * ti = static_cast<itk::MultiThreaderBase::WorkUnitInfo *>(perThreadData);
@@ -74,7 +74,7 @@ TestGetInverseThreadFunction(void * perThreadData)
 }
 
 template <typename TTransform>
-unsigned
+static unsigned
 TransformTest(bool expectSameType)
 {
   const typename itk::MultiThreaderBase::Pointer threader = itk::MultiThreaderBase::New();
@@ -121,7 +121,7 @@ TransformTest(bool expectSameType)
 // Assert the inverse of a non-identity transform maps points back in both directions, and that the inverse
 // rebuilt from its fixed and regular parameters, as a transform file stores it, maps them back too.
 template <typename TTransform>
-unsigned
+static unsigned
 InverseRoundTripTest(const TTransform * forward, bool expectSameType = true)
 {
   constexpr double                                 tolerance = 1e-6;
@@ -187,7 +187,7 @@ InverseRoundTripTest(const TTransform * forward, bool expectSameType = true)
 }
 
 // Non-trivial coverage for some concrete-type inverse overrides.
-unsigned
+static unsigned
 NonIdentityInverseTests()
 {
   unsigned errorCount = 0;

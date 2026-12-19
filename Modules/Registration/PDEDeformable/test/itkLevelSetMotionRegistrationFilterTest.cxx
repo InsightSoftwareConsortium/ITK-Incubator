@@ -59,7 +59,7 @@ public:
 
 // Template function to fill in an image with a circle.
 template <typename TImage>
-void
+static void
 FillWithCircle(typename TImage::Pointer & image,
                double *                   center,
                double                     radius,
@@ -106,7 +106,7 @@ FillWithCircle(typename TImage::Pointer & image,
 
 // Template function to copy image regions
 template <typename TImage>
-void
+static void
 CopyImageBuffer(TImage * input, TImage * output)
 {
   using Iterator = itk::ImageRegionIteratorWithIndex<TImage>;

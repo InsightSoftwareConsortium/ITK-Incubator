@@ -149,7 +149,7 @@ CreateImage(unsigned int size)
 }
 
 template <typename ImageType>
-bool
+static bool
 compareImages(ImageType * imageToTest, ImageType * knownImage, double differenceThreshold = 0.0)
 {
   using DifferenceFilterType = itk::Testing::ComparisonImageFilter<ImageType, ImageType>;
@@ -171,7 +171,7 @@ compareImages(ImageType * imageToTest, ImageType * knownImage, double difference
 }
 
 template <typename ImageType, typename ForwardFFTType, typename InverseFFTType, typename FrequencyIteratorType>
-typename ImageType::Pointer
+static typename ImageType::Pointer
 applyBandFilter(typename ImageType::Pointer image, bool shift = false)
 {
   auto forwardFFT = ForwardFFTType::New();
@@ -217,7 +217,7 @@ applyBandFilter(typename ImageType::Pointer image, bool shift = false)
 
 /* Overload to handle the hermitian case */
 template <typename ImageType>
-typename ImageType::Pointer
+static typename ImageType::Pointer
 applyBandFilterHermitian(typename ImageType::Pointer image)
 {
   using ForwardFFTType = itk::RealToHalfHermitianForwardFFTImageFilter<ImageType>;
@@ -249,7 +249,7 @@ applyBandFilterHermitian(typename ImageType::Pointer image)
 
 // Require float/double PixelType
 template <typename TImageType>
-void
+static void
 compareAllTypesOfIterators(typename TImageType::Pointer image, double differenceHermitianThreshold = 0.0001)
 {
   using ImageType = TImageType;

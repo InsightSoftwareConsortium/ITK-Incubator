@@ -29,7 +29,7 @@
 
 
 template <typename TPoint>
-bool
+static bool
 samePoint(const TPoint & p1, const TPoint & p2, double epsilon = 1e-8)
 {
   bool pass = true;
@@ -53,7 +53,7 @@ samePoint(const TPoint & p1, const TPoint & p2, double epsilon = 1e-8)
 }
 
 template <typename TVector>
-bool
+static bool
 sameVector(const TVector & v1, const TVector & v2, double epsilon = 1e-8)
 {
   bool pass = true;
@@ -77,7 +77,7 @@ sameVector(const TVector & v1, const TVector & v2, double epsilon = 1e-8)
 }
 
 template <typename TVector>
-bool
+static bool
 sameVariableVector(const TVector & v1, const TVector & v2, double epsilon = 1e-8)
 {
   bool pass = true;
@@ -108,7 +108,7 @@ sameVariableVector(const TVector & v1, const TVector & v2, double epsilon = 1e-8
 }
 
 template <typename TTensor>
-bool
+static bool
 sameTensor(const TTensor & t1, const TTensor & t2, double epsilon = 1e-8)
 {
   bool pass = true;
@@ -132,7 +132,7 @@ sameTensor(const TTensor & t1, const TTensor & t2, double epsilon = 1e-8)
 }
 
 template <typename TArray2D, typename TArray2D_ARG1>
-bool
+static bool
 sameArray2D(const TArray2D & a1, const TArray2D_ARG1 & a2, double epsilon = 1e-8)
 {
   bool pass = true;

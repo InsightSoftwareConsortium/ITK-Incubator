@@ -39,7 +39,7 @@ sphere(float x, float y, float z)
   return 1.0f - dis;
 }
 
-float
+static float
 sphere2(float x, float y, float z)
 {
   const float dis =
@@ -49,7 +49,7 @@ sphere2(float x, float y, float z)
   return 1.0f - dis;
 }
 
-void
+static void
 evaluate_float_function(itk::Image<float, 3> * im, float (*f)(float, float, float))
 {
   itk::Image<float, 3>::IndexType idx;
@@ -78,7 +78,7 @@ evaluate_float_function(itk::Image<float, 3> * im, float (*f)(float, float, floa
   }
 }
 
-void
+static void
 evaluate_function(itk::Image<signed char, 3> * im, float (*f)(float, float, float))
 {
   itk::Image<signed char, 3>::IndexType idx;

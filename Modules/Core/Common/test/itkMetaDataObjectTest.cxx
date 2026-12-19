@@ -22,7 +22,7 @@
 #include "itkTestingMacros.h"
 
 template <typename TMetaData>
-[[nodiscard]] int
+[[nodiscard]] static int
 testMetaData(const TMetaData & value)
 {
   using MetaDataType = TMetaData;

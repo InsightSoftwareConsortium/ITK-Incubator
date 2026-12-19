@@ -73,7 +73,7 @@ public:
 };
 
 template <unsigned int TDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 PerformTimeVaryingBSplineVelocityFieldImageRegistration(int argc, char * argv[])
 {
 

@@ -26,7 +26,7 @@
 
 
 template <typename TInputImage, typename TOutputImage>
-[[nodiscard]] int
+[[nodiscard]] static int
 RegionalMinimaImageFilterTestHelper(std::string inputImageFile,
                                     std::string outputImageFile,
                                     std::string outputImageFile2,

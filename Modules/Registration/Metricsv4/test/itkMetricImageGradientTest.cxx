@@ -48,7 +48,7 @@
  *
  */
 template <unsigned int ImageDimensionality, typename TTransform>
-double
+static double
 itkMetricImageGradientTestRunTest(unsigned int                 imageSize,
                                   typename TTransform::Pointer transform,
                                   double                       rotation,
