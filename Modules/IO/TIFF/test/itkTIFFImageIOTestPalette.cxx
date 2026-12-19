@@ -23,7 +23,7 @@
 #include "itkTIFFImageIO.h"
 
 template <typename T>
-void
+static void
 printPalette(const std::vector<T> & palette)
 {
   for (unsigned int i = 0; i < palette.size(); ++i)

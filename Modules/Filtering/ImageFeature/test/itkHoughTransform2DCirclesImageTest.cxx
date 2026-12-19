@@ -28,7 +28,7 @@ static constexpr unsigned int Dimension = 2;
 
 
 template <typename ImageType, typename CenterCoordinateType>
-void
+static void
 CreateCircle(typename ImageType::Pointer image, const CenterCoordinateType center[Dimension], double radius)
 {
   typename ImageType::IndexType index = image->GetLargestPossibleRegion().GetIndex();

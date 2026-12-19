@@ -51,9 +51,9 @@ using IntImageTypePtr2D = IntImageType2D::Pointer;
 using IntSizeType2D = IntImageType2D::SizeType;
 using IntInputIterator = itk::ImageRegionIterator<IntImageType2D>;
 
-void set2DData(ImageType2D::Pointer);
+static void set2DData(ImageType2D::Pointer);
 
-void
+static void
 PrintImageData(ImageTypePtr2D imgPtr)
 {
   using Iterator = itk::ImageLinearIteratorWithIndex<ImageType2D>;
@@ -119,7 +119,7 @@ set2DData(ImageType2D::Pointer imgPtr)
   }
 }
 
-void
+static void
 setInt2DData(IntImageType2D::Pointer imgPtr)
 {
   constexpr IntSizeType2D size{ 4, 4 };
@@ -149,7 +149,7 @@ setInt2DData(IntImageType2D::Pointer imgPtr)
   }
 }
 
-bool
+static bool
 VerifyResultsHigherOrderSpline(ImageTypePtr2D ActualResults, double * ExpectedResults)
 {
   double * ERptr = ExpectedResults;
@@ -176,7 +176,7 @@ VerifyResultsHigherOrderSpline(ImageTypePtr2D ActualResults, double * ExpectedRe
   return true;
 }
 
-bool
+static bool
 VerifyResults3rdOrderSpline(ImageTypePtr2D ActualResults, double * ExpectedResults)
 {
   double * ERptr = ExpectedResults;
@@ -197,7 +197,7 @@ VerifyResults3rdOrderSpline(ImageTypePtr2D ActualResults, double * ExpectedResul
   return true;
 }
 
-bool
+static bool
 VerifyResults2ndOrderSpline(ImageTypePtr2D ActualResults, double * ExpectedResults)
 {
   double * ERptr = ExpectedResults;
@@ -225,7 +225,7 @@ VerifyResults2ndOrderSpline(ImageTypePtr2D ActualResults, double * ExpectedResul
 }
 
 // Spline order 1 or 0
-bool
+static bool
 VerifyResultsLowerOrderSpline(ImageTypePtr2D ActualResults, double * ExpectedResults)
 {
   double * ERptr = ExpectedResults;
@@ -253,7 +253,7 @@ VerifyResultsLowerOrderSpline(ImageTypePtr2D ActualResults, double * ExpectedRes
 }
 
 
-int
+static int
 test2D_Standard_l2_NthOrderSpline_filter(unsigned int splineOrder)
 {
   int flag = 0;
@@ -322,7 +322,7 @@ test2D_Standard_l2_NthOrderSpline_filter(unsigned int splineOrder)
 }
 
 
-int
+static int
 test2D_Standard_L2_NthOrderSpline_filter(unsigned int splineOrder)
 {
   int flag = 0;
@@ -391,7 +391,7 @@ test2D_Standard_L2_NthOrderSpline_filter(unsigned int splineOrder)
   return flag;
 }
 
-int
+static int
 test2D_Centered_l2_NthOrderSpline_filter(unsigned int splineOrder)
 {
   int flag = 0;
@@ -461,7 +461,7 @@ test2D_Centered_l2_NthOrderSpline_filter(unsigned int splineOrder)
   return flag;
 }
 
-int
+static int
 testIntInputDoubleOutput()
 {
   int flag = 0;
@@ -515,7 +515,7 @@ testIntInputDoubleOutput()
 
 
 // Test for Centered_L2 filter with Nth order spline
-int
+static int
 test2D_Centered_L2_NthOrderSpline_filter(unsigned int splineOrder)
 {
   int flag = 0;

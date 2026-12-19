@@ -31,29 +31,29 @@ static OptimizerType::RandomVariateGeneratorType::IntegerType seedOffset = 0;
  * domain of either parabolas (runs the optimizer once with initial guess in
  * each of the domains).
  */
-[[nodiscard]] int IBPSOTest1(OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType);
+[[nodiscard]] static int IBPSOTest1(OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType);
 
 
 /**
  * Test using a 2D quadratic function (single minimum), check that converges
  * correctly.
  */
-[[nodiscard]] int IBPSOTest2(OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType);
+[[nodiscard]] static int IBPSOTest2(OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType);
 
 
 /**
  * Test using the 2D Rosenbrock function.
  */
-[[nodiscard]] int IBPSOTest3(OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType,
-                             OptimizerType::CoefficientType);
+[[nodiscard]] static int IBPSOTest3(OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType,
+                                    OptimizerType::CoefficientType);
 
 bool initalizationBasedTestVerboseFlag = false;
 

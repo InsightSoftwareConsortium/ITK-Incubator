@@ -26,7 +26,7 @@
 // Check that val represents the correct pixel value.  This routine
 // allows the pad region to extend to twice the size of the input.
 //
-int
+static int
 VerifyPixel(int row, int col, short val, float & expected)
 {
   if (row < 0)

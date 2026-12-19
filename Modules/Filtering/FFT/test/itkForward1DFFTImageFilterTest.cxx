@@ -32,7 +32,7 @@
 #include "itkTestingMacros.h"
 
 template <typename FFTType>
-[[nodiscard]] int
+[[nodiscard]] static int
 doTest(const char * inputImage, const char * outputImagePrefix)
 {
   using ImageType = typename FFTType::InputImageType;

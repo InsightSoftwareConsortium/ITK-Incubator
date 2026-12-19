@@ -29,7 +29,7 @@ struct ThreadDataStruct
 };
 using ThreadDataVec = std::vector<ThreadDataStruct>;
 
-ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
+static ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
 ThreadedGenerateLogMessages(void * arg)
 {
   const auto * workUnitInfo = static_cast<itk::MultiThreaderBase::WorkUnitInfo *>(arg);
@@ -73,7 +73,7 @@ ThreadedGenerateLogMessages(void * arg)
   return ITK_THREAD_RETURN_DEFAULT_VALUE;
 }
 
-ThreadDataVec
+static ThreadDataVec
 create_threaded_data(int num_threads, itk::LoggerBase * logger)
 {
   ThreadDataVec threadData;

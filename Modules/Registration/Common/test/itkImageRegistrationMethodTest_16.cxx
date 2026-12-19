@@ -31,7 +31,7 @@
 
 
 template <typename DataType>
-bool
+static bool
 DoRegistration()
 {
 

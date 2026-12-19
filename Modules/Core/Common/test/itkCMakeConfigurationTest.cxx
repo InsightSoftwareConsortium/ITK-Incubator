@@ -34,7 +34,7 @@
 #include <sys/stat.h>
 #include "itkTestingMacros.h"
 
-void
+static void
 itkCMakeInformationPrintFile(const char * name, std::ostream & os)
 {
   // Preserve valuable output regardless of the limits set in

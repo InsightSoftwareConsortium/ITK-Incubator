@@ -21,7 +21,7 @@
 
 
 template <typename PixelType, unsigned int TType>
-[[nodiscard]] int
+[[nodiscard]] static int
 SlopeInterceptTest()
 {
   //
@@ -134,7 +134,7 @@ SlopeInterceptTest()
 }
 
 template <typename PixelType>
-[[nodiscard]] int
+[[nodiscard]] static int
 SlopeInterceptWriteTest()
 {
   //

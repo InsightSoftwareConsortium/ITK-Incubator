@@ -21,7 +21,7 @@
 #include "itkTestingMacros.h"
 
 template <typename TPointsContainer>
-[[nodiscard]] int
+[[nodiscard]] static int
 testPointsLocatorTest()
 {
   /**

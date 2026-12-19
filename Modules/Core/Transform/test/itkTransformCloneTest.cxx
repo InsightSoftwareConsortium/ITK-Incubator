@@ -20,7 +20,7 @@
 constexpr double epsilon{ 1e-10 };
 
 template <typename TMatrix>
-bool
+static bool
 testMatrix(const TMatrix & m1, const TMatrix & m2)
 {
   bool pass = true;
@@ -39,7 +39,7 @@ testMatrix(const TMatrix & m1, const TMatrix & m2)
 }
 
 template <typename TVector>
-bool
+static bool
 testVector(const TVector & v1, const TVector & v2)
 {
   bool pass = true;

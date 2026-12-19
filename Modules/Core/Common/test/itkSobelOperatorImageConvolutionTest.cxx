@@ -27,7 +27,7 @@
 
 
 template <typename ImageType>
-typename ImageType::Pointer
+static typename ImageType::Pointer
 MakeOnes3x3Image()
 {
   typename ImageType::Pointer onesImage = ImageType::New();
@@ -43,7 +43,7 @@ MakeOnes3x3Image()
 }
 
 template <typename ImageType>
-typename ImageType::Pointer
+static typename ImageType::Pointer
 DoConvolution(typename ImageType::Pointer inputImage, unsigned long int direction)
 {
   using PixelType = typename ImageType::PixelType;
@@ -76,7 +76,7 @@ DoConvolution(typename ImageType::Pointer inputImage, unsigned long int directio
 }
 
 template <typename PixelType, unsigned long Dimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 DoSimpleConvolutionTest(unsigned long direction, const std::string & pixelType)
 {
   using ImageType = typename itk::Image<PixelType, Dimension>;

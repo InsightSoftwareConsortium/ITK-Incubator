@@ -43,14 +43,14 @@ itkContourExtractor2DImageFilterTestNamespace::MyVertexType _bottom_right[] = {
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(11.5, 8),
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(12, 7.5)
 };
-itkContourExtractor2DImageFilterTestNamespace::MyVertexListType bottom_right(_bottom_right, _bottom_right + 2);
+static itkContourExtractor2DImageFilterTestNamespace::MyVertexListType bottom_right(_bottom_right, _bottom_right + 2);
 
 itkContourExtractor2DImageFilterTestNamespace::MyVertexType _rev_bottom_right[] = {
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(12, 7.5),
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(11.5, 8)
 };
-itkContourExtractor2DImageFilterTestNamespace::MyVertexListType rev_bottom_right(_rev_bottom_right,
-                                                                                 _rev_bottom_right + 2);
+static itkContourExtractor2DImageFilterTestNamespace::MyVertexListType rev_bottom_right(_rev_bottom_right,
+                                                                                        _rev_bottom_right + 2);
 
 itkContourExtractor2DImageFilterTestNamespace::MyVertexType _bottom_left[] = {
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(0, 7.5),
@@ -395,11 +395,12 @@ static itkContourExtractor2DImageFilterTestNamespace::MyVertexListList expected_
   _edcco,
   _edcco + 14);
 
-itkContourExtractor2DImageFilterTestNamespace::MyVertexListType _ecco[] = { top_left,      top_right,   row1_col3,
-                                                                            row1_col4_all, row1_col1,   row1_col2,
-                                                                            row2_col1,     row2_col2,   row2_col3,
-                                                                            row2_col4,     bottom_left, bottom_right };
-itkContourExtractor2DImageFilterTestNamespace::MyVertexListList expected_connected_clockwise_outputs(_ecco, _ecco + 12);
+static itkContourExtractor2DImageFilterTestNamespace::MyVertexListType _ecco[] = {
+  top_left,  top_right, row1_col3, row1_col4_all, row1_col1,   row1_col2,
+  row2_col1, row2_col2, row2_col3, row2_col4,     bottom_left, bottom_right
+};
+static itkContourExtractor2DImageFilterTestNamespace::MyVertexListList expected_connected_clockwise_outputs(_ecco,
+                                                                                                            _ecco + 12);
 
 static itkContourExtractor2DImageFilterTestNamespace::MyVertexListType _edcro[] = {
   top_left_cropped, row1_col3, row1_col4_left, row1_col4_right, row1_col1, row1_col2,
@@ -432,7 +433,7 @@ static itkContourExtractor2DImageFilterTestNamespace::MyVertexType _labels0[] = 
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(2.5, 7),
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(2, 7.5),
 };
-itkContourExtractor2DImageFilterTestNamespace::MyVertexListType labels0(_labels0, _labels0 + 21);
+static itkContourExtractor2DImageFilterTestNamespace::MyVertexListType labels0(_labels0, _labels0 + 21);
 
 static itkContourExtractor2DImageFilterTestNamespace::MyVertexType _labels1[] = {
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(1, 6.5),
@@ -445,9 +446,9 @@ static itkContourExtractor2DImageFilterTestNamespace::MyVertexType _labels1[] = 
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(1.5, 6),
   itkContourExtractor2DImageFilterTestNamespace::MyVertexType(1, 6.5),
 };
-itkContourExtractor2DImageFilterTestNamespace::MyVertexListType labels1(_labels1, _labels1 + 9);
+static itkContourExtractor2DImageFilterTestNamespace::MyVertexListType labels1(_labels1, _labels1 + 9);
 
-itkContourExtractor2DImageFilterTestNamespace::MyVertexListType labels[]{
+static itkContourExtractor2DImageFilterTestNamespace::MyVertexListType labels[]{
   labels0,
   labels1,
 };
@@ -455,7 +456,7 @@ static itkContourExtractor2DImageFilterTestNamespace::MyVertexListList expected_
                                                                                                          labels + 2);
 /*--------------------------------------------------------------------------*/
 
-void
+static void
 ShowExtractorAsVariables(itkContourExtractor2DImageFilterTestNamespace::ExtractorType::Pointer extractor,
                          const std::string &                                                   name)
 {
@@ -485,7 +486,7 @@ ShowExtractorAsVariables(itkContourExtractor2DImageFilterTestNamespace::Extracto
             << std::endl;
 }
 
-void
+static void
 showRegion(const itkContourExtractor2DImageFilterTestNamespace::ImageType::ConstPointer toshowImage)
 {
   using RegionType = itkContourExtractor2DImageFilterTestNamespace::ImageType::RegionType;
@@ -515,7 +516,7 @@ showRegion(const itkContourExtractor2DImageFilterTestNamespace::ImageType::Const
   }
 }
 
-bool
+static bool
 HasCorrectOutput(itkContourExtractor2DImageFilterTestNamespace::ExtractorType::Pointer extractor,
                  itkContourExtractor2DImageFilterTestNamespace::MyVertexListList &     correct)
 {

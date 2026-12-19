@@ -28,7 +28,7 @@
 
 using KernelImageType = itk::Image<float, 2>;
 
-KernelImageType::Pointer
+static KernelImageType::Pointer
 GenerateKernelForStreamingTest()
 {
   using SourceType = itk::GaussianImageSource<KernelImageType>;
@@ -45,7 +45,7 @@ GenerateKernelForStreamingTest()
 }
 
 template <typename ConvolutionFilterType>
-[[nodiscard]] int
+[[nodiscard]] static int
 doConvolutionImageFilterStreamingTest(int argc, char * argv[])
 {
   constexpr int ImageDimension{ 2 };

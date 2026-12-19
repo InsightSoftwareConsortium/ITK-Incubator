@@ -29,7 +29,7 @@
 
 
 template <typename ImageType>
-[[nodiscard]] int
+[[nodiscard]] static int
 test_image_moments(const char * input_image,
                    const char * output_image,
                    double       total,

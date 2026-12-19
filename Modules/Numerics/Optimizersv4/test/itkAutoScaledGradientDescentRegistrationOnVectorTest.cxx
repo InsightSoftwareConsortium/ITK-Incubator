@@ -34,7 +34,7 @@
  */
 
 template <typename TMovingTransform>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkAutoScaledGradientDescentRegistrationOnVectorTestTemplated(int                 numberOfIterations,
                                                               double              shiftOfStep,
                                                               const std::string & scalesOption)

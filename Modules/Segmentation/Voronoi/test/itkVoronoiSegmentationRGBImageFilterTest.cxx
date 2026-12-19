@@ -60,7 +60,7 @@ constexpr double        minCorrectRate{ .875 }; // .875 is all classified as bac
 //
 // Function to set up input image
 //
-ImageType::Pointer
+static ImageType::Pointer
 SetUpInputImage()
 {
   // initialize the test input image
@@ -128,7 +128,7 @@ SetUpInputImage()
 //
 // Function to check the results
 //
-double
+static double
 CheckResults(SegmentationType::Pointer outputImage)
 {
   // walk the image and count the correctly segmented pixels
@@ -199,7 +199,7 @@ CheckResults(SegmentationType::Pointer outputImage)
 //
 // Test with no prior
 //
-[[nodiscard]] int
+[[nodiscard]] static int
 TestNoPrior(ImageType::Pointer inputImage)
 {
 
@@ -261,7 +261,7 @@ TestNoPrior(ImageType::Pointer inputImage)
 //
 // Test with a prior
 //
-[[nodiscard]] int
+[[nodiscard]] static int
 TestWithPrior(ImageType::Pointer inputImage)
 {
   // set up the filter

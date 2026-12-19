@@ -152,7 +152,7 @@ private:
 };
 
 ///////////////////////////////////////////////////////////
-[[nodiscard]] int
+[[nodiscard]] static int
 GradientDescentOptimizerv4RunTest(itk::GradientDescentOptimizerv4::Pointer &             itkOptimizer,
                                   GradientDescentOptimizerv4TestMetric::ParametersType & trueParameters)
 {

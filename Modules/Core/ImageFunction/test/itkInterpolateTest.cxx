@@ -50,7 +50,7 @@ double   spacing[3] = { 0.1L, 0.05L, 0.025L };
  * returns false otherwise
  */
 template <typename TInterpolator>
-bool
+static bool
 TestGeometricPoint(const TInterpolator * interp, const PointType & point, bool isInside, double trueValue)
 {
 
@@ -86,7 +86,7 @@ TestGeometricPoint(const TInterpolator * interp, const PointType & point, bool i
  * returns false otherwise
  */
 template <typename TInterpolator>
-bool
+static bool
 TestContinuousIndex(const TInterpolator * interp, const ContinuousIndexType & index, bool isInside, double trueValue)
 {
 

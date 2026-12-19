@@ -20,7 +20,7 @@
 #include "itkImageRegionConstIterator.h"
 
 using LocalImageType = itk::Image<int, 2>;
-void
+static void
 CreateImagex(LocalImageType::Pointer & image)
 {
   auto size = LocalImageType::SizeType::Filled(10);

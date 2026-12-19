@@ -50,7 +50,7 @@ using OutImageIteratorType = itk::ImageRegionIteratorWithIndex<OutputImageType>;
 using FilterType = itk::NaryMaximumImageFilter<InputImageType, OutputImageType>;
 
 // Function for image initialization
-void
+static void
 InitializeImage(InputImageType * image, double value)
 {
   const InputImageType::Pointer inputImage(image);
@@ -68,7 +68,7 @@ InitializeImage(InputImageType * image, double value)
 }
 
 // Function for image printing
-void
+static void
 PrintImage(InputImageType * image, const char *)
 {
   // Create an iterator for going through the image

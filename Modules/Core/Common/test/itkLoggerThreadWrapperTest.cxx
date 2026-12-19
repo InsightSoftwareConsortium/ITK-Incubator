@@ -98,7 +98,7 @@ protected:
   ~SimpleLogger() override = default;
 }; // class Logger
 
-ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
+static ITK_THREAD_RETURN_FUNCTION_CALL_CONVENTION
 ThreadedGenerateLogMessages2(void * arg)
 {
   const auto * workUnitInfo = static_cast<itk::MultiThreaderBase::WorkUnitInfo *>(arg);
@@ -142,7 +142,7 @@ ThreadedGenerateLogMessages2(void * arg)
   return ITK_THREAD_RETURN_DEFAULT_VALUE;
 }
 
-ThreadDataVec
+static ThreadDataVec
 create_threaded_data2(int num_threads, itk::LoggerBase * logger)
 {
   ThreadDataVec threadData;

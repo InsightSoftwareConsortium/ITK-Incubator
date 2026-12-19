@@ -30,7 +30,7 @@
  */
 
 template <typename TFixedMesh, typename TMovingMesh>
-double
+static double
 CompareMeshSources(bool computeSquaredDistance)
 {
 

@@ -22,7 +22,7 @@
 
 using ImageType = itk::Image<unsigned int, 3>;
 
-ImageType::Pointer
+static ImageType::Pointer
 CreateRandomImage()
 {
   constexpr ImageType::SizeType imageSize{ 4, 4, 4 };

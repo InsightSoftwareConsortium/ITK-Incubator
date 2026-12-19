@@ -29,7 +29,7 @@
 
 // Check if alpha.txt exists using _wfopen with a wstring on MSVC and mingw
 // and fopen with a UTF-8 char * otherwise
-bool
+static bool
 checkAlphaExists()
 {
 #if LOCAL_USE_WIN32_WOPEN
@@ -55,7 +55,7 @@ checkAlphaExists()
 
 // Try to delete alpha.txt using wunlink with a wstring on MSVC
 // and unlink with UTF-8 char * otherwise
-bool
+static bool
 removeAlpha()
 {
 #if LOCAL_USE_WIN32_WOPEN

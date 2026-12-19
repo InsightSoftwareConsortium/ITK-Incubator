@@ -25,7 +25,7 @@
 #include "itkMedianImageFilter.h"
 
 
-void
+static void
 sliceCallBack(itk::Object * object, const itk::EventObject &, void *)
 {
   // the same type alias than in the main function - should be done in a nicer way

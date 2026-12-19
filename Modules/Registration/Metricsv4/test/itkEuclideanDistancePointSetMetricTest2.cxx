@@ -29,7 +29,7 @@
  */
 
 template <unsigned int Dimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkEuclideanDistancePointSetMetricTest2Run()
 {
   using PointSetType = itk::PointSet<unsigned char, Dimension>;

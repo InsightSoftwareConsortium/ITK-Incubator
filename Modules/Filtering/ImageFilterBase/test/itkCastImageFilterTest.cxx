@@ -73,7 +73,7 @@ template class itk::CastImageFilter<itk::VectorImage<unsigned char, 2>, itk::Ima
 template class itk::CastImageFilter<itk::Image<itk::RGBAPixel<unsigned short>, 2>, itk::VectorImage<int, 2>>;
 
 template <typename T>
-std::string
+static std::string
 GetCastTypeName()
 {
   std::string name;
@@ -136,7 +136,7 @@ static_cast_is_well_defined(TInput value)
 }
 
 template <typename TInputPixelType, typename TOutputPixelType>
-bool
+static bool
 TestCastFromTo()
 {
   using InputImageType = itk::Image<TInputPixelType, 3>;
@@ -250,7 +250,7 @@ TestCastFromTo()
 
 
 template <typename TInputPixelType>
-bool
+static bool
 TestCastFrom()
 {
   bool success = true;
@@ -271,7 +271,7 @@ TestCastFrom()
   return success;
 }
 
-bool
+static bool
 TestVectorImageCast1()
 {
   // This function casts a VectorImage<float, 2>
@@ -336,7 +336,7 @@ TestVectorImageCast1()
 }
 
 
-bool
+static bool
 TestVectorImageCast2()
 {
   // This function casts a VectorImage<float, 2>
@@ -401,7 +401,7 @@ TestVectorImageCast2()
 }
 
 
-bool
+static bool
 TestVectorImageCast3()
 {
   // This function casts an Image<Vector<float, 3>, 3>

@@ -43,7 +43,7 @@
 
 // Generic Kernel Transform Tester
 template <typename KernelType>
-int
+static int
 TestKernelTransform(const char * name, KernelType *)
 {
   std::cout << name << std::flush;

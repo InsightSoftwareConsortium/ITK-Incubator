@@ -21,7 +21,7 @@
 
 // Helper function
 template <class SEType>
-bool
+static bool
 ComputeAreaError(const SEType & k, unsigned int thickness = 0);
 
 int

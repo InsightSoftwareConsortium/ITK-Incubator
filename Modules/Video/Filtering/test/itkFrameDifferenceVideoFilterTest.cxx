@@ -45,7 +45,7 @@ namespace itk::FrameDifferenceVideoFilterTest
 /**
  * Create a new frame and fill it with the indicated value
  */
-InputFrameType::Pointer
+static InputFrameType::Pointer
 CreateInputFrame(InputPixelType val)
 {
   auto out = InputFrameType::New();

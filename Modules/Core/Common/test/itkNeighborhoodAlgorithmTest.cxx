@@ -21,7 +21,7 @@
 #include "itkConstNeighborhoodIterator.h"
 
 template <typename TImage>
-bool
+static bool
 ImageBoundaryFaceCalculatorTest(TImage *                          image,
                                 typename TImage::RegionType &     region,
                                 const typename TImage::SizeType & radius)
@@ -88,7 +88,7 @@ ImageBoundaryFaceCalculatorTest(TImage *                          image,
 }
 
 template <typename TPixel, unsigned int VDimension>
-bool
+static bool
 NeighborhoodAlgorithmTest()
 {
   using ImageType = itk::Image<TPixel, VDimension>;

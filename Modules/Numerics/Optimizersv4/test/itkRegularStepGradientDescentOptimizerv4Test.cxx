@@ -153,7 +153,7 @@ private:
 };
 
 template <typename OptimizerType>
-[[nodiscard]] int
+[[nodiscard]] static int
 RegularStepGradientDescentOptimizerv4TestHelper(
   itk::SizeValueType                                   numberOfIterations,
   bool                                                 doEstimateLearningRateAtEachIteration,

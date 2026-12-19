@@ -22,7 +22,7 @@
 #include "itkMath.h"
 
 template <typename TValue>
-bool
+static bool
 runTestByType()
 {
   bool passed = true;

@@ -22,7 +22,7 @@
 #include "itkImageRegionConstIterator.h"
 #include "itkTestingMacros.h"
 
-[[nodiscard]] int
+[[nodiscard]] static int
 ThresholdLabelerImageFilterTestHelper(bool useRealTypeThresholds)
 {
   //

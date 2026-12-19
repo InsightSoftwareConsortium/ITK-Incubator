@@ -130,7 +130,7 @@ public:
 };
 
 template <unsigned int VImageDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 PerformSimpleImageRegistration2(int argc, char * argv[])
 {
   if (argc < 6)

@@ -111,7 +111,7 @@ public:
 };
 
 template <unsigned int VImageDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 PerformExpImageRegistration(int argc, char * argv[])
 {
   if (argc < 10)

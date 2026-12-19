@@ -48,7 +48,7 @@
  *
  */
 template <typename TImage, typename TInterpolator>
-[[nodiscard]] int
+[[nodiscard]] static int
 TestMattesMetricWithAffineTransform(TInterpolator * const interpolator, const bool useSampling, const size_t imageSize)
 {
 

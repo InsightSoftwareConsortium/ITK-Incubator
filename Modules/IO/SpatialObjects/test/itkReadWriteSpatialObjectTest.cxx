@@ -56,7 +56,7 @@ using BlobPointType = itk::SpatialObjectPoint<3>;
 using SurfacePointType = itk::SurfaceSpatialObjectPoint<3>;
 using LinePointType = itk::LineSpatialObjectPoint<3>;
 
-void
+static void
 setup_obj(GroupPointer &    tubeN1,
           GroupPointer &    tubeN2,
           EllipsePointer &  ellipse,

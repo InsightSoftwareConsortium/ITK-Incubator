@@ -37,7 +37,7 @@
  * This module test the functionality of the BSplineDeformableTransform class.
  *
  */
-[[nodiscard]] int
+[[nodiscard]] static int
 itkBSplineDeformableTransformTest1()
 {
 

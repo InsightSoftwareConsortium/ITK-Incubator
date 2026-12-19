@@ -25,7 +25,7 @@
  */
 
 template <typename TMetric>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkMeanSquaresImageToImageMetricv4OnVectorTest2Run(typename TMetric::MeasureType &    measureReturn,
                                                    typename TMetric::DerivativeType & derivativeReturn)
 {

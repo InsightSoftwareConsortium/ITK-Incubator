@@ -26,7 +26,7 @@
 
 
 template <typename TInputImage, typename TOutputImage>
-[[nodiscard]] int
+[[nodiscard]] static int
 RegionalMaximaImageFilterTestHelper(std::string inputImageFile,
                                     std::string outputImageFile,
                                     std::string outputImageFile2,

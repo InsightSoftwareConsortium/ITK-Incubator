@@ -31,7 +31,7 @@
 
 // Returns true if images are different
 template <typename ImageType>
-bool
+static bool
 imagesDifferent(ImageType * baselineImage, ImageType * outputImage)
 {
   constexpr auto areValuesDifferent = [](double input, double desired) {

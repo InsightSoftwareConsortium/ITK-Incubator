@@ -40,7 +40,7 @@
 #include "itkTestingMacros.h"
 
 template <typename TPixel, unsigned int VDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 transformImage(const char * inputImageFileName, const char * outputImageFileName)
 {
   using RealPixelType = TPixel;

@@ -21,7 +21,7 @@
 #include <type_traits> // For std::is_same.
 
 template <typename TPixel>
-[[nodiscard]] int
+[[nodiscard]] static int
 TestGaussianDerivativeImageFunction()
 {
   constexpr unsigned int Dimension{ 2 };

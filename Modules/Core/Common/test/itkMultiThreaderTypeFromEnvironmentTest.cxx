@@ -23,7 +23,7 @@
 
 using ThreaderEnum = itk::MultiThreaderBase::ThreaderEnum;
 
-bool
+static bool
 checkThreaderByName(ThreaderEnum expectedThreaderType)
 {
   using ImageType = itk::Image<unsigned int, 3>;

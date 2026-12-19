@@ -44,7 +44,7 @@ using TImageType = itk::Image<float, 2>;
 // Need to use a Pyramid filter here instead of just downsampling to a 32x32 image
 using PyramidFilterType = itk::MultiResolutionPyramidImageFilter<TImageType, TImageType>;
 
-PyramidFilterType::Pointer
+static PyramidFilterType::Pointer
 MakeTwoLevelPyramid(TImageType::Pointer refImage)
 {
   PyramidFilterType::ScheduleType pyramidSchedule;
@@ -65,7 +65,7 @@ MakeTwoLevelPyramid(TImageType::Pointer refImage)
 }
 
 
-TImageType::PointType
+static TImageType::PointType
 GetImageCenterPhysicalPoint(TImageType::Pointer & image)
 {
   const TImageType::SizeType imageOverallSize = image->GetLargestPossibleRegion().GetSize();
@@ -89,7 +89,7 @@ GetImageCenterPhysicalPoint(TImageType::Pointer & image)
   return centerLocation;
 }
 
-TImageType::PointType
+static TImageType::PointType
 GetCenterOfMass(TImageType::Pointer volume)
 {
   TImageType::PointType CenterOfMass;
@@ -107,7 +107,7 @@ GetCenterOfMass(TImageType::Pointer volume)
   return CenterOfMass;
 }
 
-TImageType::PointType
+static TImageType::PointType
 ComputeCG(TImageType::Pointer img)
 {
   itk::ImageRegionConstIteratorWithIndex<TImageType> it(img, img->GetLargestPossibleRegion());

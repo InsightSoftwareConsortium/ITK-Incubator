@@ -25,7 +25,7 @@
 #include "itkZeroFluxNeumannBoundaryCondition.h"
 
 template <typename ImageType>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkFFTDiscreteGaussianImageFilterTestProcedure(int argc, char ** argv)
 {
   const float        sigma = (argc > 4) ? std::stof(argv[4]) : 0.0;

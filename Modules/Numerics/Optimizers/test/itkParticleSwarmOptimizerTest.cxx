@@ -30,7 +30,7 @@ static OptimizerType::RandomVariateGeneratorType::IntegerType seedOffset = 0;
  * domain of either parabolas (runs the optimizer once with initial guess in
  * each of the domains).
  */
-[[nodiscard]] int
+[[nodiscard]] static int
 PSOTest1();
 
 
@@ -38,14 +38,14 @@ PSOTest1();
  * Test using a 2D quadratic function (single minimum), check that converges
  * correctly.
  */
-[[nodiscard]] int
+[[nodiscard]] static int
 PSOTest2();
 
 
 /**
  * Test using the 2D Rosenbrock function.
  */
-[[nodiscard]] int
+[[nodiscard]] static int
 PSOTest3();
 
 namespace

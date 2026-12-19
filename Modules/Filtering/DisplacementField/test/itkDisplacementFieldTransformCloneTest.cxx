@@ -23,7 +23,7 @@
 
 
 template <typename TVector>
-bool
+static bool
 testVector(const TVector & v1, const TVector & v2)
 {
   bool             pass = true;

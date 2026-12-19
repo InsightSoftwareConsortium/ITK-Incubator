@@ -38,7 +38,7 @@
 #endif
 
 template <typename T>
-std::string
+static std::string
 GetClampTypeName()
 {
 #ifdef GCC_USEDEMANGLE
@@ -56,7 +56,7 @@ GetClampTypeName()
 
 
 template <typename TInputPixelType, typename TOutputPixelType>
-bool
+static bool
 TestClampFromTo()
 {
   using InputImageType = itk::Image<TInputPixelType, 3>;
@@ -147,7 +147,7 @@ TestClampFromTo()
 
 
 template <typename TInputPixelType>
-bool
+static bool
 TestClampFrom()
 {
   const bool success =
@@ -167,7 +167,7 @@ TestClampFrom()
 }
 
 template <typename TInputPixelType, typename TOutputPixelType>
-bool
+static bool
 TestClampFromToWithCustomBounds()
 {
   using InputImageType = itk::Image<TInputPixelType, 3>;
@@ -261,7 +261,7 @@ TestClampFromToWithCustomBounds()
 
 
 template <typename TInputPixelType>
-bool
+static bool
 TestClampFromWithCustomBounds()
 {
   const bool success = TestClampFromToWithCustomBounds<TInputPixelType, int8_t>() &&

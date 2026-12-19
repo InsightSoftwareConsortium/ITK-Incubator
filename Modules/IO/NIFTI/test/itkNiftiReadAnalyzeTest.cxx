@@ -175,7 +175,7 @@ ReadImage(const std::string &                     fileName,
 } // namespace
 
 
-[[nodiscard]] int
+[[nodiscard]] static int
 itkNiftiAnalyzeContentsAndCoordinatesTest(char *                                  argv[],
                                           unsigned char                           hist_orient_code,
                                           itk::AnatomicalOrientation              expected_code,

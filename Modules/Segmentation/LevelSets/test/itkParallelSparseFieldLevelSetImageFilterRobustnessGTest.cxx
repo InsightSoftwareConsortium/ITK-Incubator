@@ -52,7 +52,7 @@ constexpr int          RADIUS = DIM / 4;
 // work. The watchdog runs on its own OS thread, outside the work-unit pool
 // that a deadlock pins.
 template <typename TFunctor>
-void
+static void
 runWithStallDeadline(unsigned int stallSeconds, TFunctor && body)
 {
   std::mutex                 m;
@@ -106,7 +106,7 @@ cube(unsigned int x, unsigned int y, unsigned int z)
   return -dis;
 }
 
-void
+static void
 fill_image(itk::Image<float, 3> * im, float (*f)(unsigned int, unsigned int, unsigned int))
 {
   itk::Image<float, 3>::IndexType idx;
@@ -201,7 +201,7 @@ private:
 
 using ImageType = itk::Image<float, 3>;
 
-ImageType::Pointer
+static ImageType::Pointer
 make_init_image()
 {
   auto                  im = ImageType::New();
@@ -213,7 +213,7 @@ make_init_image()
   return im;
 }
 
-ImageType::Pointer
+static ImageType::Pointer
 make_target_image()
 {
   auto                  im = ImageType::New();
@@ -263,7 +263,7 @@ protected:
   HeartbeatCommand() = default;
 };
 
-ImageType::Pointer
+static ImageType::Pointer
 run_one(unsigned int workUnits, unsigned int iterations, std::atomic<std::uint64_t> * heartbeat = nullptr)
 {
   auto init = make_init_image();
@@ -287,7 +287,7 @@ run_one(unsigned int workUnits, unsigned int iterations, std::atomic<std::uint64
   return out;
 }
 
-double
+static double
 image_summary(ImageType * img)
 {
   double                                   sum = 0.0;
@@ -299,7 +299,7 @@ image_summary(ImageType * img)
   return std::sqrt(sum / img->GetRequestedRegion().GetNumberOfPixels());
 }
 
-bool
+static bool
 images_identical(ImageType * a, ImageType * b)
 {
   if (a->GetRequestedRegion() != b->GetRequestedRegion())

@@ -279,7 +279,7 @@ TEST(NiftiImageIO, TwoComponentDisplacementFieldReadsWithoutRASConversion)
 // with 0.  NaN and +/-Inf are legal IEEE-754 values that carry meaning (e.g.
 // out-of-mask voxels of a statistical map), so they must survive a round trip.
 template <typename TPixel>
-void
+static void
 ExpectNonFiniteRoundTrip(const std::string & fileName)
 {
   using ImageType = itk::Image<TPixel, 3>;

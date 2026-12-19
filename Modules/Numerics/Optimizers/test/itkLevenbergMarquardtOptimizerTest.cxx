@@ -221,7 +221,7 @@ private:
   itk::GradientEvaluationIterationEvent m_GradientEvent;
 };
 
-[[nodiscard]] int
+[[nodiscard]] static int
 itkRunLevenbergMarquardOptimization(bool   useGradient,
                                     double fTolerance,
                                     double gTolerance,

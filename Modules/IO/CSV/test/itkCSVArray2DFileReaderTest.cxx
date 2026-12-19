@@ -43,7 +43,7 @@ PrintVector(const std::vector<T> & v1)
 
 // function for comparing matrices
 template <typename T>
-bool
+static bool
 testMatrix(const itk::Array2D<T> & m1, const itk::Array2D<T> & m2)
 {
   bool pass = true;
@@ -63,7 +63,7 @@ testMatrix(const itk::Array2D<T> & m1, const itk::Array2D<T> & m2)
 
 // function for comparing numeric vectors
 template <typename T>
-bool
+static bool
 testVector(const std::vector<T> & v1, const std::vector<T> & v2)
 {
   bool pass = true;
@@ -79,7 +79,7 @@ testVector(const std::vector<T> & v1, const std::vector<T> & v2)
 }
 
 // function for comparing string vectors
-bool
+static bool
 testStringVector(const std::vector<std::string> & v1, const std::vector<std::string> & v2)
 {
   bool pass = true;

@@ -22,7 +22,7 @@
 
 
 template <int ImageDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkGaborImageSourceTestHelper(char * outputFilename, bool calculcateImaginaryPart)
 {
   using PixelType = float;

@@ -22,7 +22,7 @@
 #include "itkTestingMacros.h"
 
 template <typename T>
-bool
+static bool
 IsEqual(T & m1, T & m2)
 {
   for (unsigned int r = 0; r < T::RowDimensions; ++r)
@@ -39,7 +39,7 @@ IsEqual(T & m1, T & m2)
 }
 
 template <unsigned int VectorLength>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkCentralDifferenceImageFunctionOnVectorTestRun()
 {
   std::cout << "\n**************************" << std::endl

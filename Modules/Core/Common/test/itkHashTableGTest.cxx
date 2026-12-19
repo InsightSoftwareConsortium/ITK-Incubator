@@ -28,7 +28,7 @@
  * Helper function to prevent compiler's unused variable warning.
  */
 template <typename T>
-void
+static void
 IgnoreUnusedVariable(const T &)
 {}
 

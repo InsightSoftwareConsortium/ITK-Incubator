@@ -41,7 +41,7 @@ namespace itk::DecimateFramesVideoFilterTest
 /**
  * Compare two images pixel by pixel
  */
-bool
+static bool
 FramesAreEqual(const FrameType * f1, const FrameType * f2)
 {
   using IterType = ImageRegionConstIterator<FrameType>;

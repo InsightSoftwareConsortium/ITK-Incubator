@@ -231,13 +231,13 @@ private:
 /**
  * Test Amoeba with a 2D quadratic function - happy day scenario.
  */
-[[nodiscard]] int
+[[nodiscard]] static int
 AmoebaTest1();
 
 /**
  * Test Amoeba and Amoeba with restarts on a function with two minima.
  */
-[[nodiscard]] int
+[[nodiscard]] static int
 AmoebaTest2();
 
 int

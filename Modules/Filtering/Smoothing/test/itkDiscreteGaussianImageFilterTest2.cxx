@@ -25,7 +25,7 @@
 /** Execute the filter on user-provided input */
 
 template <typename TIMAGE>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkDiscreteGaussianImageFilterTestA(const char *       inputFilename,
                                     const char *       outputFilename,
                                     const float        sigma,

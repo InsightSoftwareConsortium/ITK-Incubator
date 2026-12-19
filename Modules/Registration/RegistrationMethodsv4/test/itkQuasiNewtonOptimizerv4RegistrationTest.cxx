@@ -45,7 +45,7 @@
 #include "itkTestingMacros.h"
 
 template <unsigned int Dimension, typename TAffineTransform>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkQuasiNewtonOptimizerv4RegistrationTestMain(int argc, char * argv[])
 {
   const std::string metricString = argv[2];

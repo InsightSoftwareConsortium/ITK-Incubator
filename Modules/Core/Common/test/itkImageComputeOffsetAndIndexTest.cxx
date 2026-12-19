@@ -37,7 +37,7 @@ ComputeIndex(TImage * image, unsigned int count, unsigned int repeat)
 }
 
 template <typename TImage>
-void
+static void
 ComputeFastIndex(TImage * image, unsigned int count, unsigned int repeat)
 {
   typename TImage::IndexType               index{};
@@ -79,7 +79,7 @@ ComputeOffset(TImage * image, unsigned int count, unsigned int repeat)
 }
 
 template <typename TImage>
-void
+static void
 ComputeFastOffset(TImage * image, unsigned int count, unsigned int repeat)
 {
   typename TImage::OffsetValueType offset = 0;

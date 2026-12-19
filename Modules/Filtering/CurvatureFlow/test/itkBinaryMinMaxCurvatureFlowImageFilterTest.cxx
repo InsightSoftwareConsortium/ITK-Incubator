@@ -42,7 +42,7 @@ public:
 constexpr unsigned int MAXRUNS{ 5 }; // maximum number of runs
 
 template <unsigned int VImageDimension>
-[[nodiscard]] int
+[[nodiscard]] static int
 testBinaryMinMaxCurvatureFlow(itk::Size<VImageDimension> & size,
                               double                       threshold,
                               double                       radius,

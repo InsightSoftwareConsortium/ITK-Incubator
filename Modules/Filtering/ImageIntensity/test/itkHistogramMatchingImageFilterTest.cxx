@@ -118,7 +118,7 @@ CompareImages(itk::ImageRegionIterator<ImageType> & refIter, itk::ImageRegionIte
  * @param refHistogram
  */
 template <typename HistogramConstPointerType>
-void
+static void
 PrintHistogramInfo(HistogramConstPointerType refHistogram)
 {
   std::cout << std::endl;

@@ -21,7 +21,7 @@
 #include "itkMath.h"
 
 // Check the validation of resource probe's result
-bool
+static bool
 CheckTimeProbe(itk::TimeProbe & probe)
 {
   bool check = true;

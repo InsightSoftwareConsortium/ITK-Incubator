@@ -35,7 +35,7 @@ using ImagePointer = ImageType::Pointer;
 using ImageReaderType = itk::ImageFileReader<ImageType>;
 using ImageWriterType = itk::ImageFileWriter<ImageType>;
 
-[[nodiscard]] int
+[[nodiscard]] static int
 itkGEImageIOFactoryTest(int argc, char * argv[])
 {
   static bool firstTime = true;

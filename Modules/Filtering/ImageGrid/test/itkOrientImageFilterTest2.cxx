@@ -46,7 +46,7 @@ PrintImg(ImageType::Pointer img, const OrientImageFilterType::PermuteOrderArrayT
   std::cerr << std::endl;
 }
 
-ImageType::Pointer
+static ImageType::Pointer
 CreateAxialImage()
 {
   constexpr ImageType::SizeType imageSize{ 4, 4, 4 };
@@ -98,7 +98,7 @@ CreateAxialImage()
   return img;
 }
 
-ImageType::Pointer
+static ImageType::Pointer
 CreateCoronalImage()
 {
   constexpr ImageType::SizeType imageSize{ 4, 4, 4 };

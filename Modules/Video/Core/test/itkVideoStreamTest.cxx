@@ -26,7 +26,7 @@ using VideoType = itk::VideoStream<FrameType>;
 using SizeValueType = itk::SizeValueType;
 
 /** Set up a spatial region with the given dimensions */
-FrameType::RegionType
+static FrameType::RegionType
 SetUpSpatialRegion(unsigned int x, unsigned int y)
 {
   FrameType::RegionType            out;

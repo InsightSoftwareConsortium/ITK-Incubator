@@ -106,7 +106,7 @@ protected:
 /**
  * Create a new empty frame
  */
-FrameType::Pointer
+static FrameType::Pointer
 CreateEmptyFrame()
 {
   auto                          out = FrameType::New();

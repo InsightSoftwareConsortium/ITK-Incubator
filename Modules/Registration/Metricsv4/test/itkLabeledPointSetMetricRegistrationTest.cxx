@@ -62,7 +62,7 @@ public:
 };
 
 template <class PointSetMetricType>
-[[nodiscard]] int
+[[nodiscard]] static int
 itkLabeledPointSetMetricRegistrationTestPerMetric(unsigned int numberOfIterations, PointSetMetricType * pointSetMetric)
 {
   using PointSetType = typename PointSetMetricType::FixedPointSetType;

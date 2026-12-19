@@ -30,7 +30,7 @@ using ReaderType = itk::ImageFileReader<ImageType>;
 using WriterType = itk::ImageFileWriter<ImageType>;
 
 
-bool
+static bool
 SameImage(std::string output, std::string baseline)
 {
 

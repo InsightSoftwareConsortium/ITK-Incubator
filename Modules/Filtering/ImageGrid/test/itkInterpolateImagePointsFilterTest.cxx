@@ -55,7 +55,7 @@ using CoordImageType2D = itk::Image<CoordValueType, ImageDimension2D>;
 using CoordImageType2DPointer = CoordImageType2D::Pointer;
 using CoordImage2DSizeType = CoordImageType2D::SizeType;
 
-void set2DInterpolateImagePointsFilterData(ImageType2D::Pointer);
+static void set2DInterpolateImagePointsFilterData(ImageType2D::Pointer);
 
 // Setup for 3D Images
 enum
@@ -74,14 +74,14 @@ using CoordImageType3DPointer = CoordImageType3D::Pointer;
 using CoordSizeType3D = CoordImageType3D::SizeType;
 using CoordIndexType3D = CoordImageType3D::IndexType;
 
-ImageTypePtr3D
+static ImageTypePtr3D
 set3DData();
 
 
 /** test2DInterpolateImagePointsFilter() Tests InterpolateImagePointsFilter for
  * expected results at a handful of index locations.
  */
-[[nodiscard]] int
+[[nodiscard]] static int
 test2DInterpolateImagePointsFilter()
 {
   int testStatus = EXIT_SUCCESS;
@@ -187,7 +187,7 @@ test2DInterpolateImagePointsFilter()
   return testStatus;
 }
 
-[[nodiscard]] int
+[[nodiscard]] static int
 test3DInterpolateImagePointsFilter()
 {
   int testStatus = EXIT_SUCCESS;
