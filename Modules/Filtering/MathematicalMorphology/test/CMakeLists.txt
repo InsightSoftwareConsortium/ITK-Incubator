@@ -67,6 +67,13 @@ creategoogletestdriver(
   "${ITKMathematicalMorphology-Test_LIBRARIES}"
   "${ITKMathematicalMorphologyGTests}"
 )
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkReconstructionImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkAnchorErodeDilateImageFilterTest

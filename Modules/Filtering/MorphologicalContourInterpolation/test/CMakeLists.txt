@@ -11,6 +11,13 @@ set(
 )
 
 createtestdriver( MorphologicalContourInterpolation "${MorphologicalContourInterpolation-Test_LIBRARIES}" "${MorphologicalContourInterpolationTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkMorphologicalContourInterpolationTestWithRLEImage.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 add_executable(
   manualTest

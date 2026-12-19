@@ -45,6 +45,14 @@ set(BASELINE_ROOT ${ITK_DATA_ROOT}/Baseline)
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
 
 createtestdriver(ITKReview "${ITKReview-Test_LIBRARIES}" "${ITKReviewTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkDirectFourierReconstructionImageToImageFilterTest.cxx
+  itkOptImageToImageMetricsTest2.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkReviewPrintTest
@@ -673,3 +681,12 @@ set(
   itkRegionBasedLevelSetFunctionGTest.cxx
 )
 creategoogletestdriver(ITKReview "${ITKReview-Test_LIBRARIES}" "${ITKReviewGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkAreaOpeningImageFilterGTest.cxx
+  itkFastApproximateRankImageFilterGTest.cxx
+  itkRegionBasedLevelSetFunctionGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

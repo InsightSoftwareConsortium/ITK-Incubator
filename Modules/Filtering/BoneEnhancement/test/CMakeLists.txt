@@ -38,3 +38,12 @@ set(
 )
 
 creategoogletestdriver(BoneEnhancementUnitTests "${BoneEnhancement-Test_LIBRARIES}" "${BoneEnhancementUnitTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkDescoteauxEigenToMeasureImageFilterUnitTest.cxx
+  itkDescoteauxEigenToMeasureParameterEstimationFilterUnitTest.cxx
+  itkKrcahEigenToMeasureParameterEstimationFilterUnitTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

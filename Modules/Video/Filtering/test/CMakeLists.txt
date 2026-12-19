@@ -8,6 +8,15 @@ set(
 )
 
 createtestdriver(ITKVideoFiltering "${ITKVideoFiltering-Test_LIBRARIES}" "${ITKVideoFilteringTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkDecimateFramesVideoFilterTest.cxx
+  itkFrameAverageVideoFilterTest.cxx
+  itkFrameDifferenceVideoFilterTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 # FrameAverageVideoFilter
 itk_add_test(

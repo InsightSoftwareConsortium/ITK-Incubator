@@ -17,6 +17,14 @@ set(
 )
 
 createtestdriver(ITKIODCMTK "${ITKIODCMTK-Test_LIBRARIES}" "${ITKIODCMTKTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkDCMTKImageIOMultiFrameImageTest.cxx
+  itkDCMTKImageIOSpacingTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 # itkDCMTKFileReader.h is a private implementation header in src/ (not
 # installed).  itkDCMTKGetDicomTagsTest.cxx includes it directly, so the test

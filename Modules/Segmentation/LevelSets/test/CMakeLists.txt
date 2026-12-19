@@ -30,6 +30,16 @@ set(
 )
 
 createtestdriver(ITKLevelSets "${ITKLevelSets-Test_LIBRARIES}" "${ITKLevelSetsTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkGeodesicActiveContourShapePriorLevelSetImageFilterTest_2.cxx
+  itkParallelSparseFieldLevelSetImageFilterTest.cxx
+  itkReinitializeLevelSetImageFilterTest.cxx
+  itkThresholdSegmentationLevelSetImageFilterTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(
   ITKLevelSetsGTests
@@ -39,6 +49,13 @@ set(
   itkParallelSparseFieldLevelSetImageFilterRobustnessGTest.cxx
 )
 creategoogletestdriver(ITKLevelSets "${ITKLevelSets-Test_LIBRARIES}" "${ITKLevelSetsGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkLevelSetNeighborhoodExtractorGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkThresholdSegmentationLevelSetImageFilterTest

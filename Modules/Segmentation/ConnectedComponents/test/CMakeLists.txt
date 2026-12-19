@@ -209,3 +209,10 @@ set(
 creategoogletestdriver(ITKConnectedComponents "${ITKConnectedComponents-Test_LIBRARIES}"
                        "${ITKConnectedComponentsGTests}"
 )
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkRelabelComponentImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

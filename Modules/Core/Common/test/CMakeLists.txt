@@ -124,6 +124,17 @@ createtestdriver(
   "${ITKCommon1Tests}"
   itkFloatingPointExceptionsExtern.cxx
 )
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkImageReverseIteratorTest.cxx
+  itkImageScanlineIteratorTest1.cxx
+  itkMapContainerTest.cxx
+  itkNumericTraitsTest.cxx
+  itkPointSetTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 createtestdriver(
   ITKCommon2
   "${ITKCommon-Test_LIBRARIES}"
@@ -133,14 +144,9 @@ createtestdriver(
 # File-scope names in these sources collide in a unity translation unit.
 set_source_files_properties(
   itkConstShapedNeighborhoodIteratorTest2.cxx
-  itkConstantBoundaryConditionTest.cxx
-  itkImageRegionExplicitTest.cxx
-  itkImageRegionIteratorTest.cxx
-  itkImageReverseIteratorTest.cxx
-  itkImageScanlineIteratorTest1.cxx
   itkLoggerThreadWrapperTest.cxx
   itkObjectFactoryOnlyNewTest.cxx
-  itkVectorContainerTest.cxx
+  itkPeriodicBoundaryConditionTest.cxx
   PROPERTIES
     SKIP_UNITY_BUILD_INCLUSION
       ON
@@ -1703,18 +1709,15 @@ endif()
 creategoogletestdriver(ITKCommon "${ITKCommon-Test_LIBRARIES}" "${ITKCommonGTests}")
 # File-scope names in these sources collide in a unity translation unit.
 set_source_files_properties(
-  itkImageBufferRangeGTest.cxx
-  itkImageIteratorsGTest.cxx
-  itkImageRegionGTest.cxx
-  itkImageRegionRangeGTest.cxx
-  itkImageVectorOptimizerParametersHelperGTest.cxx
-  itkNeighborhoodIteratorsGTest.cxx
+  itkBoundingBoxGTest.cxx
+  itkFixedArrayGTest.cxx
+  itkMathGTest.cxx
+  itkMathVnlParityGTest.cxx
+  itkPoolMultiThreaderGTest.cxx
   itkRealTimeStampGTest.cxx
-  itkShapedImageNeighborhoodRangeGTest.cxx
   itkThreadedIteratorRangePartitionerGTest2.cxx
   itkThreadedIteratorRangePartitionerGTest3.cxx
   itkVnlCholeskyEngineGTest.cxx
-  itkZeroFluxBoundaryConditionGTest.cxx
   PROPERTIES
     SKIP_UNITY_BUILD_INCLUSION
       ON

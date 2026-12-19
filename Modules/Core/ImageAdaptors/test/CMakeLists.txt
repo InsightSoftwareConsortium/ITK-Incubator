@@ -9,6 +9,13 @@ set(
 )
 
 createtestdriver(ITKImageAdaptors "${ITKImageAdaptors-Test_LIBRARIES}" "${ITKImageAdaptorsTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkComplexConjugateImageAdaptorTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkImageAdaptorTest

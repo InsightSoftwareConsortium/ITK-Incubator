@@ -33,6 +33,17 @@ set(
 )
 
 createtestdriver(ITKSpatialObjects "${ITKSpatialObjects-Test_LIBRARIES}" "${ITKSpatialObjectsTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkMeshSpatialObjectTest.cxx
+  itkMetaArrowConverterTest.cxx
+  itkMetaGaussianConverterTest.cxx
+  itkNewMetaObjectTypeTest.cxx
+  itkSpatialObjectToPointSetFilterTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkCastSpatialObjectFilterTest

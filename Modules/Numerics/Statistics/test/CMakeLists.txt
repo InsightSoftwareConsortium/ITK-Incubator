@@ -71,6 +71,17 @@ set(
 )
 
 createtestdriver(ITKStatistics "${ITKStatistics-Test_LIBRARIES}" "${ITKStatisticsTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkDistanceMetricTest2.cxx
+  itkSampleTest2.cxx
+  itkSampleTest3.cxx
+  itkSampleTest4.cxx
+  itkStatisticsAlgorithmTest2.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
 
@@ -898,3 +909,13 @@ set(
   itkWeightedMeanSampleFilterGTest.cxx
 )
 creategoogletestdriver(ITKStatistics "${ITKStatistics-Test_LIBRARIES}" "${ITKStatisticsGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkTDistributionGTest.cxx
+  itkUniformRandomSpatialNeighborSubsamplerGTest.cxx
+  itkWeightedCovarianceSampleFilterGTest2.cxx
+  itkWeightedMeanSampleFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

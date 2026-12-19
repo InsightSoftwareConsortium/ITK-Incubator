@@ -89,6 +89,13 @@ if(DEFINED ITK_CXX_DISABLE_OPTIMIZATION_FLAG)
 endif()
 
 createtestdriver(ITKImageIntensity "${ITKImageIntensity-Test_LIBRARIES}" "${ITKImageIntensityTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkVectorExpandImageFilterTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
 
@@ -804,3 +811,10 @@ if(MSVC)
 endif()
 
 creategoogletestdriver(ITKImageIntensity "${ITKImageIntensity-Test_LIBRARIES}" "${ITKImageIntensityGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkMaskedAssignImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

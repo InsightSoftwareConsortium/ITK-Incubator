@@ -58,3 +58,10 @@ itk_add_test(
 set(${itk-module}GTests itkSLICImageFilterGTest.cxx)
 
 creategoogletestdriver(${itk-module} "${${itk-module}-Test_LIBRARIES}" "${${itk-module}GTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkSLICImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

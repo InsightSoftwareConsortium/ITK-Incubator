@@ -33,6 +33,14 @@ set(
 )
 
 createtestdriver(ITKQuadEdgeMesh "${ITKQuadEdgeMesh-Test_LIBRARIES}" "${ITKQuadEdgeMeshTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkDynamicQuadEdgeMeshTest.cxx
+  itkQuadEdgeMeshCellInterfaceTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkQuadEdgeMeshBasicLayerTest

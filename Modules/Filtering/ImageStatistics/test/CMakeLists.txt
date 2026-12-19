@@ -33,6 +33,13 @@ set(
 )
 
 createtestdriver(ITKImageStatistics "${ITKImageStatistics-Test_LIBRARIES}" "${ITKImageStatisticsTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkImageMomentsTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkStatisticsImageFilterTest_1
@@ -475,3 +482,11 @@ set(
 )
 
 creategoogletestdriver(ITKImageStatistics "${ITKImageStatistics-Test_LIBRARIES}" "${ITKImageStatisticsGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkLabelOverlapMeasuresImageFilterGTest.cxx
+  itkMinimumMaximumImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

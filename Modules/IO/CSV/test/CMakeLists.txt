@@ -9,6 +9,13 @@ set(
 set(TEMP ${ITK_TEST_OUTPUT_DIR})
 
 createtestdriver(ITKIOCSV "${ITKIOCSV-Test_LIBRARIES}" "${ITKIOCSVTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkCSVArray2DFileReaderWriterTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkCSVArray2DFileReaderTest

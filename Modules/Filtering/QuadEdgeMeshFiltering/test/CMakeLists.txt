@@ -25,6 +25,13 @@ set(
 createtestdriver(ITKQuadEdgeMeshFiltering "${ITKQuadEdgeMeshFiltering-Test_LIBRARIES}"
                  "${ITKQuadEdgeMeshFilteringTests}"
 )
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkCleanQuadEdgeMeshFilterDataPreservationTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 set(INPUTDATA ${ITK_DATA_ROOT}/Input)
 set(TEMP ${ITK_TEST_OUTPUT_DIR})

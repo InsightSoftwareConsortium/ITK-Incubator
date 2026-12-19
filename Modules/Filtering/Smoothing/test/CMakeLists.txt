@@ -401,3 +401,10 @@ set(
   itkMedianImageFilterGTest.cxx
 )
 creategoogletestdriver(ITKSmoothing "${ITKSmoothing-Test_LIBRARIES}" "${ITKSmoothingGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkMedianImageFilterGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

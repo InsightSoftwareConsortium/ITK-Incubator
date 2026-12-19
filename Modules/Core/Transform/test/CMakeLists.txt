@@ -44,6 +44,23 @@ set(
 )
 
 createtestdriver(ITKTransform "${ITKTransform-Test_LIBRARIES}" "${ITKTransformTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkBSplineDeformableTransformTest3.cxx
+  itkBSplineTransformTest2.cxx
+  itkBSplineTransformTest3.cxx
+  itkCenteredAffineTransformTest.cxx
+  itkCompositeTransformTest.cxx
+  itkEuler2DTransformTest.cxx
+  itkMultiTransformTest.cxx
+  itkRigid2DTransformTest.cxx
+  itkSimilarity2DTransformTest.cxx
+  itkTransformCloneTest.cxx
+  itkTranslationTransformTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 itk_add_test(
   NAME itkFixedCenterOfRotationAffineTransformTest
   COMMAND

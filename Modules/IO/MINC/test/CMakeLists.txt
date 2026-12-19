@@ -29,6 +29,13 @@ set(
   itkMINCImageIOLPSGeometryGTest.cxx
 )
 creategoogletestdriver(ITKIOMINC "${ITKIOMINC-Test_LIBRARIES}" "${ITKIOMINCGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkMINCImageIOLPSGeometryGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 ExternalData_Expand_Arguments(
   ITKData
   _t1_z_plus_byte_cor

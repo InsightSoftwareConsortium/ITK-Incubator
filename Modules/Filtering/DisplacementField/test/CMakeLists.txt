@@ -209,3 +209,13 @@ set(
   itkVelocityFieldTransformGTest.cxx
 )
 creategoogletestdriver(ITKDisplacementField "${ITKDisplacementField-Test_LIBRARIES}" "${ITKDisplacementFieldGTests}")
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkInverseDisplacementFieldImageFilterGTest.cxx
+  itkInvertDisplacementFieldImageFilterGTest.cxx
+  itkIterativeInverseDisplacementFieldImageFilterGTest.cxx
+  itkVelocityFieldTransformGTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)

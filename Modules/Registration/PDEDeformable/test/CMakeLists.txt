@@ -18,6 +18,18 @@ set(TEMP ${ITK_TEST_OUTPUT_DIR})
 createtestdriver(ITKPDEDeformableRegistration "${ITKPDEDeformableRegistration-Test_LIBRARIES}"
                  "${ITKPDEDeformableRegistrationTests}"
 )
+# File-scope names in these sources collide in a unity translation unit.
+set_source_files_properties(
+  itkDiffeomorphicDemonsRegistrationFilterTest.cxx
+  itkDiffeomorphicDemonsRegistrationFilterTest2.cxx
+  itkFastSymmetricForcesDemonsRegistrationFilterTest.cxx
+  itkLevelSetMotionRegistrationFilterTest.cxx
+  itkMultiResolutionPDEDeformableRegistrationTest.cxx
+  itkSymmetricForcesDemonsRegistrationFilterTest.cxx
+  PROPERTIES
+    SKIP_UNITY_BUILD_INCLUSION
+      ON
+)
 
 itk_add_test(
   NAME itkDemonsRegistrationFilterTest
