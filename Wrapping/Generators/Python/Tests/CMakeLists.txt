@@ -313,6 +313,11 @@ if(ITK_WRAP_float)
       COMMAND
         ${CMAKE_CURRENT_SOURCE_DIR}/test_gil_release.py
     )
+    itk_python_add_test(
+      NAME PythonFactoryFirstUseThreadsTest
+      COMMAND
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_factory_first_use_threads.py
+    )
   endif()
 
   itk_python_add_test(

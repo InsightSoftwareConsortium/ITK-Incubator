@@ -166,6 +166,7 @@ public:
   FactoryListType        m_RegisteredFactories{};
   FactoryListType        m_InternalFactories{};
   std::atomic<bool>      m_Initialized{ false };
+  std::atomic<bool>      m_InitializationCompleted{ false };
   bool                   m_StrictVersionChecking{ false };
   std::list<std::string> m_AutoloadPaths{ GetAutoloadPathsFromEnvironment() };
 };
@@ -175,6 +176,13 @@ ObjectFactoryBase::GetPimplGlobalsPointer() -> ObjectFactoryBasePrivate *
 {
   const auto deleteLambda = []() { m_PimplGlobals->UnRegister(); };
   auto *     globalInstance = Singleton<ObjectFactoryBasePrivate>("ObjectFactoryBase", deleteLambda);
+  // Not a static mutex: the index may call this function at exit, after the destruction of static variables.
+  // Recursive: synchronizing registers factories, which calls this function again.
+  const auto lock = SingletonIndex::GetInstance()->LockCreation("ObjectFactoryBase");
+  if (m_PimplGlobals == nullptr)
+  {
+    m_PimplGlobals = globalInstance;
+  }
   if (globalInstance != m_PimplGlobals)
   {
     SynchronizeObjectFactoryBase(globalInstance);
@@ -284,6 +292,13 @@ ObjectFactoryBase::Initialize()
 {
   itkInitGlobalsMacro(PimplGlobals);
 
+  if (m_PimplGlobals->m_InitializationCompleted)
+  {
+    return;
+  }
+  // Recursive: loading dynamic factories calls this function again.
+  const auto lock = SingletonIndex::GetInstance()->LockCreation("ObjectFactoryBase");
+
   // Atomically set m_Initialized to true. If it was false before, enter the if.
   if (!m_PimplGlobals->m_Initialized.exchange(true))
   {
@@ -296,6 +311,7 @@ ObjectFactoryBase::Initialize()
 #ifdef ITK_USE_AUTOLOAD_PATH
     ObjectFactoryBase::LoadDynamicFactories();
 #endif
+    m_PimplGlobals->m_InitializationCompleted = true;
   }
 }
 
@@ -682,6 +698,7 @@ ObjectFactoryBase::UnRegisterAllFactories()
   }
 #endif
   m_PimplGlobals->m_RegisteredFactories.clear();
+  m_PimplGlobals->m_InitializationCompleted = false;
   m_PimplGlobals->m_Initialized = false;
 }
 
