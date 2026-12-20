@@ -69,7 +69,7 @@ itkInvertDisplacementFieldImageFilterTest(int argc, char * argv[])
     bool                             isOnBoundary = false;
     for (unsigned int d = 0; d < ImageDimension; ++d)
     {
-      if (index[d] == startIndex[d] || index[d] == static_cast<int>(size[d]) - startIndex[d] - 1)
+      if (index[d] == startIndex[d] || index[d] == startIndex[d] + static_cast<int>(size[d]) - 1)
       {
         isOnBoundary = true;
         break;
@@ -93,6 +93,10 @@ itkInvertDisplacementFieldImageFilterTest(int argc, char * argv[])
   auto interpolator = InverterType::DefaultInterpolatorType::New();
   inverter->SetInterpolator(interpolator);
   ITK_TEST_SET_GET_VALUE(interpolator, inverter->GetInterpolator());
+
+  auto solver = InverterType::DefaultSolverType::New();
+  inverter->SetSolver(solver);
+  ITK_TEST_SET_GET_VALUE(solver, inverter->GetSolver());
 
   auto numberOfIterations = static_cast<unsigned int>(std::stoi(argv[1]));
   inverter->SetMaximumNumberOfIterations(numberOfIterations);
