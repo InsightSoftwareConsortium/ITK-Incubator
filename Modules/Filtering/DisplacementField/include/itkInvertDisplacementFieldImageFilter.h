@@ -18,10 +18,11 @@
 #ifndef itkInvertDisplacementFieldImageFilter_h
 #define itkInvertDisplacementFieldImageFilter_h
 
+#include "itkDisplacementFieldInversionSolverBase.h"
+#include "itkFixedPointDisplacementFieldInversionSolver.h"
 #include "itkImageToImageFilter.h"
 #include "itkVectorInterpolateImageFunction.h"
 #include "itkVectorLinearInterpolateImageFunction.h"
-#include <mutex>
 
 namespace itk
 {
@@ -75,6 +76,10 @@ namespace itk
  *    scaling-and-squaring to stay within the contraction regime of the fixed-point map.
  *  - The forward field should be (approximately) invertible in the region of interest
  *    (positive Jacobian determinant). Non-invertible folds will stall or diverge.
+ *  - Solver strategy: by default this filter uses FixedPointDisplacementFieldInversionSolver,
+ *    preserving legacy fixed-point behavior. Alternative strategies deriving from
+ *    DisplacementFieldInversionSolverBase (such as AdaptiveDampedDisplacementFieldInversionSolver
+ *    or LevenbergMarquardtDisplacementFieldInversionSolver) can be attached via \c SetSolver().
  *  - Boundary handling: when \c EnforceBoundaryCondition=true (default), the inverse is
  *    clamped to zero at the image boundary to avoid extrapolation artifacts.
  *
@@ -145,9 +150,17 @@ public:
   using RealImageType = Image<RealType, ImageDimension>;
   using InterpolatorType = VectorInterpolateImageFunction<InputFieldType, RealType>;
   using DefaultInterpolatorType = VectorLinearInterpolateImageFunction<InputFieldType, RealType>;
+  using SolverType = DisplacementFieldInversionSolverBase<InputFieldType, OutputFieldType>;
+  using DefaultSolverType = FixedPointDisplacementFieldInversionSolver<InputFieldType, OutputFieldType>;
 
   /** Get the interpolator. */
   itkGetModifiableObjectMacro(Interpolator, InterpolatorType);
+
+  /** Set/get the inversion solver strategy. Defaults to FixedPointDisplacementFieldInversionSolver. */
+  /** @ITKStartGrouping */
+  itkSetObjectMacro(Solver, SolverType);
+  itkGetModifiableObjectMacro(Solver, SolverType);
+  /** @ITKEndGrouping */
 
   /** Set the deformation field */
   void
@@ -218,35 +231,25 @@ protected:
   void
   PrintSelf(std::ostream & os, Indent indent) const override;
 
-  /** preprocessing function */
+  /** Run the configured inversion solver. */
   void
   GenerateData() override;
-
-  /** Multithreaded function which generates the output field. */
-  void
-  DynamicThreadedGenerateData(const RegionType &) override;
 
 private:
   /** The interpolator. */
   typename InterpolatorType::Pointer m_Interpolator{};
+
+  /** The inversion solver strategy. */
+  typename SolverType::Pointer m_Solver{};
 
   unsigned int m_MaximumNumberOfIterations{ 20 };
 
   RealType m_MaxErrorToleranceThreshold{};
   RealType m_MeanErrorToleranceThreshold{};
 
-  // internal ivars necessary for multithreading basic operations
-
-  typename DisplacementFieldType::Pointer m_ComposedField{};
-  typename RealImageType::Pointer         m_ScaledNormImage{};
-
-  RealType    m_MaxErrorNorm{};
-  RealType    m_MeanErrorNorm{};
-  RealType    m_Epsilon{};
-  SpacingType m_DisplacementFieldSpacing{};
-  bool        m_DoThreadedEstimateInverse{ false };
-  bool        m_EnforceBoundaryCondition{ true };
-  std::mutex  m_Mutex{};
+  RealType m_MaxErrorNorm{};
+  RealType m_MeanErrorNorm{};
+  bool     m_EnforceBoundaryCondition{ true };
 };
 
 } // end namespace itk

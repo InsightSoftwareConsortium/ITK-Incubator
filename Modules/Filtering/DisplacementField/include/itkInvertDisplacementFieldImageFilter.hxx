@@ -18,13 +18,7 @@
 #ifndef itkInvertDisplacementFieldImageFilter_hxx
 #define itkInvertDisplacementFieldImageFilter_hxx
 
-
-#include "itkComposeDisplacementFieldsImageFilter.h"
 #include "itkImageDuplicator.h"
-#include "itkImageRegionIterator.h"
-#include "itkImageRegionIteratorWithIndex.h"
-#include <mutex>
-#include "itkProgressTransformer.h"
 
 namespace itk
 {
@@ -35,13 +29,11 @@ namespace itk
 template <typename TInputImage, typename TOutputImage>
 InvertDisplacementFieldImageFilter<TInputImage, TOutputImage>::InvertDisplacementFieldImageFilter()
   : m_Interpolator(DefaultInterpolatorType::New())
+  , m_Solver(DefaultSolverType::New())
   , m_MaxErrorToleranceThreshold(0.1)
   , m_MeanErrorToleranceThreshold(0.001)
-  , m_ComposedField(DisplacementFieldType::New())
-  , m_ScaledNormImage(RealImageType::New())
   , m_MaxErrorNorm(0.0)
   , m_MeanErrorNorm(0.0)
-  , m_Epsilon(0.0)
 {
   this->Self::SetPrimaryInputName("DisplacementField");
   this->Self::AddOptionalInputName("InverseFieldInitialEstimate");
@@ -58,7 +50,7 @@ InvertDisplacementFieldImageFilter<TInputImage, TOutputImage>::SetInterpolator(I
   {
     this->m_Interpolator = interpolator;
     this->Modified();
-    if (!this->GetDisplacementField())
+    if (this->m_Interpolator && this->GetDisplacementField())
     {
       this->m_Interpolator->SetInputImage(this->GetInput(0));
     }
@@ -77,8 +69,9 @@ InvertDisplacementFieldImageFilter<TInputImage, TOutputImage>::GenerateData()
   const typename DisplacementFieldType::ConstPointer displacementField = this->GetInput();
 
   typename InverseDisplacementFieldType::Pointer inverseDisplacementField;
+  const bool hasInitialEstimate = (this->GetInverseFieldInitialEstimate() != nullptr);
 
-  if (this->GetInverseFieldInitialEstimate())
+  if (hasInitialEstimate)
   {
     using DuplicatorType = ImageDuplicator<InverseDisplacementFieldType>;
     auto duplicator = DuplicatorType::New();
@@ -95,168 +88,34 @@ InvertDisplacementFieldImageFilter<TInputImage, TOutputImage>::GenerateData()
     inverseDisplacementField->FillBuffer(zeroVector);
   }
 
-  for (unsigned int d = 0; d < ImageDimension; ++d)
+  typename SolverType::Pointer solver = this->m_Solver;
+  if (solver.IsNull())
   {
-    this->m_DisplacementFieldSpacing[d] = displacementField->GetSpacing()[d];
+    solver = DefaultSolverType::New();
   }
 
-  this->m_ScaledNormImage->CopyInformation(displacementField);
-  this->m_ScaledNormImage->SetRegions(displacementField->GetRequestedRegion());
-  this->m_ScaledNormImage->Allocate();
+  typename SolverType::SolveContext context;
+  context.displacementField = displacementField.GetPointer();
+  context.inverseDisplacementField = inverseDisplacementField.GetPointer();
+  context.interpolator = this->m_Interpolator.GetPointer();
+  context.multiThreader = this->GetMultiThreader();
+  context.processObject = this;
+  context.maximumNumberOfIterations = this->m_MaximumNumberOfIterations;
+  context.maxErrorToleranceThreshold = this->m_MaxErrorToleranceThreshold;
+  context.meanErrorToleranceThreshold = this->m_MeanErrorToleranceThreshold;
+  context.enforceBoundaryCondition = this->m_EnforceBoundaryCondition;
+  context.hasInitialEstimate = hasInitialEstimate;
 
-  const SizeValueType numberOfPixelsInRegion = (displacementField->GetRequestedRegion()).GetNumberOfPixels();
-  this->m_MaxErrorNorm = NumericTraits<RealType>::max();
-  this->m_MeanErrorNorm = NumericTraits<RealType>::max();
-  unsigned int iteration = 0;
+  solver->Solve(context);
 
-  float oldProgress = 0.0f;
+  this->m_MaxErrorNorm = context.maxErrorNorm;
+  this->m_MeanErrorNorm = context.meanErrorNorm;
 
-  // One composer for all iterations, so that its output buffer is allocated once and reused.
-  using ComposerType = ComposeDisplacementFieldsImageFilter<DisplacementFieldType>;
-  auto composer = ComposerType::New();
-  composer->ReleaseDataBeforeUpdateFlagOff();
-  // Grafts keep this filter's fields buffered when the composer releases its inputs.
-  auto       displacementFieldGraft = DisplacementFieldType::New();
-  auto       inverseDisplacementFieldGraft = InverseDisplacementFieldType::New();
-  const auto graftFields = [&]() {
-    displacementFieldGraft->Graft(displacementField);
-    inverseDisplacementFieldGraft->Graft(inverseDisplacementField);
-  };
-  // Graft before SetDisplacementField(), which hands the field to the composer's interpolator.
-  graftFields();
-  composer->SetDisplacementField(displacementFieldGraft);
-  composer->SetWarpingField(inverseDisplacementFieldGraft);
-  this->m_ComposedField = composer->GetOutput();
-
-  while ((iteration++ < this->m_MaximumNumberOfIterations) &&
-         (this->m_MaxErrorNorm > this->m_MaxErrorToleranceThreshold) &&
-         (this->m_MeanErrorNorm > this->m_MeanErrorToleranceThreshold))
+  if (this->m_Interpolator)
   {
-    itkDebugMacro("Iteration " << iteration << ": mean error norm = " << this->m_MeanErrorNorm
-                               << ", max error norm = " << this->m_MaxErrorNorm);
-
-    // GlobalReleaseDataFlag releases the grafts after each Update(), and the estimate changes in place.
-    graftFields();
-    composer->Modified();
-    composer->Update();
-
-    // Multithread processing to multiply each element of the composed field by 1 / spacing
-    this->m_MeanErrorNorm = RealType{};
-    this->m_MaxErrorNorm = RealType{};
-
-    float               newProgress = static_cast<float>(2 * iteration - 1) / (2 * m_MaximumNumberOfIterations);
-    ProgressTransformer pt(oldProgress, newProgress, this);
-    this->m_DoThreadedEstimateInverse = false;
-    this->GetMultiThreader()->template ParallelizeImageRegion<TOutputImage::ImageDimension>(
-      this->GetOutput()->GetRequestedRegion(),
-      [this](const OutputImageRegionType & outputRegionForThread) {
-        this->DynamicThreadedGenerateData(outputRegionForThread);
-      },
-      pt.GetProcessObject());
-
-    this->m_MeanErrorNorm /= static_cast<RealType>(numberOfPixelsInRegion);
-
-    this->m_Epsilon = 0.5;
-    if (iteration == 1)
-    {
-      this->m_Epsilon = 0.75;
-    }
-
-    oldProgress = newProgress;
-    newProgress = static_cast<float>(2 * iteration) / (2 * m_MaximumNumberOfIterations);
-    ProgressTransformer pt2(oldProgress, newProgress, this);
-    // Multithread processing to estimate inverse field
-    this->m_DoThreadedEstimateInverse = true;
-    this->GetMultiThreader()->template ParallelizeImageRegion<TOutputImage::ImageDimension>(
-      this->GetOutput()->GetRequestedRegion(),
-      [this](const OutputImageRegionType & outputRegionForThread) {
-        this->DynamicThreadedGenerateData(outputRegionForThread);
-      },
-      pt2.GetProcessObject());
-    oldProgress = newProgress;
+    this->m_Interpolator->SetInputImage(displacementField);
   }
-
   this->UpdateProgress(1.0f);
-}
-
-template <typename TInputImage, typename TOutputImage>
-void
-InvertDisplacementFieldImageFilter<TInputImage, TOutputImage>::DynamicThreadedGenerateData(const RegionType & region)
-{
-  const typename DisplacementFieldType::RegionType fullRegion = this->m_ComposedField->GetRequestedRegion();
-  const typename DisplacementFieldType::SizeType   size = fullRegion.GetSize();
-  const typename DisplacementFieldType::IndexType  startIndex = fullRegion.GetIndex();
-  const typename DisplacementFieldType::PixelType  zeroVector{};
-
-  ImageRegionIterator ItE(this->m_ComposedField, region);
-  ImageRegionIterator ItS(this->m_ScaledNormImage, region);
-
-  if (this->m_DoThreadedEstimateInverse)
-  {
-    ImageRegionIteratorWithIndex ItI(this->GetOutput(), region);
-
-    for (ItI.GoToBegin(), ItE.GoToBegin(), ItS.GoToBegin(); !ItI.IsAtEnd(); ++ItI, ++ItE, ++ItS)
-    {
-      VectorType     update = ItE.Get();
-      const RealType scaledNorm = ItS.Get();
-
-      if (scaledNorm > this->m_Epsilon * this->m_MaxErrorNorm)
-      {
-        update *= (this->m_Epsilon * this->m_MaxErrorNorm / scaledNorm);
-      }
-      update = ItI.Get() + update * this->m_Epsilon;
-      ItI.Set(update);
-      typename DisplacementFieldType::IndexType index = ItI.GetIndex();
-      if (this->m_EnforceBoundaryCondition)
-      {
-        for (unsigned int d = 0; d < ImageDimension; ++d)
-        {
-          if (index[d] == startIndex[d] || index[d] == static_cast<IndexValueType>(size[d]) - startIndex[d] - 1)
-          {
-            ItI.Set(zeroVector);
-            break;
-          }
-        }
-      } // enforce boundary condition
-    }
-  }
-  else
-  {
-    VectorType inverseSpacing;
-    RealType   localMean{};
-    RealType   localMax{};
-    for (unsigned int d = 0; d < ImageDimension; ++d)
-    {
-      inverseSpacing[d] = 1.0 / this->m_DisplacementFieldSpacing[d];
-    }
-    for (ItE.GoToBegin(), ItS.GoToBegin(); !ItE.IsAtEnd(); ++ItE, ++ItS)
-    {
-      const VectorType & displacement = ItE.Get();
-      RealType           scaledNorm = 0.0;
-      for (unsigned int d = 0; d < ImageDimension; ++d)
-      {
-        scaledNorm += itk::Math::sqr(displacement[d] * inverseSpacing[d]);
-      }
-      scaledNorm = std::sqrt(scaledNorm);
-
-      localMean += scaledNorm;
-      if (localMax < scaledNorm)
-      {
-        localMax = scaledNorm;
-      }
-
-      ItS.Set(scaledNorm);
-      ItE.Set(-displacement);
-    }
-    {
-      const std::lock_guard<std::mutex> lockGuard(m_Mutex);
-      this->m_MeanErrorNorm += localMean;
-      if (this->m_MaxErrorNorm < localMax)
-      {
-        this->m_MaxErrorNorm = localMax;
-      }
-    }
-  }
 }
 
 template <typename TInputImage, typename TOutputImage>
@@ -265,11 +124,32 @@ InvertDisplacementFieldImageFilter<TInputImage, TOutputImage>::PrintSelf(std::os
 {
   Superclass::PrintSelf(os, indent);
 
-  itkPrintSelfObjectMacro(Interpolator);
+  os << indent << "Interpolator:" << std::endl;
+  if (this->m_Interpolator)
+  {
+    this->m_Interpolator->Print(os, indent.GetNextIndent());
+  }
+  else
+  {
+    os << indent.GetNextIndent() << "(null)" << std::endl;
+  }
+
+  os << indent << "Solver:" << std::endl;
+  if (this->m_Solver)
+  {
+    this->m_Solver->Print(os, indent.GetNextIndent());
+  }
+  else
+  {
+    os << indent.GetNextIndent() << "(null)" << std::endl;
+  }
 
   os << indent << "Maximum number of iterations: " << this->m_MaximumNumberOfIterations << std::endl;
   os << indent << "Max error tolerance threshold: " << this->m_MaxErrorToleranceThreshold << std::endl;
   os << indent << "Mean error tolerance threshold: " << this->m_MeanErrorToleranceThreshold << std::endl;
+  os << indent << "Max error norm: " << this->m_MaxErrorNorm << std::endl;
+  os << indent << "Mean error norm: " << this->m_MeanErrorNorm << std::endl;
+  os << indent << "Enforce boundary condition: " << this->m_EnforceBoundaryCondition << std::endl;
 }
 
 } // end namespace itk
